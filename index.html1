@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shree Shyam Tours | Tour Packages, Pilgrimages &amp; Car Rentals in India</title>
+  <meta name="description" content="Shree Shyam Tours plans tailor-made holidays across India: Rajasthan heritage tours, the Golden Triangle, Khatu Shyam Ji darshan yatras, Kerala getaways and chauffeur-driven car rentals." />
+  <meta property="og:title" content="Shree Shyam Tours: Journeys Across India" />
+  <meta property="og:description" content="Tailor-made tours, pilgrimages and chauffeur-driven travel across India." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1200&q=80&auto=format&fit=crop" />
+  <link rel="canonical" href="https://shreeshyamtours.com/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310233f'/%3E%3Cpath d='M32 12l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z' fill='%23e0a541'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="Shree Shyam Tours home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M32 8l6.5 15.2 16.5 1.2-12.6 10.7 4 16.1L32 42.6l-14.4 8.6 4-16.1L9 24.4l16.5-1.2z"/></svg>
+        </span>
+        <span class="brand__text">Shree Shyam <em>Tours</em></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#packages">Tour Packages</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact" class="btn btn--sm btn--gold">Plan My Trip</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__bg" role="img" aria-label="Amber Fort in Jaipur at golden hour"></div>
+      <div class="container hero__content">
+        <p class="eyebrow">Tours &amp; Travels · Across India</p>
+        <h1>India, planned with<br /><span>care</span> and devotion.</h1>
+        <p class="hero__lead">Heritage tours, sacred yatras and chauffeur-driven journeys, each one planned around you by people who know the road.</p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--gold">Get a free quote</a>
+          <a href="#packages" class="btn btn--ghost">Explore packages</a>
+        </div>
+        <ul class="hero__stats" aria-label="Highlights">
+          <li><strong>100%</strong><span>Customisable itineraries</span></li>
+          <li><strong>24/7</strong><span>On-trip support</span></li>
+          <li><strong>Verified</strong><span>Drivers &amp; hotels</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="container trust__inner">
+        <span>Transparent pricing</span><i></i>
+        <span>No hidden charges</span><i></i>
+        <span>Clean, sanitised vehicles</span><i></i>
+        <span>Experienced local guides</span>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow eyebrow--dark">Signature journeys</p>
+          <h2>Tour packages loved by our travellers</h2>
+          <p>Every package is a starting point. Tell us your dates, group size and pace, and we'll shape it around you.</p>
+        </div>
+
+        <div class="packages">
+          <article class="pkg pkg--feature">
+            <div class="pkg__img" style="background-image:url('https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80&auto=format&fit=crop')"></div>
+            <div class="pkg__body">
+              <span class="tag">Bestseller</span>
+              <h3>Golden Triangle Classic</h3>
+              <p class="pkg__route">Delhi · Agra · Jaipur</p>
+              <p>India's most iconic circuit: the Taj Mahal at sunrise, Mughal forts, Jaipur's palaces and bazaars, with a private car and driver throughout.</p>
+              <div class="pkg__meta"><span>5 Nights / 6 Days</span><a href="#contact" data-pkg="Golden Triangle Classic">Enquire →</a></div>
+            </div>
+          </article>
+
+          <article class="pkg">
+            <div class="pkg__img pkg__img--pattern">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="36"/><path d="M60 10v100M10 60h100M25 25l70 70M95 25L25 95"/><circle cx="60" cy="60" r="12" fill="currentColor"/></g></svg>
+            </div>
+            <div class="pkg__body">
+              <span class="tag tag--saffron">Pilgrimage</span>
+              <h3>Khatu Shyam Ji Darshan</h3>
+              <p class="pkg__route">Jaipur · Khatu · Salasar Balaji</p>
+              <p>A comfortable, unhurried yatra to Baba Shyam's temple, with optional visits to Salasar Balaji and Jeen Mata.</p>
+              <div class="pkg__meta"><span>1–3 Days</span><a href="#contact" data-pkg="Khatu Shyam Ji Darshan">Enquire →</a></div>
+            </div>
+          </article>
+
+          <article class="pkg">
+            <div class="pkg__img" style="background-image:url('https://images.unsplash.com/photo-1477587458883-47145ed94245?w=900&q=80&auto=format&fit=crop')"></div>
+            <div class="pkg__body">
+              <span class="tag">Heritage</span>
+              <h3>Royal Rajasthan</h3>
+              <p class="pkg__route">Jaipur · Jodhpur · Jaisalmer · Udaipur</p>
+              <p>Forts, desert dunes, lake palaces and camel safaris across the land of kings.</p>
+              <div class="pkg__meta"><span>8 Nights / 9 Days</span><a href="#contact" data-pkg="Royal Rajasthan">Enquire →</a></div>
+            </div>
+          </article>
+
+          <article class="pkg">
+            <div class="pkg__img" style="background-image:url('https://images.unsplash.com/photo-1506461883276-594a12b11cf3?w=900&q=80&auto=format&fit=crop')"></div>
+            <div class="pkg__body">
+              <span class="tag">Leisure</span>
+              <h3>Kerala Backwaters</h3>
+              <p class="pkg__route">Kochi · Munnar · Alleppey</p>
+              <p>Tea-covered hills, a private houseboat stay and slow days by the sea.</p>
+              <div class="pkg__meta"><span>5 Nights / 6 Days</span><a href="#contact" data-pkg="Kerala Backwaters">Enquire →</a></div>
+            </div>
+          </article>
+
+          <article class="pkg">
+            <div class="pkg__img" style="background-image:url('https://images.unsplash.com/photo-1587474260584-136574528ed5?w=900&q=80&auto=format&fit=crop')"></div>
+            <div class="pkg__body">
+              <span class="tag">Weekend</span>
+              <h3>Delhi Heritage Getaway</h3>
+              <p class="pkg__route">Old Delhi · New Delhi</p>
+              <p>Chandni Chowk food walks, Qutub Minar, Humayun's Tomb and India Gate at dusk.</p>
+              <div class="pkg__meta"><span>2 Nights / 3 Days</span><a href="#contact" data-pkg="Delhi Heritage Getaway">Enquire →</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="services">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow eyebrow--dark">What we do</p>
+          <h2>Everything your journey needs, in one place</h2>
+        </div>
+        <div class="services">
+          <div class="svc">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></div>
+            <h3>Customised Holidays</h3>
+            <p>Itineraries built around your interests, budget and travel style, from family vacations to honeymoons.</p>
+          </div>
+          <div class="svc">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 21v-3M5 12a7 7 0 0 1 14 0v6H5z M9 18v-3a3 3 0 0 1 6 0v3"/></svg></div>
+            <h3>Pilgrimage Yatras</h3>
+            <p>Khatu Shyam Ji, Salasar, Vrindavan, Haridwar and more, planned with comfort and darshan timings in mind.</p>
+          </div>
+          <div class="svc">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M5 16h14l-1.5-5.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5zM4 16v3h2v-1h12v1h2v-3M7.5 13h.01M16.5 13h.01"/></svg></div>
+            <h3>Car &amp; Tempo Traveller Rental</h3>
+            <p>Sedans, SUVs and tempo travellers with experienced, courteous drivers for local or outstation trips.</p>
+          </div>
+          <div class="svc">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M3 21h18M8 21v-4h8v4M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
+            <h3>Hotel Bookings</h3>
+            <p>Handpicked stays, from heritage havelis to trusted budget hotels, at rates we've negotiated for you.</p>
+          </div>
+          <div class="svc">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2M4 12h16"/></svg></div>
+            <h3>Corporate &amp; Group Travel</h3>
+            <p>Offsites, weddings and group tours handled end to end, with one point of contact.</p>
+          </div>
+          <div class="svc">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-6 2-5-4-2 1 3 5-4 1-2-1-1 1z M3 21h18"/></svg></div>
+            <h3>Airport &amp; Railway Transfers</h3>
+            <p>On-time pickups and drops with flight tracking, so you're never left waiting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container why">
+        <div class="why__media">
+          <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=900&q=80&auto=format&fit=crop" alt="Amber Fort, Jaipur" loading="lazy" />
+          <div class="why__badge"><strong>Local</strong><span>experts in Rajasthan &amp; North India</span></div>
+        </div>
+        <div class="why__copy">
+          <p class="eyebrow eyebrow--dark">Why Shree Shyam Tours</p>
+          <h2>Travel that feels personal, because it is.</h2>
+          <p>We're a team that genuinely loves this country. Every trip is planned by a person, not a template, and stays supported by that same person until you're home.</p>
+          <ul class="checks">
+            <li><strong>One dedicated planner</strong> from first call to final drop.</li>
+            <li><strong>Clear, upfront quotes</strong> that include tolls, parking and driver allowances.</li>
+            <li><strong>Well-maintained vehicles</strong> and verified, experienced drivers.</li>
+            <li><strong>Flexible changes</strong>, because plans change and we adapt.</li>
+          </ul>
+          <a href="#contact" class="btn btn--navy">Talk to a travel expert</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy" id="reviews">
+      <div class="container">
+        <div class="section__head section__head--light">
+          <p class="eyebrow">Traveller stories</p>
+          <h2>What our guests say</h2>
+        </div>
+        <div class="reviews">
+          <figure class="review">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Our Golden Triangle trip was seamless. The driver was punctual and polite, and the hotels were exactly as promised. We'll book again.”</blockquote>
+            <figcaption><strong>Ananya &amp; Rohit</strong><span>Family trip, Delhi–Agra–Jaipur</span></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“They arranged our Khatu Shyam Ji darshan for 14 family members, elders included. Everything was so comfortable and well timed. Jai Shree Shyam!”</blockquote>
+            <figcaption><strong>Mahesh Agarwal</strong><span>Group pilgrimage</span></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Fantastic value and genuinely helpful people. They changed our itinerary mid-trip without any fuss. Highly recommended for Rajasthan.”</blockquote>
+            <figcaption><strong>Sarah L.</strong><span>Royal Rajasthan tour</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact">
+        <div class="contact__copy">
+          <p class="eyebrow eyebrow--dark">Plan your trip</p>
+          <h2>Tell us where you'd like to go.</h2>
+          <p>Share a few details and a travel expert will get back to you with a personalised itinerary and quote, usually within a few hours.</p>
+          <ul class="contact__list">
+            <li><span>Email</span><a href="mailto:info@shreeshyamtours.com">info@shreeshyamtours.com</a></li>
+            <li><span>Website</span><a href="https://shreeshyamtours.com">shreeshyamtours.com</a></li>
+            <li><span>Hours</span>Mon–Sun · 8:00 AM – 9:00 PM IST</li>
+          </ul>
+        </div>
+
+        <form class="form" name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company">
+          <p class="hidden"><label>Leave this empty <input name="company" /></label></p>
+          <div class="form__row">
+            <label>Full name<input type="text" name="name" required autocomplete="name" /></label>
+            <label>Phone / WhatsApp<input type="tel" name="phone" required autocomplete="tel" /></label>
+          </div>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <div class="form__row">
+            <label>Interested in
+              <select name="package" id="pkg-select">
+                <option>Golden Triangle Classic</option>
+                <option>Khatu Shyam Ji Darshan</option>
+                <option>Royal Rajasthan</option>
+                <option>Kerala Backwaters</option>
+                <option>Delhi Heritage Getaway</option>
+                <option>Car / Tempo Traveller Rental</option>
+                <option selected>Custom trip</option>
+              </select>
+            </label>
+            <label>Travellers<input type="number" name="travellers" min="1" value="2" /></label>
+          </div>
+          <label>Travel date<input type="date" name="date" /></label>
+          <label>Anything else we should know?<textarea name="message" rows="4" placeholder="Pickup city, budget, hotel preference…"></textarea></label>
+          <button type="submit" class="btn btn--gold btn--block">Request my free quote</button>
+          <p class="form__note">We respect your privacy. Your details are only used to plan your trip.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#top" class="brand brand--light">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 8l6.5 15.2 16.5 1.2-12.6 10.7 4 16.1L32 42.6l-14.4 8.6 4-16.1L9 24.4l16.5-1.2z"/></svg></span>
+          <span class="brand__text">Shree Shyam <em>Tours</em></span>
+        </a>
+        <p class="footer__tag">Tours, pilgrimages and chauffeur-driven travel across India.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#packages">Packages</a>
+        <a href="#services">Services</a>
+        <a href="#why">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Shree Shyam Tours. All rights reserved.</span>
+      <span>Jai Shree Shyam 🙏</span>
+    </div>
+  </footer>
+
+  <script>
+    const t = document.querySelector('.nav__toggle'), l = document.querySelector('.nav__links');
+    t.addEventListener('click', () => { const o = l.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+    l.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { l.classList.remove('open'); t.setAttribute('aria-expanded', false); }));
+    const nav = document.querySelector('.nav');
+    const onScroll = () => nav.classList.toggle('nav--solid', scrollY > 40);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const sel = document.getElementById('pkg-select');
+    document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => { sel.value = a.dataset.pkg; }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
