@@ -322,117 +322,134 @@
           <span style="background: #fef3c7; color: #b45309; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">🏙️ Flight + Visa + Safari</span>
           <h3 style="color: #0f2347; font-size: 21px; margin: 10px 0 6px 0;">Dubai Extravaganza &amp; Abu Dhabi</h3>
           <p style="color: #555; font-size: 13.5px; line-height: 1.5; margin-bottom: 15px;">Burj Khalifa, Desert Safari with BBQ dinner, Marina Dhow Cruise, Aquaventure Waterpark &amp; Visa.</p>
-        <button type="submit" class="btn btn--gold btn--block" id="submitBtn">Request my free quote</button>
-        <p class="form__note">We respect your privacy. Your details are only used to plan your trip.</p>
-      </form>
-
-      <div id="proThankYouBox" style="display:none; background:#ffffff; padding:30px 20px; border-radius:12px; text-align:center; border:2px solid #d4af37; margin-top:15px;">
-        <div style="font-size:42px; margin-bottom:10px;">✅</div>
-        <h3 style="color:#1e3c72; font-size:22px; margin:0 0 10px 0;">Thank You for Your Inquiry!</h3>
-        <p style="color:#333; font-size:16px; font-weight:600; margin:0 0 10px 0;">Our management team will contact you soon.</p>
-        <p style="color:#666; font-size:13px; margin:0 0 15px 0;">We have received your details. For urgent assistance, call Suraj (9834008850) or Raj (9850158460).</p>
-        <button type="button" onclick="location.reload()" class="btn btn--gold">Submit Another Inquiry</button>
+          <a href="#contact" style="display: block; text-align: center; background: #0f2347; color: #d4af37; font-weight: 700; padding: 10px; border-radius: 8px; text-decoration: none;">Get Dubai Quote &rarr;</a>
+        </div>
       </div>
 
-      <script>
-        const form = document.getElementById('proEnquiryForm');
-        const thankYouBox = document.getElementById('proThankYouBox');
-        const submitBtn = document.getElementById('submitBtn');
-
-        form.addEventListener('submit', function(e) {
-          e.preventDefault();
-          submitBtn.innerText = "Submitting...";
-          submitBtn.disabled = true;
-
-          const formData = new FormData(form);
-          const object = Object.fromEntries(formData);
-          const json = JSON.stringify(object);
-
-                    fetch('https://api.' + 'web3forms' + '.com/submit', {
-                      
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: json
-          })
-          .then(async (response) => {
-            if (response.status == 200) {
-              form.style.display = 'none';
-              thankYouBox.style.display = 'block';
-            } else {
-              alert("Something went wrong. Please try again.");
-              submitBtn.innerText = "Request my free quote";
-              submitBtn.disabled = false;
-            }
-          })
-          .catch(error => {
-            alert("Network error. Please check your connection.");
-            submitBtn.innerText = "Request my free quote";
-            submitBtn.disabled = false;
-          });
-        });
-      </script>
+      <div style="background: #ffffff; color: #1a1a1a; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+        <img id="img-saudi" alt="Saudi Arabia" style="width: 100%; height: 215px; object-fit: cover;" />
+        <div style="padding: 20px;">
+          <span style="background: #dcfce7; color: #15803d; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">🕌 Umrah &amp; Saudi Tourism</span>
+          <h3 style="color: #0f2347; font-size: 21px; margin: 10px 0 6px 0;">Saudi Arabia (Umrah, Makkah &amp; Riyadh)</h3>
+          <p style="color: #555; font-size: 13.5px; line-height: 1.5; margin-bottom: 15px;">Complete Umrah group packages, near-Haram hotels, Saudi tourist visa, flights &amp; Ziyarat transport.</p>
+          <a href="#contact" style="display: block; text-align: center; background: #0f2347; color: #d4af37; font-weight: 700; padding: 10px; border-radius: 8px; text-decoration: none;">Get Saudi / Umrah Quote &rarr;</a>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div>
-        <a href="#top" class="brand brand--light">
-          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 8l6.5 15.2 16.5 1.2-12.6 10.7 4 16.1L32 42.6l-14.4 8.6 4-16.1L9 24.4l16.5-1.2z"/></svg></span>
-          <span class="brand__text">Shree Shyam <em>Tours</em></span>
-        </a>
-        <p class="footer__tag">Tours, pilgrimages and chauffeur-driven travel across India.</p>
+      <div style="background: #ffffff; color: #1a1a1a; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+        <img id="img-srilanka" alt="Sri Lanka" style="width: 100%; height: 215px; object-fit: cover;" />
+        <div style="padding: 20px;">
+          <span style="background: #e0f2fe; color: #0369a1; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">🌴 Beaches &amp; Ramayana Trail</span>
+          <h3 style="color: #0f2347; font-size: 21px; margin: 10px 0 6px 0;">Sri Lanka Tropical Island Tour</h3>
+          <p style="color: #555; font-size: 13.5px; line-height: 1.5; margin-bottom: 15px;">Kandy, Nuwara Eliya, Bentota water sports, Colombo city tour &amp; Ramayana heritage circuit.</p>
+          <a href="#contact" style="display: block; text-align: center; background: #0f2347; color: #d4af37; font-weight: 700; padding: 10px; border-radius: 8px; text-decoration: none;">Get Sri Lanka Quote &rarr;</a>
+        </div>
       </div>
-      <nav class="footer__links" aria-label="Footer">
-        <a href="#packages">Packages</a>
-        <a href="#services">Services</a>
-        <a href="#why">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+
+      <div style="background: #ffffff; color: #1a1a1a; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+        <img id="img-nepal" alt="Nepal" style="width: 100%; height: 215px; object-fit: cover;" />
+        <div style="padding: 20px;">
+          <span style="background: #ffedd5; color: #c2410c; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">🏔️ No Passport Needed for Indians</span>
+          <h3 style="color: #0f2347; font-size: 21px; margin: 10px 0 6px 0;">Nepal (Kathmandu, Pokhara &amp; Muktinath)</h3>
+          <p style="color: #555; font-size: 13.5px; line-height: 1.5; margin-bottom: 15px;">Pashupatinath Darshan, Phewa Lake boating, Pokhara sunrise &amp; budget family/group packages.</p>
+          <a href="#contact" style="display: block; text-align: center; background: #0f2347; color: #d4af37; font-weight: 700; padding: 10px; border-radius: 8px; text-decoration: none;">Get Nepal Quote &rarr;</a>
+        </div>
+      </div>
+
+      <div style="background: #ffffff; color: #1a1a1a; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+        <img id="img-bali" alt="Bali" style="width: 100%; height: 215px; object-fit: cover;" />
+        <div style="padding: 20px;">
+          <span style="background: #f3e8ff; color: #7e22ce; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">🌺 Island &amp; Water Sports</span>
+          <h3 style="color: #0f2347; font-size: 21px; margin: 10px 0 6px 0;">Bali &amp; Thailand Exotic Getaways</h3>
+          <p style="color: #555; font-size: 13.5px; line-height: 1.5; margin-bottom: 15px;">Nusa Penida island tour, Ubud swing, Phuket Coral Island water sports &amp; private pool villas.</p>
+          <a href="#contact" style="display: block; text-align: center; background: #0f2347; color: #d4af37; font-weight: 700; padding: 10px; border-radius: 8px; text-decoration: none;">Get Bali / Thailand Quote &rarr;</a>
+        </div>
+      </div>
+
     </div>
-    <div class="container footer__bottom">
-      <span>© <span id="year">2026</span> Shree Shyam Tours. All rights reserved.</span>
-      <span>Jai Shree Shyam 🙏</span>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container contact__grid">
+    <div>
+      <p class="eyebrow eyebrow--dark">Plan your trip</p>
+      <h2>Tell us where you'd like to go</h2>
+      <p>Share a few details and we'll send a custom itinerary and quote within a few hours — no obligation.</p>
+      <ul class="contact__list">
+        <li><span>Domestic Travel Desk</span><a href="tel:9850158460">+91 9850158460</a></li>
+        <li><span>International Travel Desk</span><a href="tel:9834008850">+91 9834008850</a></li>
+        <li><span>Official Email</span><a href="mailto:explore.shreeshyamtours@gmail.com">explore.shreeshyamtours@gmail.com</a></li>
+        <li><span>Services</span>Group Tours &bull; Water Parks &bull; Railway &bull; Flight &bull; Passport</li>
+        <li><span>Hours</span>Mon–Sun &middot; 8:00 AM – 9:00 PM IST</li>
+      </ul>
     </div>
-  </footer>
 
-  <script>
-    const t = document.querySelector('.nav__toggle'), l = document.querySelector('.nav__links');
-    t.addEventListener('click', () => { const o = l.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
-    l.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { l.classList.remove('open'); t.setAttribute('aria-expanded', false); }));
-    const nav = document.querySelector('.nav');
-    const onScroll = () => nav.classList.toggle('nav--solid', scrollY > 40);
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    const sel = document.getElementById('pkg-select');
-    document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => { sel.value = a.dataset.pkg; }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-      const baseImg = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==");
-  const q = "?auto=format&fit=crop&w=800&q=80";
-  const photos = {
-    "img-goa": "1512343879784-a960bf40e7f2",
-    "img-manali": "1626621341517-bbf3d9990a23",
-    "img-ladakh": "1581793745862-99fde7fa73d2",
-    "img-darjeeling": "1544735716-392fe2489ffa",
-    "img-waterpark": "1582650625119-3a31f8fa2699",
-    "img-rajasthan": "1599661046289-e31897846e41",
-    "img-maldives": "1514282401047-d79a71a590e8",
-    "img-dubai": "1512453979798-5ea266f8880c",
-    "img-saudi": "1591604129939-f1efa4d9f7fa",
-    "img-srilanka": "1586613835341-78c143aef52c",
-    "img-nepal": "1544735716-ea9ef790f501",
-    "img-bali": "1537996194471-e657df975ab4"
-  };
-  for (let id in photos) {
-    let el = document.getElementById(id);
-    if (el) el.src = baseImg + photos[id] + q;
-  }
+    <form class="form" id="proEnquiryForm">
+      <input type="hidden" name="access_key" value="b4f3bf0f-7233-4ebf-8609-66b336d5ffa4" />
+      <input type="hidden" name="subject" value="New Inquiry - Shree Shyam Tours & Travels" />
+      <input type="hidden" name="from_name" value="Shree Shyam Tours Website" />
 
-  </script>
-   <!-- SECOND WINDOW: DOMESTIC & INTERNATIONAL FULL DETAIL PAGE START -->
+      <div class="form__row">
+        <label>Full name<input type="text" name="Name" required placeholder="Enter your full name" /></label>
+        <label>Phone / WhatsApp<input type="tel" name="Phone" required placeholder="10-digit mobile number" /></label>
+      </div>
+
+      <label>Referred By / Agent Name (Optional)<input type="text" name="Referred_By" placeholder="Enter friend or agent name" /></label>
+
+      <div class="form__row">
+        <label>Interested in
+          <select name="Service">
+            <option selected>Group Booking (Flat 10% OFF)</option>
+            <option>Domestic Tour Package</option>
+            <option>International Holiday Package</option>
+            <option>Water Park / Resort Tickets</option>
+            <option>Railway Ticket Booking</option>
+            <option>Flight Ticket (Domestic / International)</option>
+            <option>Passport Service (New / Renewal)</option>
+            <option>Khatu Shyam Ji Darshan</option>
+          </select>
+        </label>
+        <label>Travellers<input type="number" name="Travellers" min="1" value="2" /></label>
+      </div>
+
+      <div class="form__row">
+        <label>Travel date<input type="date" name="Travel_Date" /></label>
+        <label>Anything else we should know?<textarea name="Details" rows="3" placeholder="Pickup city, destination, budget..."></textarea></label>
+      </div>
+
+      <button type="submit" class="btn btn--gold btn--block" id="submitBtn">Request my free quote</button>
+      <p class="form__note">We respect your privacy. Your details are only used to plan your trip.</p>
+    </form>
+
+    <div id="proThankYouBox" style="display:none; background:#ffffff; padding:30px 20px; border-radius:12px; text-align:center; border:2px solid #d4af37; margin-top:15px;">
+      <div style="font-size:42px; margin-bottom:10px;">✅</div>
+      <h3 style="color:#1e3c72; font-size:22px; margin:0 0 10px 0;">Thank You for Your Inquiry!</h3>
+      <p style="color:#333; font-size:16px; font-weight:600; margin:0 0 10px 0;">Our management team will contact you soon.</p>
+      <p style="color:#666; font-size:13px; margin:0 0 15px 0;">We have received your details. For urgent assistance, call our <strong>Domestic Desk (+91 9850158460)</strong> or <strong>International Desk (+91 9834008850)</strong>.</p>
+      <button type="button" onclick="location.reload()" class="btn btn--gold">Submit Another Inquiry</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <span class="brand__text">Shree Shyam <em>Tours</em></span>
+      <p>Tours, pilgrimages, water parks &amp; international holidays across India &amp; worldwide.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#packages">Packages</a>
+      <a href="#offers">Domestic &amp; Water Parks</a>
+      <a href="#international-tours">International</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="footer__copy">&copy; 2026 Shree Shyam Tours &amp; Travels. All rights reserved. Jai Shree Shyam 🙏</p>
+  </div>
+</footer>
+
 <div id="destModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#f8fafc; z-index:10000; overflow-y:auto;">
   <div style="background:#0f2347; color:#ffffff; padding:14px 20px; position:sticky; top:0; z-index:10001; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #d4af37;">
     <button onclick="closeDestPage()" style="background:#d4af37; color:#0f2347; border:none; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; font-size:14px;">&larr; Back to Home</button>
@@ -444,108 +461,3 @@
     <img id="dm-hero-img" style="width:100%; height:100%; object-fit:cover; opacity:0.65;" />
     <div style="position:absolute; bottom:25px; left:50%; transform:translateX(-50%); width:90%; max-width:1050px; color:#ffffff;">
       <span id="dm-badge" style="background:#d4af37; color:#0f2347; padding:5px 14px; border-radius:20px; font-size:12px; font-weight:800; text-transform:uppercase;"></span>
-      <h1 id="dm-title" style="font-size:30px; margin:10px 0 6px 0; text-shadow:0 2px 10px rgba(0,0,0,0.6);"></h1>
-      <p id="dm-sub" style="font-size:15px; color:#f1f5f9; max-width:780px; text-shadow:0 1px 6px rgba(0,0,0,0.6);"></p>
-    </div>
-  </div>
-
-  <div style="max-width:1050px; margin:30px auto; padding:0 20px 110px 20px;">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:35px;">
-      <div style="background:#ffffff; border-left:5px solid #0f2347; padding:18px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
-        <h3 style="color:#0f2347; font-size:17px; margin:0 0 6px 0;">🗓️ Suggested Tour Duration</h3>
-        <p id="dm-days" style="color:#333; font-size:14px; margin:0; line-height:1.5;"></p>
-      </div>
-      <div style="background:#ffffff; border-left:5px solid #d4af37; padding:18px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
-        <h3 style="color:#0f2347; font-size:17px; margin:0 0 6px 0;">🏛️ Local Culture &amp; Travel Vibe</h3>
-        <p id="dm-culture" style="color:#333; font-size:14px; margin:0; line-height:1.5;"></p>
-      </div>
-    </div>
-
-    <h2 style="color:#0f2347; font-size:22px; border-left:5px solid #d4af37; padding-left:12px; margin-bottom:18px;">🎯 Must-Do Activities &amp; Experiences</h2>
-    <div id="dm-activities" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:40px;"></div>
-
-    <h2 style="color:#0f2347; font-size:22px; border-left:5px solid #d4af37; padding-left:12px; margin-bottom:18px;">📸 Most Attractive Places to Visit</h2>
-    <div id="dm-places" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:40px;"></div>
-
-    <div style="background:linear-gradient(135deg, #0f2347 0%, #1e3c72 100%); color:#ffffff; padding:28px; border-radius:16px; text-align:center; border:2px solid #d4af37;">
-      <h3 style="font-size:22px; color:#d4af37; margin-bottom:8px;">Want Complete Itinerary &amp; Best Price?</h3>
-      <p style="color:#d0d8e8; margin-bottom:18px;">Get customized hotel, flight/train &amp; sightseeing package with <strong>Flat 10% Group Discount (10+ Pax)</strong>.</p>
-      <a href="#contact" onclick="bookSelectedDest()" style="background:#d4af37; color:#0f2347; padding:12px 26px; border-radius:10px; font-weight:800; text-decoration:none; font-size:15px; display:inline-block;">Get Free Custom Quote Now &rarr;</a>
-    </div>
-  </div>
-
-  <!-- YOUTUBE VIDEO POPUP (International Trips Only) -->
-  <div id="ytPopup" style="display:none; position:fixed; bottom:20px; right:20px; width:320px; max-width:90%; background:#0f2347; color:#ffffff; border:2px solid #d4af37; border-radius:14px; padding:15px; box-shadow:0 12px 30px rgba(0,0,0,0.45); z-index:10005;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <span style="background:#ff0000; color:#ffffff; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px;">▶ YOUTUBE TOUR GUIDE</span>
-      <button onclick="document.getElementById('ytPopup').style.display='none'" style="background:none; border:none; color:#d0d8e8; font-size:18px; cursor:pointer; font-weight:bold;">&times;</button>
-    </div>
-    <h4 id="yt-title" style="font-size:15px; color:#d4af37; margin:0 0 6px 0;"></h4>
-    <p style="font-size:12.5px; color:#e2e8f0; margin:0 0 12px 0; line-height:1.4;">Dekhein wahan kaisa mahol hai, hotels aur ghumne layak jagah ka live video tour guide!</p>
-    <a id="yt-link" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background:#ff0000; color:#ffffff; font-weight:800; padding:10px; border-radius:8px; text-decoration:none; font-size:13.5px;">Watch Full Guide on YouTube &rarr;</a>
-  </div>
-</div>
-
-<script>
-  const uBase = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==");
-  const uEnd = "?auto=format&fit=crop&w=800&q=80";
-  const ytBase = atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vcmVzdWx0cz9zZWFyY2hfcXVlcnk9");
-  let currentSelectedTour = "";
-
-  const wpImg = document.getElementById('img-waterpark');
-  if (wpImg) wpImg.src = uBase + "1576013551627-0cc20b96c2a7" + uEnd;
-
-  const destDatabase = {
-    "kerala": {
-      isIntl: false,
-      badge: "🇮🇳 Domestic • God's Own Country",
-      title: "Kerala Backwaters, Munnar & Alleppey",
-      sub: "Lush green tea hills, private luxury houseboats, Ayurvedic spas, and serene beaches.",
-      days: "5 Nights / 6 Days (Kochi, Munnar Tea Hills, Thekkady Wildlife & Alleppey Houseboat).",
-      culture: "Peaceful South Indian hospitality, traditional Kathakali dance, spice gardens, and banana-leaf Sadhya meals.",
-      hero: "1506461883276-594a12b11cf3",
-      activities: [
-        { name: "Private Houseboat Cruise", desc: "Overnight stay in a traditional houseboat with authentic Kerala meals.", img: "1593693397690-362cb9666fc2" },
-        { name: "Tea Plantation & Spice Walk", desc: "Morning walk through Munnar's misty tea estates and cardamom gardens.", img: "1544735716-392fe2489ffa" },
-        { name: "Kathakali & Martial Arts Show", desc: "Watch traditional Kerala classical dance-drama live.", img: "1582510003544-4d00b7f74220" }
-      ],
-      places: [
-        { name: "Alleppey Backwaters", desc: "Famous palm-lined canals, lagoons, and tranquil sunset boat rides.", img: "1602216056096-3b40cc0c9944" },
-        { name: "Munnar Echo Point & Top Station", desc: "Breathtaking misty valleys, waterfalls, and Nilgiri mountain views.", img: "1516690561799-46d8f74f9abf" },
-        { name: "Fort Kochi & Varkala Cliff", desc: "Historic Chinese fishing nets and dramatic red cliff beaches.", img: "1590050752117-238cb0fb12b1" }
-      ]
-    },
-    "goa": {
-      isIntl: false,
-      badge: "🇮🇳 Domestic • Beach & Water Sports",
-      title: "Goa & Grand Island Water Adventure",
-      sub: "Thrilling water sports, golden beaches, Portuguese heritage, and vibrant nightlife.",
-      days: "3 Nights / 4 Days (2 Days North Goa beaches & water sports + 1 Day South Goa & Dudhsagar).",
-      culture: "Lively coastal Indo-Portuguese vibe, beach shacks, Konkani seafood, and historic churches.",
-      hero: "1512343879784-a960bf40e7f2",
-      activities: [
-        { name: "Scuba Diving & Snorkeling", desc: "Explore underwater coral reefs near Grand Island with certified trainers.", img: "1544551763-46a013bb70d5" },
-        { name: "Parasailing, Jet Ski & Banana Ride", desc: "High-speed water sports combo at Calangute and Baga beaches.", img: "1530053969600-caed2596d242" },
-        { name: "Mandovi River Sunset Cruise", desc: "Evening cruise with live Goan folk dance, music, and dinner.", img: "1507525428034-b723cf961d3e" }
-      ],
-      places: [
-        { name: "Baga & Calangute Beach", desc: "Goa's most lively beaches famous for shacks, water sports, and shopping.", img: "1512343879784-a960bf40e7f2" },
-        { name: "Dudhsagar Waterfalls", desc: "India's tallest four-tiered waterfall surrounded by lush forest.", img: "1432405972618-c60b0225b8f9" },
-        { name: "Aguada Fort & Palolem Beach", desc: "17th-century Portuguese fort overlooking the Arabian Sea.", img: "1587922546307-776227941871" }
-      ]
-    },
-    "manali": {
-      isIntl: false,
-      badge: "🇮🇳 Domestic • Snow & Adventure",
-      title: "Manali, Kasol & Solang Valley",
-      sub: "Snow-covered Himalayan peaks, river rafting, paragliding, and cozy valley resorts.",
-      days: "4 Nights / 5 Days (Manali local, Solang Valley, Atal Tunnel, Kullu & Kasol).",
-      culture: "Warm Himachali Pahadi culture, ancient wooden pagoda temples, apple orchards, and mountain cafes.",
-      hero: "1626621341517-bbf3d9990a23",
-      activities: [
-        { name: "Paragliding & Ziplining in Solang", desc: "Fly high above snow-capped peaks and green pine valleys.", img: "1503220317375-aaad61436b1b" },
-        { name: "Beas River White-Water Rafting", desc: "Thrilling rafting stretch in Kullu with full safety gear.", img: "1530866495561-507c9faab2ed" },
-        { name: "Snow Skiing & ATV Bike Ride", desc: "Enjoy snow tubes, skiing, and quad biking at Rohtang & Sissu.", img: "1483921020237-2ff51e8e4b22" }
-      ],
-      places: [
-        { name: "Atal Tunnel & Sissu Valley", desc: "World's longest highway tunnel opening into Lahaul snow valley.", img: "1626621341517-bbf3d9990a23" },
