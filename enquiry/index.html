@@ -227,24 +227,29 @@
           <h2>Tell us where you'd like to go.</h2>
           <p>Share a few details and a travel expert will get back to you with a personalised itinerary and quote, usually within a few hours.</p>
           <ul class="contact__list">
-           <li><span>Raj</span><a href="tel:9850158460">9850158460</a></li>
           <li><span>Suraj</span><a href="tel:9834008850">9834008850</a></li>
+          <li><span>Raj</span><a href="tel:9850158460">9850158460</a></li>
+          <li><span>Email</span><a href="mailto:explore.shreeshyamtours@gmail.com">explore.shreeshyamtours@gmail.com</a></li>
           <li><span>Services</span>Railway • Group Booking • Flight • Passport</li>
           <li><span>Hours</span>Mon–Sun · 8:00 AM – 9:00 PM IST</li>
         </ul>
       </div>
 
-      <form class="form" id="whatsappEnquiryForm">
+      <form class="form" id="proEnquiryForm">
+        <input type="hidden" name="access_key" value="b4f3bf0f-7233-4ebf-8609-66b336d5ffa4" />
+        <input type="hidden" name="subject" value="New Inquiry - Shree Shyam Tours & Travels" />
+        <input type="hidden" name="from_name" value="Shree Shyam Tours Website" />
+
         <div class="form__row">
-          <label>Full name<input type="text" id="custName" required autocomplete="name" placeholder="Enter your full name" /></label>
-          <label>Phone / WhatsApp<input type="tel" id="custPhone" required autocomplete="tel" placeholder="10-digit mobile number" /></label>
+          <label>Full name<input type="text" name="Name" required placeholder="Enter your full name" /></label>
+          <label>Phone / WhatsApp<input type="tel" name="Phone" required placeholder="10-digit mobile number" /></label>
         </div>
 
-        <label>Referred By / Agent Name (Optional)<input type="text" id="custAgent" placeholder="Enter friend or agent name" /></label>
+        <label>Referred By / Agent Name (Optional)<input type="text" name="Referred_By" placeholder="Enter friend or agent name" /></label>
 
         <div class="form__row">
           <label>Interested in
-            <select id="pkg-select">
+            <select name="Service">
               <option selected>Group Booking (Special Discount)</option>
               <option>Railway Ticket Booking</option>
               <option>Flight Ticket (Domestic / International)</option>
@@ -256,44 +261,63 @@
               <option>Custom Holiday Package</option>
             </select>
           </label>
-          <label>Travellers<input type="number" id="custTravellers" min="1" value="2" /></label>
+          <label>Travellers<input type="number" name="Travellers" min="1" value="2" /></label>
         </div>
 
         <div class="form__row">
-          <label>Travel date<input type="date" id="custDate" /></label>
-          <label>Anything else we should know?<textarea id="custMessage" rows="3" placeholder="Pickup city, destination, budget..."></textarea></label>
+          <label>Travel date<input type="date" name="Travel_Date" /></label>
+          <label>Anything else we should know?<textarea name="Details" rows="3" placeholder="Pickup city, destination, budget..."></textarea></label>
         </div>
 
-        <button type="submit" class="btn btn--gold btn--block">Request my free quote</button>
-        <p class="form__note" id="formStatusMsg">We respect your privacy. Your details are only used to plan your trip.</p>
+        <button type="submit" class="btn btn--gold btn--block" id="submitBtn">Request my free quote</button>
+        <p class="form__note">We respect your privacy. Your details are only used to plan your trip.</p>
       </form>
 
+      <div id="proThankYouBox" style="display:none; background:#ffffff; padding:30px 20px; border-radius:12px; text-align:center; border:2px solid #d4af37; margin-top:15px;">
+        <div style="font-size:42px; margin-bottom:10px;">✅</div>
+        <h3 style="color:#1e3c72; font-size:22px; margin:0 0 10px 0;">Thank You for Your Inquiry!</h3>
+        <p style="color:#333; font-size:16px; font-weight:600; margin:0 0 10px 0;">Our management team will contact you soon.</p>
+        <p style="color:#666; font-size:13px; margin:0 0 15px 0;">We have received your details. For urgent assistance, call Suraj (9834008850) or Raj (9850158460).</p>
+        <button type="button" onclick="location.reload()" class="btn btn--gold">Submit Another Inquiry</button>
+      </div>
+
       <script>
-        document.getElementById('whatsappEnquiryForm').addEventListener('submit', function(e) {
+        const form = document.getElementById('proEnquiryForm');
+        const thankYouBox = document.getElementById('proThankYouBox');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
           e.preventDefault();
-          var myWhatsApp = "919850158460";
-          var name = document.getElementById('custName').value;
-          var phone = document.getElementById('custPhone').value;
-          var agent = document.getElementById('custAgent').value || "Direct Instagram";
-          var service = document.getElementById('pkg-select').value;
-          var travellers = document.getElementById('custTravellers').value;
-          var date = document.getElementById('custDate').value || "Not decided";
-          var msg = document.getElementById('custMessage').value || "None";
+          submitBtn.innerText = "Submitting...";
+          submitBtn.disabled = true;
 
-          var text = "*New Inquiry - Shree Shyam Tours*%0A%0A" +
-                     "*Name:* " + name + "%0A" +
-                     "*Phone:* " + phone + "%0A" +
-                     "*Service:* " + service + "%0A" +
-                     "*Travellers:* " + travellers + "%0A" +
-                     "*Travel Date:* " + date + "%0A" +
-                     "*Details:* " + msg + "%0A" +
-                     "*Referred By:* " + agent;
+          const formData = new FormData(form);
+          const object = Object.fromEntries(formData);
+          const json = JSON.stringify(object);
 
-          document.getElementById('formStatusMsg').innerHTML = "<strong style='color:#28a745; font-size:15px;'>✅ Thank you! Our management team will contact you soon.</strong>";
-          
-          setTimeout(function() {
-            window.open("https://wa.me/" + myWhatsApp + "?text=" + text, "_blank");
-          }, 1200);
+          fetch('https://web3forms.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: json
+          })
+          .then(async (response) => {
+            if (response.status == 200) {
+              form.style.display = 'none';
+              thankYouBox.style.display = 'block';
+            } else {
+              alert("Something went wrong. Please try again.");
+              submitBtn.innerText = "Request my free quote";
+              submitBtn.disabled = false;
+            }
+          })
+          .catch(error => {
+            alert("Network error. Please check your connection.");
+            submitBtn.innerText = "Request my free quote";
+            submitBtn.disabled = false;
+          });
         });
       </script>
       </div>
