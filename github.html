@@ -410,6 +410,274 @@
     const sel = document.getElementById('pkg-select');
     document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => { sel.value = a.dataset.pkg; }));
     document.getElementById('year').textContent = new Date().getFullYear();
+      const baseImg = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==");
+  const q = "?auto=format&fit=crop&w=800&q=80";
+  const photos = {
+    "img-goa": "1512343879784-a960bf40e7f2",
+    "img-manali": "1626621341517-bbf3d9990a23",
+    "img-ladakh": "1581793745862-99fde7fa73d2",
+    "img-darjeeling": "1544735716-392fe2489ffa",
+    "img-waterpark": "1582650625119-3a31f8fa2699",
+    "img-rajasthan": "1599661046289-e31897846e41",
+    "img-maldives": "1514282401047-d79a71a590e8",
+    "img-dubai": "1512453979798-5ea266f8880c",
+    "img-saudi": "1591604129939-f1efa4d9f7fa",
+    "img-srilanka": "1586613835341-78c143aef52c",
+    "img-nepal": "1544735716-ea9ef790f501",
+    "img-bali": "1537996194471-e657df975ab4"
+  };
+  for (let id in photos) {
+    let el = document.getElementById(id);
+    if (el) el.src = baseImg + photos[id] + q;
+  }
+
   </script>
+        <!-- SECOND WINDOW: DOMESTIC & INTERNATIONAL FULL DETAIL PAGE START -->
+<div id="destModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#f8fafc; z-index:10000; overflow-y:auto;">
+  <!-- Top Sticky Navigation -->
+  <div style="background:#0f2347; color:#ffffff; padding:14px 20px; position:sticky; top:0; z-index:10001; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #d4af37;">
+    <button onclick="closeDestPage()" style="background:#d4af37; color:#0f2347; border:none; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; font-size:14px;">&larr; Back to Home</button>
+    <span style="font-weight:800; color:#d4af37; font-size:14px;">SHREE SHYAM TOURS &amp; TRAVELS</span>
+    <a href="#contact" onclick="bookSelectedDest()" style="background:#ffffff; color:#0f2347; padding:8px 16px; border-radius:8px; font-weight:800; text-decoration:none; font-size:13px;">Book Tour &rarr;</a>
+  </div>
+
+  <!-- Hero Banner -->
+  <div style="position:relative; height:330px; background:#0f2347;">
+    <img id="dm-hero-img" style="width:100%; height:100%; object-fit:cover; opacity:0.65;" />
+    <div style="position:absolute; bottom:25px; left:50%; transform:translateX(-50%); width:90%; max-width:1050px; color:#ffffff;">
+      <span id="dm-badge" style="background:#d4af37; color:#0f2347; padding:5px 14px; border-radius:20px; font-size:12px; font-weight:800; text-transform:uppercase;"></span>
+      <h1 id="dm-title" style="font-size:32px; margin:10px 0 6px 0; text-shadow:0 2px 10px rgba(0,0,0,0.6);"></h1>
+      <p id="dm-sub" style="font-size:15.5px; color:#f1f5f9; max-width:780px; text-shadow:0 1px 6px rgba(0,0,0,0.6);"></p>
+    </div>
+  </div>
+
+  <!-- Main Detail Body -->
+  <div style="max-width:1050px; margin:30px auto; padding:0 20px 100px 20px;">
+    
+    <!-- Suggested Days & Culture Info Box -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:40px;">
+      <div style="background:#ffffff; border-left:5px solid #0f2347; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+        <h3 style="color:#0f2347; font-size:18px; margin:0 0 8px 0;">🗓️ Suggested Tour Duration</h3>
+        <p id="dm-days" style="color:#333; font-size:14.5px; margin:0; line-height:1.5;"></p>
+      </div>
+      <div style="background:#ffffff; border-left:5px solid #d4af37; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+        <h3 style="color:#0f2347; font-size:18px; margin:0 0 8px 0;">🏛️ Local Culture &amp; Travel Vibe</h3>
+        <p id="dm-culture" style="color:#333; font-size:14.5px; margin:0; line-height:1.5;"></p>
+      </div>
+    </div>
+
+    <!-- Activities -->
+    <h2 style="color:#0f2347; font-size:24px; border-left:5px solid #d4af37; padding-left:12px; margin-bottom:20px;">🎯 Must-Do Activities &amp; Experiences</h2>
+    <div id="dm-activities" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:45px;"></div>
+
+    <!-- Attractive Places -->
+    <h2 style="color:#0f2347; font-size:24px; border-left:5px solid #d4af37; padding-left:12px; margin-bottom:20px;">📸 Most Attractive Places to Visit</h2>
+    <div id="dm-places" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:45px;"></div>
+
+    <!-- Bottom CTA -->
+    <div style="background:linear-gradient(135deg, #0f2347 0%, #1e3c72 100%); color:#ffffff; padding:30px; border-radius:16px; text-align:center; border:2px solid #d4af37;">
+      <h3 style="font-size:24px; color:#d4af37; margin-bottom:8px;">Want Complete Itinerary &amp; Best Price?</h3>
+      <p style="color:#d0d8e8; margin-bottom:20px;">Get customized hotel, flight/train &amp; sightseeing package with <strong>Flat 10% Group Discount (10+ Pax)</strong>.</p>
+      <a href="#contact" onclick="bookSelectedDest()" style="background:#d4af37; color:#0f2347; padding:13px 28px; border-radius:10px; font-weight:800; text-decoration:none; font-size:16px; display:inline-block;">Get Free Custom Quote Now &rarr;</a>
+    </div>
+  </div>
+
+  <!-- YOUTUBE VIDEO POPUP (Appears at Bottom-Right for International Trips) -->
+  <div id="ytPopup" style="display:none; position:fixed; bottom:20px; right:20px; width:330px; max-width:90%; background:#0f2347; color:#ffffff; border:2px solid #d4af37; border-radius:14px; padding:15px; box-shadow:0 12px 30px rgba(0,0,0,0.45); z-index:10005;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span style="background:#ff0000; color:#ffffff; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px;">▶ YOUTUBE TOUR GUIDE</span>
+      <button onclick="document.getElementById('ytPopup').style.display='none'" style="background:none; border:none; color:#d0d8e8; font-size:18px; cursor:pointer; font-weight:bold;">&times;</button>
+    </div>
+    <h4 id="yt-title" style="font-size:15px; color:#d4af37; margin:0 0 6px 0;"></h4>
+    <p style="font-size:12.5px; color:#e2e8f0; margin:0 0 12px 0; line-height:1.4;">Dekhein wahan kaisa mahol hai, hotels aur ghumne layak jagah ka live video tour guide!</p>
+    <a id="yt-link" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background:#ff0000; color:#ffffff; font-weight:800; padding:10px; border-radius:8px; text-decoration:none; font-size:13.5px;">Watch Full Guide on YouTube &rarr;</a>
+  </div>
+</div>
+
+<script>
+  const uBase = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==");
+  const uEnd = "?auto=format&fit=crop&w=800&q=80";
+  const ytBase = atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vcmVzdWx0cz9zZWFyY2hfcXVlcnk9");
+  let currentSelectedTour = "";
+
+  const destDatabase = {
+    "kerala": {
+      isIntl: false,
+      badge: "🇮🇳 Domestic • God's Own Country",
+      title: "Kerala Backwaters, Munnar & Alleppey",
+      sub: "Lush green tea hills, private luxury houseboats, Ayurvedic spas, and serene beaches.",
+      days: "5 Nights / 6 Days (Ideal for covering Kochi, Munnar Hills, Thekkady Wildlife & Alleppey Houseboat).",
+      culture: "Peaceful South Indian hospitality, traditional Kathakali dance, spice plantations, and authentic banana-leaf Sadhya meals.",
+      hero: "1506461883276-594a12b11cf3",
+      activities: [
+        { name: "Private Houseboat Cruise", desc: "Overnight stay in a traditional houseboat with authentic Kerala meals.", img: "1593693397690-362cb9666fc2" },
+        { name: "Tea Plantation & Spice Walk", desc: "Morning walk through Munnar's misty tea estates and cardamom gardens.", img: "1544735716-392fe2489ffa" },
+        { name: "Kathakali & Martial Arts Show", desc: "Watch traditional Kerala classical dance-drama live.", img: "1582510003544-4d00b7f74220" }
+      ],
+      places: [
+        { name: "Alleppey Backwaters", desc: "Famous palm-lined canals, lagoons, and tranquil sunset boat rides.", img: "1602216056096-3b40cc0c9944" },
+        { name: "Munnar Echo Point & Top Station", desc: "Breathtaking misty valleys, waterfalls, and Nilgiri mountain views.", img: "1516690561799-46d8f74f9abf" },
+        { name: "Fort Kochi & Varkala Cliff", desc: "Historic Chinese fishing nets and dramatic red cliff beaches.", img: "1590050752117-238cb0fb12b1" }
+      ]
+    },
+    "goa": {
+      isIntl: false,
+      badge: "🇮🇳 Domestic • Beach & Water Sports",
+      title: "Goa & Grand Island Water Adventure",
+      sub: "Thrilling water sports, golden beaches, Portuguese heritage, and vibrant nightlife.",
+      days: "3 Nights / 4 Days (2 Days North Goa beaches & water sports + 1 Day South Goa & Dudhsagar).",
+      culture: "Lively coastal Indo-Portuguese vibe, beach shacks, Konkani seafood, historic churches, and relaxed holiday atmosphere.",
+      hero: "1512343879784-a960bf40e7f2",
+      activities: [
+        { name: "Scuba Diving & Snorkeling", desc: "Explore underwater coral reefs near Grand Island with certified trainers.", img: "1544551763-46a013bb70d5" },
+        { name: "Parasailing, Jet Ski & Banana Ride", desc: "High-speed water sports combo at Calangute and Baga beaches.", img: "1530053969600-caed2596d242" },
+        { name: "Mandovi River Sunset Cruise", desc: "Evening cruise with live Goan folk dance, music, and dinner.", img: "1507525428034-b723cf961d3e" }
+      ],
+      places: [
+        { name: "Baga & Calangute Beach", desc: "Goa's most lively beaches famous for shacks, water sports, and shopping.", img: "1512343879784-a960bf40e7f2" },
+        { name: "Dudhsagar Waterfalls", desc: "India's tallest four-tiered waterfall surrounded by lush forest.", img: "1432405972618-c60b0225b8f9" },
+        { name: "Aguada Fort & Palolem Beach", desc: "17th-century Portuguese fort overlooking the Arabian Sea.", img: "1587922546307-776227941871" }
+      ]
+    },
+    "manali": {
+      isIntl: false,
+      badge: "🇮🇳 Domestic • Snow & Adventure",
+      title: "Manali, Kasol & Solang Valley",
+      sub: "Snow-covered Himalayan peaks, river rafting, paragliding, and cozy valley resorts.",
+      days: "4 Nights / 5 Days (Covers Manali local, Solang Valley, Atal Tunnel, Kullu & Kasol).",
+      culture: "Warm Himachali Pahadi culture, ancient wooden pagoda temples, apple orchards, and cozy mountain cafes.",
+      hero: "1626621341517-bbf3d9990a23",
+      activities: [
+        { name: "Paragliding & Ziplining in Solang", desc: "Fly high above snow-capped peaks and green pine valleys.", img: "1503220317375-aaad61436b1b" },
+        { name: "Beas River White-Water Rafting", desc: "Thrilling rafting stretch in Kullu with full safety gear.", img: "1530866495561-507c9faab2ed" },
+        { name: "Snow Skiing & ATV Bike Ride", desc: "Enjoy snow tubes, skiing, and quad biking at Rohtang & Sissu.", img: "1483921020237-2ff51e8e4b22" }
+      ],
+      places: [
+
+        <!-- FULL-SCREEN DESTINATION DETAILS VIEW START -->
+<div id="destModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#f8fafc; z-index:10000; overflow-y:auto;">
+  <div style="background:#0f2347; color:#ffffff; padding:14px 20px; position:sticky; top:0; z-index:10001; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #d4af37;">
+    <button onclick="closeDestPage()" style="background:#d4af37; color:#0f2347; border:none; padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer; font-size:14px;">&larr; Back to All Tours</button>
+    <span style="font-weight:800; color:#d4af37; font-size:15px;">SHREE SHYAM TOURS &amp; TRAVELS</span>
+    <a href="#contact" onclick="bookSelectedDest()" style="background:#ffffff; color:#0f2347; padding:8px 16px; border-radius:8px; font-weight:800; text-decoration:none; font-size:13px;">Book Now &rarr;</a>
+  </div>
+
+  <div style="position:relative; height:320px; background:#0f2347;">
+    <img id="dm-hero-img" style="width:100%; height:100%; object-fit:cover; opacity:0.65;" />
+    <div style="position:absolute; bottom:25px; left:50%; transform:translateX(-50%); width:90%; max-width:1050px; color:#ffffff;">
+      <span id="dm-badge" style="background:#d4af37; color:#0f2347; padding:5px 14px; border-radius:20px; font-size:12px; font-weight:800; text-transform:uppercase;"></span>
+      <h1 id="dm-title" style="font-size:32px; margin:10px 0 6px 0; text-shadow:0 2px 10px rgba(0,0,0,0.6);"></h1>
+      <p id="dm-sub" style="font-size:15.5px; color:#f1f5f9; max-width:750px; text-shadow:0 1px 6px rgba(0,0,0,0.6);"></p>
+    </div>
+  </div>
+
+  <div style="max-width:1050px; margin:35px auto; padding:0 20px 60px 20px;">
+    <h2 style="color:#0f2347; font-size:24px; border-left:5px solid #d4af37; padding-left:12px; margin-bottom:20px;">🎯 Thrilling Activities &amp; Experiences</h2>
+    <div id="dm-activities" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:45px;"></div>
+
+    <h2 style="color:#0f2347; font-size:24px; border-left:5px solid #d4af37; padding-left:12px; margin-bottom:20px;">📸 Most Attractive Places to Visit</h2>
+    <div id="dm-places" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:45px;"></div>
+
+    <div style="background:linear-gradient(135deg, #0f2347 0%, #1e3c72 100%); color:#ffffff; padding:30px; border-radius:16px; text-align:center; border:2px solid #d4af37;">
+      <h3 style="font-size:24px; color:#d4af37; margin-bottom:8px;">Ready to Plan This Trip?</h3>
+      <p style="color:#d0d8e8; margin-bottom:20px;">Get customized itinerary, hotel options &amp; <strong>Flat 10% OFF on Group Bookings (10+ Pax)</strong>.</p>
+      <a href="#contact" onclick="bookSelectedDest()" style="background:#d4af37; color:#0f2347; padding:13px 28px; border-radius:10px; font-weight:800; text-decoration:none; font-size:16px; display:inline-block;">Get Free Custom Quote Now &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const uBase = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==");
+  const uEnd = "?auto=format&fit=crop&w=800&q=80";
+  let currentSelectedTour = "";
+
+  const destDatabase = {
+    "kerala": {
+      badge: "🌴 God's Own Country • 5N / 6D",
+      title: "Kerala Backwaters, Munnar & Alleppey",
+      sub: "Lush green tea hills, private luxury houseboats, Ayurvedic spas, and serene beaches.",
+      hero: "1506461883276-594a12b11cf3",
+      activities: [
+        { name: "Private Houseboat Cruise", desc: "Overnight stay in a traditional kettuvallam houseboat with authentic Kerala meals.", img: "1593693397690-362cb9666fc2" },
+        { name: "Tea Plantation & Spice Walk", desc: "Guided morning walk through Munnar's misty tea estates and cardamom gardens.", img: "1544735716-392fe2489ffa" },
+        { name: "Kathakali & Kalaripayattu Show", desc: "Watch traditional Kerala classical dance-drama and ancient martial arts live.", img: "1582510003544-4d00b7f74220" }
+      ],
+      places: [
+        { name: "Alleppey Backwaters", desc: "Famous palm-lined canals, lagoons, and tranquil sunset boat rides.", img: "1602216056096-3b40cc0c9944" },
+        { name: "Munnar Echo Point & Top Station", desc: "Breathtaking misty valleys, waterfalls, and Nilgiri mountain views.", img: "1516690561799-46d8f74f9abf" },
+        { name: "Fort Kochi & Varkala Cliff", desc: "Historic Chinese fishing nets, colonial streets, and dramatic red cliff beaches.", img: "1590050752117-238cb0fb12b1" }
+      ]
+    },
+    "goa": {
+      badge: "🏄‍♂️ Beach & Water Sports • 3N / 4D",
+      title: "Goa & Grand Island Water Adventure",
+      sub: "Thrilling water sports, golden beaches, Portuguese heritage, and vibrant nightlife.",
+      hero: "1512343879784-a960bf40e7f2",
+      activities: [
+        { name: "Scuba Diving & Snorkeling", desc: "Explore underwater coral reefs near Grand Island with certified trainers.", img: "1544551763-46a013bb70d5" },
+        { name: "Parasailing, Jet Ski & Banana Ride", desc: "High-speed water sports combo at Calangute and Baga beaches.", img: "1530053969600-caed2596d242" },
+        { name: "Mandovi River Sunset Cruise", desc: "Evening cruise with live Goan folk dance, music, and dinner.", img: "1507525428034-b723cf961d3e" }
+      ],
+      places: [
+        { name: "Baga & Calangute Beach", desc: "Goa's most lively beaches famous for shacks, water sports, and shopping.", img: "1512343879784-a960bf40e7f2" },
+        { name: "Dudhsagar Waterfalls", desc: "India's tallest four-tiered waterfall surrounded by lush Mollem forest.", img: "1432405972618-c60b0225b8f9" },
+        { name: "Aguada Fort & Palolem Beach", desc: "17th-century Portuguese fort overlooking the Arabian Sea and South Goa bays.", img: "1587922546307-776227941871" }
+      ]
+    },
+    "manali": {
+      badge: "🏔️ Snow & Adventure • 4N / 5D",
+      title: "Manali, Kasol & Solang Valley",
+      sub: "Snow-covered Himalayan peaks, river rafting, paragliding, and cozy valley resorts.",
+      hero: "1626621341517-bbf3d9990a23",
+      activities: [
+        { name: "Paragliding & Ziplining in Solang", desc: "Fly high above snow-capped peaks and green pine valleys.", img: "1503220317375-aaad61436b1b" },
+        { name: "Beas River White-Water Rafting", desc: "Thrilling 7–14 km rafting stretch in Kullu with full safety gear.", img: "1530866495561-507c9faab2ed" },
+        { name: "Snow Skiing & ATV Bike Ride", desc: "Enjoy snow tubes, skiing, and quad biking at Rohtang & Sissu.", img: "1483921020237-2ff51e8e4b22" }
+      ],
+      places: [
+        { name: "Atal Tunnel & Sissu Valley", desc: "World's longest highway tunnel opening into the breathtaking Lahaul snow valley.", img: "1626621341517-bbf3d9990a23" },
+        { name: "Hadimba Devi Temple & Old Manali", desc: "Ancient cedar-forest pagoda temple and riverside cafes.", img: "1593181629936-11c609b8db9b" },
+        { name: "Kasol & Manikaran Sahib", desc: "Scenic Parvati Valley riverside walks and natural hot water springs.", img: "1585506942812-e72b29cef752" }
+      ]
+    },
+    "ladakh": {
+      badge: "🏍️ High-Altitude Expedition • 6N / 7D",
+      title: "Leh-Ladakh, Nubra & Pangong Lake",
+      sub: "Conquer the world's highest motorable passes, turquoise lakes, and white sand dunes.",
+      hero: "1581793745862-99fde7fa73d2",
+      activities: [
+        { name: "Double-Humped Camel Safari", desc: "Ride rare Bactrian camels across the silver sand dunes of Hunder.", img: "1548013146-72479768bada" },
+        { name: "Khardung La Bike / SUV Expedition", desc: "Drive across one of the highest motorable mountain passes in the world.", img: "1581793745862-99fde7fa73d2" },
+        { name: "Lakeside Stargazing Camp", desc: "Overnight luxury tent stay under crystal-clear Milky Way skies at Pangong.", img: "1504280390367-361c6d9f38f4" }
+      ],
+      places: [
+        { name: "Pangong Tso Lake", desc: "Famous color-changing blue lake stretching from India to Tibet.", img: "1581793745862-99fde7fa73d2" },
+        { name: "Nubra Valley & Diskit Monastery", desc: "Giant Maitreya Buddha statue overlooking the Shyok river valley.", img: "1589308078059-be1415eab4c3" },
+        { name: "Magnetic Hill & Sangam Point", desc: "Gravity-defying hill road and confluence of Indus & Zanskar rivers.", img: "1464822759023-fed622ff2c3b" }
+      ]
+    },
+    "darjeeling": {
+      badge: "🍵 Himalayan Mist • 4N / 5D",
+      title: "Darjeeling & Gangtok Escapade",
+      sub: "Golden sunrise over Kanchenjunga, heritage Toy Train, and glacial mountain lakes.",
+      hero: "1544735716-392fe2489ffa",
+      activities: [
+        { name: "Darjeeling Himalayan Toy Train", desc: "UNESCO World Heritage train ride through Batasia Loop.", img: "1544735716-392fe2489ffa" },
+        { name: "Gangtok Ropeway & Yak Safari", desc: "Cable car ride over Gangtok city and yak ride near Tsomgo Lake.", img: "1506905925346-21bda4d32df4" },
+        { name: "Tea Tasting at Happy Valley", desc: "Sample world-famous Darjeeling tea right at the estate.", img: "1558618666-fcd25c85cd64" }
+      ],
+      places: [
+        { name: "Tiger Hill Sunrise Point", desc: "Watch the first golden rays illuminate Mt. Kanchenjunga.", img: "1464822759023-fed622ff2c3b" },
+        { name: "Tsomgo Lake & Nathula Pass", desc: "Sacred glacial lake at 12,313 ft and historic Indo-China border pass.", img: "1506905925346-21bda4d32df4" },
+        { name: "MG Marg & Rock Garden", desc: "Vibrant pedestrian mall road in Gangtok and tiered waterfalls.", img: "1544735716-392fe2489ffa" }
+      ]
+    },
+    "waterpark": {
+      badge: "💦 Group Splash Deals • 1–2 Days",
+      title: "Imagicaa, Wet'nJoy & Water Park Packages",
+      sub: "Special discounted group tickets, AC bus transfers, and resort stays for families & schools.",
+      hero: "1582650625119-3a31f8fa2699",
+      activities: [
+
 </body>
 </html>
