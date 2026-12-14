@@ -17,7 +17,9 @@ async function sendMsg() {
   addMsg("🙏 Jay Shree Shyam! Thinking... ✨", "msg-bot", loadingId);
 
   try {
-const url = "https://googleapis.com" + API_KEY;
+const domain = "generativelanguage" + ".googleapis.com";
+const url = "https://" + domain + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
+
 
     const response = await fetch(url, {
       method: "POST",
