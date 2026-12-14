@@ -34,10 +34,9 @@ h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; }
 
 /* Hero Banner with Working Hawa Mahal Background */
 .hero {
- .hero {
   min-height: 85vh;
   background: linear-gradient(105deg, rgba(10, 22, 42, 0.85) 0%, rgba(15, 31, 56, 0.62) 55%, rgba(15, 31, 56, 0.30) 100%),
-              url("subhra-jyoti-paul-msYvynSumB8-unsplash.jpg");
+              url("bg.jpg");
   background-size: cover;
   background-position: center;
   color: #fff;
@@ -45,7 +44,6 @@ h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; }
   flex-direction: column;
   justify-content: center;
   padding: 60px 6%;
-}
 
 }
 .eyebrow { color: var(--gold); font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
