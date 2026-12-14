@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shree Shyam Tours - Royal Heritage</title>
+  <title>Shree Shyam Tours - Royal Heritage & Tourism</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="stylesheet" href="https://googleapis.com">
   <link rel="stylesheet" href="style.css">
@@ -26,16 +26,16 @@
     </div>
   </header>
 
-  <!-- 2. Hero Section -->
+  <!-- 2. Hero Section with Royal Hindi Phrase -->
   <section class="hero">
     <div class="hero__bg"></div>
     <div class="container hero__content">
-      <p class="eyebrow">ROYAL HERITAGE EXPEDITIONS</p>
+      <p class="eyebrow">PADHARO MHARE DESH • ROYAL EXPEDITIONS</p>
       <h1>Apni <span>Virasat</span> Ko Kareeb Se Dekhein</h1>
-      <p class="hero__lead">Bharat ke sabse khoobsurat qilon, mahalon aur aitihasik heritage sites ki sair karein Shree Shyam Tours ke saath.</p>
+      <p class="hero__lead">Discover India’s timeless forts, royal palaces, and architectural wonders with curated heritage journeys by Shree Shyam Tours.</p>
       <div class="hero__actions">
-        <a href="#places" class="btn btn--gold">Places Explore Karein</a>
-        <a href="#places" class="btn btn--ghost">Tour Details</a>
+        <a href="#places" class="btn btn--gold">Explore Destinations</a>
+        <a href="#places" class="btn btn--ghost">View Packages</a>
       </div>
       <ul class="hero__stats">
         <li><strong>50+</strong><span>Heritage Sites</span></li>
@@ -48,19 +48,19 @@
   <!-- 3. Trust Strip -->
   <div class="trust">
     <div class="container trust__inner">
-      <span>Verified Heritage Tours</span><i></i>
-      <span>Best Price Guarantee</span><i></i>
+      <span>Atithi Devo Bhava</span><i></i>
+      <span>Curated Heritage Tours</span><i></i>
       <span>Expert Local Guides</span>
     </div>
   </div>
 
-  <!-- 4. Mashhoor Heritage Places (Direct Working HD Photos ke saath) -->
+  <!-- 4. Featured Heritage Places -->
   <section class="section section--tint" id="places">
     <div class="container">
       <div class="section__head">
         <p class="eyebrow eyebrow--dark">CURATED DESTINATIONS</p>
-        <h2>Mashhoor Heritage Places</h2>
-        <p>Har jagah ki apni ek shaahi kahani hai. Apni pasandida manzil chunein.</p>
+        <h2>Iconic Heritage Landmarks</h2>
+        <p>Every monument tells a timeless story of royalty, art, and devotion. Choose your next journey.</p>
       </div>
 
       <div class="packages">
@@ -71,10 +71,10 @@
             <span class="tag tag--saffron">UNESCO Wonder</span>
             <h3>Taj Mahal, Agra</h3>
             <p class="pkg__route">Agra • Uttar Pradesh</p>
-            <p>Duniya ke saat ajoobon mein se ek, safed sangmarmar ki shandaar imarat.</p>
+            <p>An eternal symbol of love crafted in ivory-white marble and one of the Seven Wonders of the World.</p>
             <div class="pkg__meta">
               <span>Entry: ₹50</span>
-              <a href="#places">Details Dekhein →</a>
+              <a href="#places">View Details →</a>
             </div>
           </div>
         </article>
@@ -85,10 +85,10 @@
             <span class="tag">Royal Palace</span>
             <h3>Hawa Mahal, Jaipur</h3>
             <p class="pkg__route">Jaipur • Rajasthan</p>
-            <p>953 jharokhon wala Pink City ki pehchan aur Rajputana architecture ka namuna.</p>
+            <p>The iconic Palace of Winds featuring 953 intricately carved sandstone jharokhas in the Pink City.</p>
             <div class="pkg__meta">
               <span>Entry: ₹50</span>
-              <a href="#places">Details Dekhein →</a>
+              <a href="#places">View Details →</a>
             </div>
           </div>
         </article>
@@ -99,10 +99,10 @@
             <span class="tag">National Monument</span>
             <h3>India Gate, Delhi</h3>
             <p class="pkg__route">New Delhi • India</p>
-            <p>Desh ke veer jawano ki yaad mein bana ek aitihasik smarak.</p>
+            <p>A majestic sandstone triumphal arch standing proudly in the heart of India's capital.</p>
             <div class="pkg__meta">
               <span>Entry: Free</span>
-              <a href="#places">Details Dekhein →</a>
+              <a href="#places">View Details →</a>
             </div>
           </div>
         </article>
@@ -120,10 +120,10 @@
       <button onclick="toggleChat()" style="background:none;border:none;color:#e0a541;font-size:1.1rem;cursor:pointer;">✖</button>
     </div>
     <div id="chatMessages" style="height:240px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#faf6ef;font-size:0.9rem;">
-      <div style="background:#10233f;color:#fff;padding:10px 12px;border-radius:10px;align-self:flex-start;max-width:85%;">Namaste bhai! Shree Shyam Tours mein swagat hai. Taj Mahal, Jaipur, ya Delhi ke baare mein kuch bhi poochho!</div>
+      <div style="background:#10233f;color:#fff;padding:10px 12px;border-radius:10px;align-self:flex-start;max-width:85%;">Namaste! Welcome to Shree Shyam Tours. Ask me anything about Taj Mahal, Jaipur, or Delhi!</div>
     </div>
     <div style="display:flex;border-top:1px solid #e7e1d6;">
-      <input type="text" id="userInput" placeholder="Yahan likhein..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex:1;padding:12px;border:none;outline:none;">
+      <input type="text" id="userInput" placeholder="Ask about timings, tickets..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex:1;padding:12px;border:none;outline:none;">
       <button onclick="sendMessage()" style="background:#e2672b;color:#fff;border:none;padding:0 16px;font-weight:700;cursor:pointer;">Send</button>
     </div>
   </div>
@@ -141,10 +141,10 @@
       inp.value = "";
       setTimeout(() => {
         const m = txt.toLowerCase();
-        let rep = "Bhai, Taj Mahal, Hawa Mahal ya India Gate ki timing aur ticket ke baare mein poochho!";
-        if (m.includes("taj")) rep = "Taj Mahal Agra mein hai. Ticket ₹50 hai aur Friday band rehta hai.";
-        else if (m.includes("hawa") || m.includes("jaipur")) rep = "Hawa Mahal Jaipur mein hai. Subah 9 se shaam 5 tak khula rehta hai.";
-        else if (m.includes("delhi") || m.includes("india gate")) rep = "India Gate Delhi mein hai aur entry bilkul FREE hai!";
+        let rep = "You can ask me about timings, entry tickets, or best seasons for Taj Mahal, Hawa Mahal, and India Gate!";
+        if (m.includes("taj")) rep = "Taj Mahal is in Agra. Open sunrise to sunset (Closed on Fridays). Indian entry ticket is ₹50.";
+        else if (m.includes("hawa") || m.includes("jaipur")) rep = "Hawa Mahal is in Jaipur. Open 9:00 AM to 5:00 PM daily. Indian entry ticket is ₹50.";
+        else if (m.includes("delhi") || m.includes("india gate")) rep = "India Gate is in New Delhi. It is open 24 hours and entry is completely FREE.";
         addMsg(rep, false);
       }, 400);
     }
@@ -164,3 +164,4 @@
   </script>
 </body>
 </html>
+
