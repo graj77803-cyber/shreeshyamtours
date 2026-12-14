@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Shyam Tours - Home</title>
+  <!-- Tumhari upload ki hui colour combination CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Navbar -->
+  <header class="navbar">
+    <h1 class="logo">ShreeShyamTours</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="details.html">Details</a>
+    </nav>
+  </header>
+
+  <!-- 2. Hero Banner with Heritage Background -->
+  <main class="hero">
+    <h2>Apni Virasat Ko Dekhein!</h2>
+    <p>Bharat ke sabse khoobsurat aur aitihasik tourist places ki sair karein.</p>
+    <a href="explore.html" class="btn">Places Explore Karein</a>
+  </main>
+
+  <!-- 3. Featured Places on 1st Page -->
+  <section class="places-section">
+    <h3>Mashhoor Heritage Places</h3>
+    <div class="places-grid">
+      
+      <div class="card">
+        <img src="https://unsplash.com" alt="Taj Mahal">
+        <h4>Taj Mahal, Agra</h4>
+        <p>Safed sangmarmar ki shandaar imarat aur duniya ke saat ajoobon mein se ek.</p>
+        <a href="details.html" class="btn">Details Dekhein</a>
+      </div>
+
+      <div class="card">
+        <img src="https://unsplash.com" alt="Hawa Mahal">
+        <h4>Hawa Mahal, Jaipur</h4>
+        <p>Pink City ki pehchan aur Rajputana architecture ka behtareen namuna.</p>
+        <a href="details.html" class="btn">Details Dekhein</a>
+      </div>
+
+      <div class="card">
+        <img src="https://unsplash.com" alt="India Gate">
+        <h4>India Gate, Delhi</h4>
+        <p>Desh ke veer jawano ki yaad mein bana ek aitihasik smarak.</p>
+        <a href="details.html" class="btn">Details Dekhein</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. AI Assistant Button -->
+  <button class="ai-toggle-btn" onclick="toggleChat()">💬 AI Guide</button>
+
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <span>🤖 Shree Shyam AI Guide</span>
+      <button onclick="toggleChat()">✖</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="bot-msg">Namaste bhai! Shree Shyam Tours mein swagat hai. Kis jagah ke baare mein jaanna chahte ho?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Yahan likhein..." onkeypress="handleEnter(event)">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
