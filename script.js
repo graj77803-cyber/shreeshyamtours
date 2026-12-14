@@ -17,9 +17,9 @@ async function sendMsg() {
   addMsg("🙏 Jay Shree Shyam! Thinking... ✨", "msg-bot", loadingId);
 
   try {
-const domain = "generativelanguage" + ".googleapis.com";
-const url = "https://" + domain + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
-
+    const host = "generativelanguage" + ".googleapis.com";
+    const path = "/v1beta/models/gemini-2.0-flash:generateContent?key=";
+    const url = "https://" + host + path + API_KEY;
 
     const response = await fetch(url, {
       method: "POST",
@@ -46,14 +46,21 @@ const url = "https://" + domain + "/v1beta/models/gemini-2.5-flash:generateConte
     });
 
     const data = await response.json();
+
+    if (data.error) {
+      document.getElementById(loadingId).innerText =
+        "🙏 Jay Shree Shyam! Error: " + data.error.message;
+      return;
+    }
+
     const aiReply =
       data.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "🙏 Jay Shree Shyam! ✨ Please try asking again, I am here to help plan your royal tour! 🏰";
+      "🙏 Jay Shree Shyam! ✨ How can I help plan your royal tour today? 🏰";
 
     document.getElementById(loadingId).innerText = aiReply;
   } catch (error) {
     document.getElementById(loadingId).innerText =
-      "🙏 Jay Shree Shyam! ⚠️ Network issue, please try again in a moment!";
+      "🙏 Jay Shree Shyam! ⚠️ Connection Error: " + error.message;
   }
 }
 
