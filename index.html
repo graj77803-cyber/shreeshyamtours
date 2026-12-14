@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shree Shyam Tours - Explore Heritage & Tourism</title>
-  <!-- Tumhari CSS file se link -->
+  <title>Shree Shyam Tours - Home</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 1. Top Navigation Bar -->
+  <!-- Navbar -->
   <header class="navbar">
     <h1 class="logo">ShreeShyamTours</h1>
     <nav>
@@ -19,15 +18,15 @@
     </nav>
   </header>
 
-  <!-- 2. Hero Section (Heritage Background Image ke saath) -->
-  <main class="hero" id="home">
+  <!-- Hero Section with Heritage Background -->
+  <main class="hero">
     <h2>Apni Virasat Ko Dekhein!</h2>
-    <p>Bharat ke sabse khoobsurat aur aitihasik tourist places ki sair karein Shree Shyam Tours ke saath.</p>
+    <p>Bharat ke sabse khoobsurat aur aitihasik tourist places ki sair karein.</p>
     <a href="explore.html" class="btn">Places Explore Karein</a>
   </main>
 
-  <!-- 3. Featured Heritage Places Gallery -->
-  <section class="places-section" id="places">
+  <!-- Tourist Places Photo Section -->
+  <section class="places-section">
     <h3>Mashhoor Heritage Places</h3>
     <div class="places-grid">
       
@@ -55,7 +54,7 @@
     </div>
   </section>
 
-  <!-- 4. AI Travel Assistant Widget -->
+  <!-- AI Travel Assistant -->
   <button class="ai-toggle-btn" onclick="toggleChat()">💬 AI Guide</button>
 
   <div class="chat-box" id="chatBox">
@@ -64,15 +63,14 @@
       <button onclick="toggleChat()">✖</button>
     </div>
     <div class="chat-messages" id="chatMessages">
-      <div class="bot-msg">Namaste bhai! Shree Shyam Tours mein swagat hai. Taj Mahal, Jaipur, ya Delhi ke baare mein kuch bhi poochho!</div>
+      <div class="bot-msg">Namaste bhai! Shree Shyam Tours mein swagat hai. Kisi bhi jagah ke baare mein poochho!</div>
     </div>
     <div class="chat-input">
-      <input type="text" id="userInput" placeholder="Yahan sawal likhein..." onkeypress="handleEnter(event)">
+      <input type="text" id="userInput" placeholder="Yahan likhein..." onkeypress="handleEnter(event)">
       <button onclick="sendMessage()">Send</button>
     </div>
   </div>
 
-  <!-- JavaScript file link -->
   <script src="script.js"></script>
 </body>
 </html>
