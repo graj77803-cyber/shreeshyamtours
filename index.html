@@ -6,162 +6,299 @@
   <title>Shree Shyam Tours - Royal Heritage & Tourism</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="stylesheet" href="https://googleapis.com">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --navy: #0f1f38;
+      --gold: #e0a541;
+      --saffron: #e2672b;
+      --cream: #faf6ef;
+      --ink: #1b2433;
+      --muted: #5d6879;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(15, 31, 56, 0.96);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 700 !important;
+    }
+
+    /* Hero Banner */
+    .hero {
+      min-height: 88vh;
+      background: linear-gradient(105deg, rgba(10, 22, 42, 0.88) 0%, rgba(15, 31, 56, 0.65) 55%, rgba(15, 31, 56, 0.35) 100%),
+                  url("https://unsplash.com");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 6%;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+      max-width: 15ch;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--gold); font-style: italic; }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 52ch;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 30px;
+    }
+    .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); background: #ebb556; }
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Trust Strip */
+    .strip {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .strip span { color: var(--gold); margin-right: 6px; }
+
+    /* Destinations Section */
+    .places { padding: 70px 6%; text-align: center; }
+    .places-sub { color: var(--saffron); font-weight: 700; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; }
+    .places h2 { font-size: 2.5rem; color: var(--navy); margin: 8px 0 12px; }
+    .places-desc { color: var(--muted); max-width: 55ch; margin: 0 auto 45px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 31, 56, 0.08);
+      text-align: left;
+      transition: 0.3s;
+      border: 1px solid #ece5d8;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15, 31, 56, 0.15); }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card-body { padding: 22px; }
+    .badge {
+      background: #fdeee4;
+      color: var(--saffron);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+    .card h3 { font-size: 1.4rem; color: var(--navy); margin: 12px 0 4px; }
+    .loc { color: var(--saffron); font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .card-footer {
+      border-top: 1px solid #eee;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+      padding: 25px 6%;
+      font-size: 0.9rem;
+    }
+
+    /* AI Assistant */
+    .ai-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      z-index: 200;
+    }
+    .chat-box {
+      display: none;
+      position: fixed;
+      bottom: 85px;
+      right: 22px;
+      width: 330px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      flex-direction: column;
+      z-index: 200;
+    }
+    .chat-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .chat-msgs {
+      height: 240px;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--cream);
+      font-size: 0.9rem;
+    }
+    .msg-bot { background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 12px; align-self: flex-start; max-width: 85%; }
+    .msg-user { background: var(--gold); color: var(--navy); padding: 10px 14px; border-radius: 12px; align-self: flex-end; max-width: 85%; font-weight: 600; }
+    .chat-in { display: flex; border-top: 1px solid #ddd; }
+    .chat-in input { flex: 1; padding: 12px; border: none; outline: none; font-family: inherit; }
+    .chat-in button { background: var(--saffron); color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
+  </style>
 </head>
 <body>
 
-  <!-- 1. Royal Navbar -->
-  <header class="nav nav--solid">
-    <div class="container nav__inner">
-      <a href="index.html" class="brand">
-        <span class="brand__mark">✦</span>
-        <span class="brand__text">Shree Shyam <em>Tours</em></span>
-      </a>
-      <nav class="nav__links">
-        <a href="index.html">Home</a>
-        <a href="#places">Explore</a>
-        <a href="#places">Details</a>
-        <a href="#places" class="btn btn--gold btn--sm">Book Tour</a>
-      </nav>
-    </div>
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#places">Explore</a>
+      <a href="details.html">Details</a>
+      <a href="#places" class="nav-btn">Book Tour</a>
+    </nav>
   </header>
 
-  <!-- 2. Hero Section with Royal Hindi Phrase -->
+  <!-- Hero Section -->
   <section class="hero">
-    <div class="hero__bg"></div>
-    <div class="container hero__content">
-      <p class="eyebrow">PADHARO MHARE DESH • ROYAL EXPEDITIONS</p>
-      <h1>Apni <span>Virasat</span> Ko Kareeb Se Dekhein</h1>
-      <p class="hero__lead">Discover India’s timeless forts, royal palaces, and architectural wonders with curated heritage journeys by Shree Shyam Tours.</p>
-      <div class="hero__actions">
-        <a href="#places" class="btn btn--gold">Explore Destinations</a>
-        <a href="#places" class="btn btn--ghost">View Packages</a>
-      </div>
-      <ul class="hero__stats">
-        <li><strong>50+</strong><span>Heritage Sites</span></li>
-        <li><strong>10k+</strong><span>Happy Travelers</span></li>
-        <li><strong>24/7</strong><span>AI Travel Guide</span></li>
-      </ul>
+    <div class="eyebrow">PADHARO MHARE DESH • ROYAL EXPEDITIONS</div>
+    <h1>Apni <span>Virasat</span> Ko Kareeb Se Dekhein</h1>
+    <p>Discover India's timeless forts, royal palaces, and architectural wonders with curated heritage journeys by Shree Shyam Tours.</p>
+    <div class="hero-btns">
+      <a href="#places" class="btn-gold">Explore Destinations</a>
+      <a href="details.html" class="btn-outline">Tour Details</a>
     </div>
   </section>
 
-  <!-- 3. Trust Strip -->
-  <div class="trust">
-    <div class="container trust__inner">
-      <span>Atithi Devo Bhava</span><i></i>
-      <span>Curated Heritage Tours</span><i></i>
-      <span>Expert Local Guides</span>
-    </div>
+  <!-- Trust Strip -->
+  <div class="strip">
+    <div><span>✦</span> Atithi Devo Bhava</div>
+    <div><span>✦</span> Curated Heritage Tours</div>
+    <div><span>✦</span> 24/7 AI Travel Assistant</div>
   </div>
 
-  <!-- 4. Featured Heritage Places -->
-  <section class="section section--tint" id="places">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow eyebrow--dark">CURATED DESTINATIONS</p>
-        <h2>Iconic Heritage Landmarks</h2>
-        <p>Every monument tells a timeless story of royalty, art, and devotion. Choose your next journey.</p>
+  <!-- Featured Places -->
+  <section class="places" id="places">
+    <div class="places-sub">CURATED DESTINATIONS</div>
+    <h2>Iconic Heritage Landmarks</h2>
+    <p class="places-desc">Every monument tells a timeless story of royalty, art, and devotion. Choose your next journey.</p>
+
+    <div class="grid">
+      
+      <div class="card">
+        <img src="https://unsplash.com" alt="Taj Mahal">
+        <div class="card-body">
+          <span class="badge">UNESCO Wonder</span>
+          <h3>Taj Mahal, Agra</h3>
+          <div class="loc">Agra • Uttar Pradesh</div>
+          <p>An eternal symbol of love crafted in ivory-white marble and one of the Seven Wonders of the World.</p>
+          <div class="card-footer">
+            <span>Entry: ₹50</span>
+            <a href="details.html" style="color: #e2672b; text-decoration: none;">View Details →</a>
+          </div>
+        </div>
       </div>
 
-      <div class="packages">
-        
-        <article class="pkg">
-          <div class="pkg__img" style="background-image: url('https://unsplash.com');"></div>
-          <div class="pkg__body">
-            <span class="tag tag--saffron">UNESCO Wonder</span>
-            <h3>Taj Mahal, Agra</h3>
-            <p class="pkg__route">Agra • Uttar Pradesh</p>
-            <p>An eternal symbol of love crafted in ivory-white marble and one of the Seven Wonders of the World.</p>
-            <div class="pkg__meta">
-              <span>Entry: ₹50</span>
-              <a href="#places">View Details →</a>
-            </div>
+      <div class="card">
+        <img src="https://unsplash.com" alt="Hawa Mahal">
+        <div class="card-body">
+          <span class="badge">Royal Palace</span>
+          <h3>Hawa Mahal, Jaipur</h3>
+          <div class="loc">Jaipur • Rajasthan</div>
+          <p>The iconic Palace of Winds featuring 953 intricately carved sandstone jharokhas in the Pink City.</p>
+          <div class="card-footer">
+            <span>Entry: ₹50</span>
+            <a href="details.html" style="color: #e2672b; text-decoration: none;">View Details →</a>
           </div>
-        </article>
-
-        <article class="pkg">
-          <div class="pkg__img" style="background-image: url('https://unsplash.com');"></div>
-          <div class="pkg__body">
-            <span class="tag">Royal Palace</span>
-            <h3>Hawa Mahal, Jaipur</h3>
-            <p class="pkg__route">Jaipur • Rajasthan</p>
-            <p>The iconic Palace of Winds featuring 953 intricately carved sandstone jharokhas in the Pink City.</p>
-            <div class="pkg__meta">
-              <span>Entry: ₹50</span>
-              <a href="#places">View Details →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pkg">
-          <div class="pkg__img" style="background-image: url('https://unsplash.com');"></div>
-          <div class="pkg__body">
-            <span class="tag">National Monument</span>
-            <h3>India Gate, Delhi</h3>
-            <p class="pkg__route">New Delhi • India</p>
-            <p>A majestic sandstone triumphal arch standing proudly in the heart of India's capital.</p>
-            <div class="pkg__meta">
-              <span>Entry: Free</span>
-              <a href="#places">View Details →</a>
-            </div>
-          </div>
-        </article>
-
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 5. AI Travel Assistant -->
-  <button onclick="toggleChat()" style="position:fixed;bottom:20px;right:20px;z-index:99;background:#e0a541;color:#10233f;border:none;padding:14px 22px;border-radius:50px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.3);">💬 AI Guide</button>
-
-  <div id="chatBox" style="display:none;position:fixed;bottom:80px;right:20px;z-index:99;width:320px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.25);overflow:hidden;flex-direction:column;">
-    <div style="background:#10233f;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;">
-      <span>🤖 Shree Shyam AI Guide</span>
-      <button onclick="toggleChat()" style="background:none;border:none;color:#e0a541;font-size:1.1rem;cursor:pointer;">✖</button>
-    </div>
-    <div id="chatMessages" style="height:240px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#faf6ef;font-size:0.9rem;">
-      <div style="background:#10233f;color:#fff;padding:10px 12px;border-radius:10px;align-self:flex-start;max-width:85%;">Namaste! Welcome to Shree Shyam Tours. Ask me anything about Taj Mahal, Jaipur, or Delhi!</div>
-    </div>
-    <div style="display:flex;border-top:1px solid #e7e1d6;">
-      <input type="text" id="userInput" placeholder="Ask about timings, tickets..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex:1;padding:12px;border:none;outline:none;">
-      <button onclick="sendMessage()" style="background:#e2672b;color:#fff;border:none;padding:0 16px;font-weight:700;cursor:pointer;">Send</button>
-    </div>
-  </div>
-
-  <script>
-    function toggleChat() {
-      const box = document.getElementById("chatBox");
-      box.style.display = box.style.display === "flex" ? "none" : "flex";
-    }
-    function sendMessage() {
-      const inp = document.getElementById("userInput");
-      const txt = inp.value.trim();
-      if (!txt) return;
-      addMsg(txt, true);
-      inp.value = "";
-      setTimeout(() => {
-        const m = txt.toLowerCase();
-        let rep = "You can ask me about timings, entry tickets, or best seasons for Taj Mahal, Hawa Mahal, and India Gate!";
-        if (m.includes("taj")) rep = "Taj Mahal is in Agra. Open sunrise to sunset (Closed on Fridays). Indian entry ticket is ₹50.";
-        else if (m.includes("hawa") || m.includes("jaipur")) rep = "Hawa Mahal is in Jaipur. Open 9:00 AM to 5:00 PM daily. Indian entry ticket is ₹50.";
-        else if (m.includes("delhi") || m.includes("india gate")) rep = "India Gate is in New Delhi. It is open 24 hours and entry is completely FREE.";
-        addMsg(rep, false);
-      }, 400);
-    }
-    function addMsg(t, isUser) {
-      const box = document.getElementById("chatMessages");
-      const d = document.createElement("div");
-      d.style.padding = "10px 12px";
-      d.style.borderRadius = "10px";
-      d.style.maxWidth = "85%";
-      d.style.background = isUser ? "#e0a541" : "#10233f";
-      d.style.color = isUser ? "#10233f" : "#fff";
-      d.style.alignSelf = isUser ? "flex-end" : "flex-start";
-      d.innerText = t;
-      box.appendChild(d);
-      box.scrollTop = box.scrollHeight;
-    }
-  </script>
-</body>
-</html>
-
+      <div class="card">
