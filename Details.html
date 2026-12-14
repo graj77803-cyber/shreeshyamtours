@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package Details</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 20px; background: #f9f9f9; color: #1a1a1a; }
+    .container { max-width: 700px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .badge { background: #f4b41a; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    h1 { margin: 10px 0 5px; }
+    .route { color: #d97706; font-weight: bold; margin-bottom: 15px; }
+    .highlights { background: #fffbeb; padding: 15px; border-radius: 8px; margin: 15px 0; }
+    input, textarea, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
+    button { background: #f4b41a; border: none; font-weight: bold; cursor: pointer; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" style="text-decoration:none; color:#555;">← Back to Packages</a>
+  <br><br>
+  <span class="badge" id="pkg-duration">Duration</span>
+  <h1 id="pkg-title">Package Name</h1>
+  <div class="route" id="pkg-route">Route Details</div>
+  <p id="pkg-desc">Full description goes here...</p>
+
+  <div class="highlights">
+    <strong>Package Highlights:</strong>
+    <ul id="pkg-highlights"></ul>
+  </div>
+
+  <h3>Enquire for this Package</h3>
+  <form>
+    <input type="text" id="selected-pkg-input" readonly>
+    <input type="text" placeholder="आपका नाम (Your Name)" required>
+    <input type="tel" placeholder="मोबाइल / WhatsApp नंबर" required>
+    <input type="date" required>
+    <input type="number" placeholder="कितने लोग हैं? (Number of Passengers)" required>
+    <button type="submit">Send Enquiry</button>
+  </form>
+</div>
+
+<script>
+  // सभी पैकेजों का डेटा यहाँ सेव रहेगा
+  const packagesData = {
+    "golden-triangle": {
+      title: "Golden Triangle Classic",
+      duration: "5 Nights / 6 Days",
+      route: "Delhi • Agra • Jaipur",
+      desc: "भारत के सबसे प्रसिद्ध टूर सर्किट का अनुभव लें—ताजमहल का सूर्योदय, मुगल किले और जयपुर के शाही महल, पूरी यात्रा में प्राइवेट कार और ड्राइवर के साथ।",
+      highlights: ["ताजमहल और आगरा फोर्ट दर्शन", "जयपुर में आमेर किला और हवा महल", "AC प्राइवेट कैब और अनुभवी ड्राइवर", "3-स्टार / 4-स्टार होटल स्टे और नाश्ता"]
+    },
+    "khatu-shyam": {
+      title: "Khatu Shyam Ji Darshan",
+      duration: "1–3 Days",
+      route: "Jaipur • Khatu • Salasar Balaji",
+      desc: "बाबा श्याम के दर्शन के लिए आरामदायक और सुगम यात्रा, साथ में सालासर बालाजी और जीण माता मंदिर दर्शन का विकल्प।",
+      highlights: ["खाटू श्याम जी VIP/सुगम दर्शन सहायता", "सालासर बालाजी और जीण माता मंदिर विज़िट", "परिवार और बुजुर्गों के लिए आरामदायक गाड़ी", "कस्टमाइज़ेबल पिकअप और ड्रॉप"]
+    },
+    "royal-rajasthan": {
+      title: "Royal Rajasthan",
+      duration: "8 Nights / 9 Days",
+      route: "Jaipur • Jodhpur • Jaisalmer • Udaipur",
+      desc: "शाही किले, रेगिस्तान के धोरे, झीलों के महल और कैमल सफारी का पूरा आनंद लें।",
+      highlights: ["जैसलमेर डेजर्ट कैंप और कैमल सफारी", "उदयपुर में लेक पिछोला बोट राइड", "मेहरानगढ़ और आमेर किला टूर", "पूरी यात्रा में पर्सनल टूरिस्ट वाहन"]
+    },
+    "kerala-backwaters": {
+      title: "Kerala Backwaters",
+      duration: "5 Nights / 6 Days",
+      route: "Cochin • Munnar • Thekkady • Alleppey",
+      desc: "केरल की हरियाली, चाय के बागान और हाउसबोट में शांत बैकवाटर्स का अनुभव।",
+      highlights: ["अल्लेप्पी हाउसबोट स्टे और सभी मील्स", "मुन्नार के चाय बागान और एराविकुलम पार्क", "थेक्कडी वाइल्डलाइफ और स्पाइस गार्डन", "एयरपोर्ट पिकअप और ड्रॉप"]
+    }
+  };
+
+  // URL से पैकेज का नाम पढ़ना
+  const params = new URLSearchParams(window.location.search);
+  const pkgKey = params.get("pkg") || "golden-triangle";
+  const data = packagesData[pkgKey];
+
+  // पेज पर डेटा भरना
+  if (data) {
+    document.getElementById("pkg-title").innerText = data.title;
+    document.getElementById("pkg-duration").innerText = data.duration;
+    document.getElementById("pkg-route").innerText = data.route;
+    document.getElementById("pkg-desc").innerText = data.desc;
+    document.getElementById("selected-pkg-input").value = "Package: " + data.title + " (" + data.duration + ")";
+
+    const list = document.getElementById("pkg-highlights");
+    data.highlights.forEach(item => {
+      const li = document.createElement("li");
+      li.innerText = item;
+      list.appendChild(li);
+    });
+  }
+</script>
+
+</body>
+</html>
