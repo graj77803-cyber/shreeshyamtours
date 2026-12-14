@@ -74,3 +74,136 @@
   <script src="script.js"></script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Shyam Tours - Royal Heritage & Tourism</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="nav nav--solid">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">✦</span>
+        <span class="brand__text">Shree Shyam <em>Tours</em></span>
+      </a>
+      <nav class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="details.html">Details</a>
+        <a href="explore.html" class="btn btn--gold btn--sm">Book Tour</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section (Tumhari CSS wali Hawa Mahal Background ke saath) -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__content">
+      <p class="eyebrow">ROYAL HERITAGE EXPEDITIONS</p>
+      <h1>Apni <span>Virasat</span> Ko Kareeb Se Dekhein</h1>
+      <p class="hero__lead">Bharat ke sabse shandaar qilon, mahalon aur aitihasik heritage sites ki royal sair karein Shree Shyam Tours ke saath.</p>
+      <div class="hero__actions">
+        <a href="explore.html" class="btn btn--gold">Places Explore Karein</a>
+        <a href="details.html" class="btn btn--ghost">Tour Details</a>
+      </div>
+      <ul class="hero__stats">
+        <li><strong>50+</strong><span>Heritage Sites</span></li>
+        <li><strong>10k+</strong><span>Happy Travelers</span></li>
+        <li><strong>24/7</strong><span>AI Travel Guide</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <div class="trust">
+    <div class="container trust__inner">
+      <span>Verified Heritage Tours</span><i></i>
+      <span>Best Price Guarantee</span><i></i>
+      <span>Expert Local Guides</span>
+    </div>
+  </div>
+
+  <!-- Featured Packages / Places Section -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow eyebrow--dark">CURATED DESTINATIONS</p>
+        <h2>Mashhoor Heritage Places</h2>
+        <p>Har jagah ki apni ek shaahi kahani hai. Apni pasandida manzil chunein.</p>
+      </div>
+
+      <div class="packages">
+        
+        <article class="pkg">
+          <div class="pkg__img" style="background-image: url('https://unsplash.com');"></div>
+          <div class="pkg__body">
+            <span class="tag tag--saffron">UNESCO Wonder</span>
+            <h3>Taj Mahal, Agra</h3>
+            <p class="pkg__route">Agra • Uttar Pradesh</p>
+            <p>Safed sangmarmar ki shandaar imarat aur duniya ke saat ajoobon mein se ek.</p>
+            <div class="pkg__meta">
+              <span>Entry: ₹50</span>
+              <a href="details.html">Details Dekhein →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <div class="pkg__img" style="background-image: url('https://unsplash.com');"></div>
+          <div class="pkg__body">
+            <span class="tag">Royal Palace</span>
+            <h3>Hawa Mahal, Jaipur</h3>
+            <p class="pkg__route">Jaipur • Rajasthan</p>
+            <p>953 jharokhon wala Pink City ki pehchan aur Rajputana architecture ka namuna.</p>
+            <div class="pkg__meta">
+              <span>Entry: ₹50</span>
+              <a href="details.html">Details Dekhein →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg">
+          <div class="pkg__img" style="background-image: url('https://unsplash.com');"></div>
+          <div class="pkg__body">
+            <span class="tag">National Monument</span>
+            <h3>India Gate, Delhi</h3>
+            <p class="pkg__route">New Delhi • India</p>
+            <p>Desh ke veer jawano ki yaad mein bana ek aitihasik smarak.</p>
+            <div class="pkg__meta">
+              <span>Entry: Free</span>
+              <a href="details.html">Details Dekhein →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Travel Assistant -->
+  <button onclick="toggleChat()" style="position:fixed;bottom:20px;right:20px;z-index:99;background:#e0a541;color:#10233f;border:none;padding:14px 22px;border-radius:50px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.3);">💬 AI Guide</button>
+
+  <div id="chatBox" style="display:none;position:fixed;bottom:80px;right:20px;z-index:99;width:320px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.25);overflow:hidden;flex-direction:column;">
+    <div style="background:#10233f;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;">
+      <span>🤖 Shree Shyam AI Guide</span>
+      <button onclick="toggleChat()" style="background:none;border:none;color:#e0a541;font-size:1.1rem;cursor:pointer;">✖</button>
+    </div>
+    <div id="chatMessages" style="height:240px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#faf6ef;font-size:0.9rem;">
+      <div style="background:#10233f;color:#fff;padding:10px 12px;border-radius:10px;align-self:flex-start;max-width:85%;">Namaste bhai! Shree Shyam Tours mein swagat hai. Taj Mahal, Jaipur, ya Delhi ke baare mein kuch bhi poochho!</div>
+    </div>
+    <div style="display:flex;border-top:1px solid #e7e1d6;">
+      <input type="text" id="userInput" placeholder="Yahan likhein..." onkeypress="handleEnter(event)" style="flex:1;padding:12px;border:none;outline:none;">
+      <button onclick="sendMessage()" style="background:#e2672b;color:#fff;border:none;padding:0 16px;font-weight:700;cursor:pointer;">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
