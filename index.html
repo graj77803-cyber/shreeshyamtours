@@ -3,90 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shree Shyam Tours - Home</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <!-- Navbar -->
-  <header class="navbar">
-    <h1 class="logo">ShreeShyamTours</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="explore.html">Explore</a>
-      <a href="details.html">Details</a>
-    </nav>
-  </header>
-
-  <!-- Hero Section with Heritage Background -->
-  <main class="hero">
-    <h2>Apni Virasat Ko Dekhein!</h2>
-    <p>Bharat ke sabse khoobsurat aur aitihasik tourist places ki sair karein.</p>
-    <a href="explore.html" class="btn">Places Explore Karein</a>
-  </main>
-
-  <!-- Tourist Places Photo Section -->
-  <section class="places-section">
-    <h3>Mashhoor Heritage Places</h3>
-    <div class="places-grid">
-      
-      <div class="card">
-        <img src="https://unsplash.com" alt="Taj Mahal">
-        <h4>Taj Mahal, Agra</h4>
-        <p>Duniya ke saat ajoobon mein se ek, safed sangmarmar ki shandaar imarat.</p>
-        <a href="details.html" class="btn">Details Dekhein</a>
-      </div>
-
-      <div class="card">
-        <img src="https://unsplash.com" alt="Hawa Mahal">
-        <h4>Hawa Mahal, Jaipur</h4>
-        <p>Pink City ki pehchan aur Rajputana architecture ka behtareen namuna.</p>
-        <a href="details.html" class="btn">Details Dekhein</a>
-      </div>
-
-      <div class="card">
-        <img src="https://unsplash.com" alt="India Gate">
-        <h4>India Gate, Delhi</h4>
-        <p>Desh ke veer jawano ki yaad mein bana ek aitihasik smarak.</p>
-        <a href="details.html" class="btn">Details Dekhein</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- AI Travel Assistant -->
-  <button class="ai-toggle-btn" onclick="toggleChat()">💬 AI Guide</button>
-
-  <div class="chat-box" id="chatBox">
-    <div class="chat-header">
-      <span>🤖 Shree Shyam AI Guide</span>
-      <button onclick="toggleChat()">✖</button>
-    </div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="bot-msg">Namaste bhai! Shree Shyam Tours mein swagat hai. Kisi bhi jagah ke baare mein poochho!</div>
-    </div>
-    <div class="chat-input">
-      <input type="text" id="userInput" placeholder="Yahan likhein..." onkeypress="handleEnter(event)">
-      <button onclick="sendMessage()">Send</button>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shree Shyam Tours - Royal Heritage & Tourism</title>
+  <title>Shree Shyam Tours - Royal Heritage</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="stylesheet" href="https://googleapis.com">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- 1. Royal Navbar -->
   <header class="nav nav--solid">
     <div class="container nav__inner">
       <a href="index.html" class="brand">
@@ -95,23 +19,23 @@
       </a>
       <nav class="nav__links">
         <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="details.html">Details</a>
-        <a href="explore.html" class="btn btn--gold btn--sm">Book Tour</a>
+        <a href="#places">Explore</a>
+        <a href="#places">Details</a>
+        <a href="#places" class="btn btn--gold btn--sm">Book Tour</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section (Tumhari CSS wali Hawa Mahal Background ke saath) -->
+  <!-- 2. Hero Section -->
   <section class="hero">
     <div class="hero__bg"></div>
     <div class="container hero__content">
       <p class="eyebrow">ROYAL HERITAGE EXPEDITIONS</p>
       <h1>Apni <span>Virasat</span> Ko Kareeb Se Dekhein</h1>
-      <p class="hero__lead">Bharat ke sabse shandaar qilon, mahalon aur aitihasik heritage sites ki royal sair karein Shree Shyam Tours ke saath.</p>
+      <p class="hero__lead">Bharat ke sabse khoobsurat qilon, mahalon aur aitihasik heritage sites ki sair karein Shree Shyam Tours ke saath.</p>
       <div class="hero__actions">
-        <a href="explore.html" class="btn btn--gold">Places Explore Karein</a>
-        <a href="details.html" class="btn btn--ghost">Tour Details</a>
+        <a href="#places" class="btn btn--gold">Places Explore Karein</a>
+        <a href="#places" class="btn btn--ghost">Tour Details</a>
       </div>
       <ul class="hero__stats">
         <li><strong>50+</strong><span>Heritage Sites</span></li>
@@ -121,7 +45,7 @@
     </div>
   </section>
 
-  <!-- Trust Strip -->
+  <!-- 3. Trust Strip -->
   <div class="trust">
     <div class="container trust__inner">
       <span>Verified Heritage Tours</span><i></i>
@@ -130,8 +54,8 @@
     </div>
   </div>
 
-  <!-- Featured Packages / Places Section -->
-  <section class="section section--tint">
+  <!-- 4. Mashhoor Heritage Places (Direct Working HD Photos ke saath) -->
+  <section class="section section--tint" id="places">
     <div class="container">
       <div class="section__head">
         <p class="eyebrow eyebrow--dark">CURATED DESTINATIONS</p>
@@ -147,10 +71,10 @@
             <span class="tag tag--saffron">UNESCO Wonder</span>
             <h3>Taj Mahal, Agra</h3>
             <p class="pkg__route">Agra • Uttar Pradesh</p>
-            <p>Safed sangmarmar ki shandaar imarat aur duniya ke saat ajoobon mein se ek.</p>
+            <p>Duniya ke saat ajoobon mein se ek, safed sangmarmar ki shandaar imarat.</p>
             <div class="pkg__meta">
               <span>Entry: ₹50</span>
-              <a href="details.html">Details Dekhein →</a>
+              <a href="#places">Details Dekhein →</a>
             </div>
           </div>
         </article>
@@ -164,7 +88,7 @@
             <p>953 jharokhon wala Pink City ki pehchan aur Rajputana architecture ka namuna.</p>
             <div class="pkg__meta">
               <span>Entry: ₹50</span>
-              <a href="details.html">Details Dekhein →</a>
+              <a href="#places">Details Dekhein →</a>
             </div>
           </div>
         </article>
@@ -178,7 +102,7 @@
             <p>Desh ke veer jawano ki yaad mein bana ek aitihasik smarak.</p>
             <div class="pkg__meta">
               <span>Entry: Free</span>
-              <a href="details.html">Details Dekhein →</a>
+              <a href="#places">Details Dekhein →</a>
             </div>
           </div>
         </article>
@@ -187,7 +111,7 @@
     </div>
   </section>
 
-  <!-- AI Travel Assistant -->
+  <!-- 5. AI Travel Assistant -->
   <button onclick="toggleChat()" style="position:fixed;bottom:20px;right:20px;z-index:99;background:#e0a541;color:#10233f;border:none;padding:14px 22px;border-radius:50px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.3);">💬 AI Guide</button>
 
   <div id="chatBox" style="display:none;position:fixed;bottom:80px;right:20px;z-index:99;width:320px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.25);overflow:hidden;flex-direction:column;">
@@ -199,11 +123,44 @@
       <div style="background:#10233f;color:#fff;padding:10px 12px;border-radius:10px;align-self:flex-start;max-width:85%;">Namaste bhai! Shree Shyam Tours mein swagat hai. Taj Mahal, Jaipur, ya Delhi ke baare mein kuch bhi poochho!</div>
     </div>
     <div style="display:flex;border-top:1px solid #e7e1d6;">
-      <input type="text" id="userInput" placeholder="Yahan likhein..." onkeypress="handleEnter(event)" style="flex:1;padding:12px;border:none;outline:none;">
+      <input type="text" id="userInput" placeholder="Yahan likhein..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex:1;padding:12px;border:none;outline:none;">
       <button onclick="sendMessage()" style="background:#e2672b;color:#fff;border:none;padding:0 16px;font-weight:700;cursor:pointer;">Send</button>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    function toggleChat() {
+      const box = document.getElementById("chatBox");
+      box.style.display = box.style.display === "flex" ? "none" : "flex";
+    }
+    function sendMessage() {
+      const inp = document.getElementById("userInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      addMsg(txt, true);
+      inp.value = "";
+      setTimeout(() => {
+        const m = txt.toLowerCase();
+        let rep = "Bhai, Taj Mahal, Hawa Mahal ya India Gate ki timing aur ticket ke baare mein poochho!";
+        if (m.includes("taj")) rep = "Taj Mahal Agra mein hai. Ticket ₹50 hai aur Friday band rehta hai.";
+        else if (m.includes("hawa") || m.includes("jaipur")) rep = "Hawa Mahal Jaipur mein hai. Subah 9 se shaam 5 tak khula rehta hai.";
+        else if (m.includes("delhi") || m.includes("india gate")) rep = "India Gate Delhi mein hai aur entry bilkul FREE hai!";
+        addMsg(rep, false);
+      }, 400);
+    }
+    function addMsg(t, isUser) {
+      const box = document.getElementById("chatMessages");
+      const d = document.createElement("div");
+      d.style.padding = "10px 12px";
+      d.style.borderRadius = "10px";
+      d.style.maxWidth = "85%";
+      d.style.background = isUser ? "#e0a541" : "#10233f";
+      d.style.color = isUser ? "#10233f" : "#fff";
+      d.style.alignSelf = isUser ? "flex-end" : "flex-start";
+      d.innerText = t;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
 </body>
 </html>
