@@ -5,21 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shree Shyam Tours and Travels - Inquiry</title>
     <style>
-        
         @import url('https://googleapis.com');
-
-        :root {
-            --navy: #142642;
-            --navy-light: #22406d;
-            --gold: #d4a24c;
-            --gold-light: #f3c978;
-            --saffron: #e8682c;
-            --saffron-dark: #c9521b;
-            --cream: #fbf8f3;
-            --ink: #1a2230;
-            --muted: #5a6577;
-            --line: #e6dfd3;
-        }
 
         * {
             box-sizing: border-box;
@@ -27,58 +13,57 @@
 
         body {
             font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-            /* Tourism Background Image with Halka Dark Navy Tint */
-            background: 
-                linear-gradient(135deg, rgba(12, 24, 44, 0.78) 0%, rgba(20, 38, 66, 0.72) 50%, rgba(10, 18, 32, 0.84) 100%),
-                url('https://unsplash.com') center/cover no-repeat fixed;
+            background-color: #142642;
+            background-image: linear-gradient(135deg, rgba(12, 24, 44, 0.80) 0%, rgba(20, 38, 66, 0.75) 50%, rgba(10, 18, 32, 0.86) 100%), url('https://unsplash.com');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             margin: 0;
-            padding: 28px 16px;
+            padding: 24px 14px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            color: var(--ink);
+            color: #1a2230;
         }
 
         .container {
-            background: rgba(251, 248, 243, 0.96);
-            backdrop-filter: blur(6px);
-            padding: 34px 28px;
+            background: rgba(251, 248, 243, 0.97);
+            padding: 32px 24px;
             border-radius: 22px;
             box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
-            max-width: 520px;
+            max-width: 500px;
             width: 100%;
-            border: 2px solid var(--gold);
-            position: relative;
+            margin: 0 auto;
+            border: 2.5px solid #d4a24c;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 24px;
-            background: radial-gradient(circle at top right, var(--navy-light), var(--navy));
-            padding: 24px 18px;
+            margin-bottom: 22px;
+            background: linear-gradient(135deg, #142642 0%, #22406d 100%);
+            padding: 24px 16px;
             border-radius: 16px;
-            border-bottom: 3px solid var(--gold);
+            border-bottom: 3px solid #d4a24c;
             color: #ffffff;
-            box-shadow: 0 10px 25px rgba(20, 38, 66, 0.25);
         }
 
         .header h1 {
             font-family: 'Cormorant Garamond', Georgia, serif;
             color: #ffffff;
-            font-size: 28px;
+            font-size: 27px;
             font-weight: 700;
             margin: 0 0 6px 0;
             letter-spacing: 0.4px;
         }
 
         .header p {
-            color: var(--gold-light);
+            color: #f3c978;
             font-weight: 600;
             font-size: 13px;
             letter-spacing: 0.5px;
-            margin: 0 0 16px 0;
+            margin: 0 0 14px 0;
             text-transform: uppercase;
         }
 
@@ -90,20 +75,20 @@
         }
 
         .call-btn {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.12);
             color: #ffffff;
             text-decoration: none;
-            padding: 8px 15px;
+            padding: 8px 14px;
             border-radius: 999px;
             font-size: 12.5px;
-            font-weight: 600;
-            border: 1px solid rgba(212, 162, 76, 0.65);
-            transition: all 0.25s ease;
+            font-weight: 700;
+            border: 1px solid #d4a24c;
+            transition: 0.25s;
         }
 
         .call-btn:hover {
-            background: var(--gold);
-            color: var(--navy);
+            background: #d4a24c;
+            color: #142642;
         }
 
         .form-group {
@@ -115,21 +100,76 @@
             font-weight: 700;
             margin-bottom: 6px;
             font-size: 13.5px;
-            color: var(--navy);
+            color: #142642;
         }
 
         input, select, textarea {
             width: 100%;
-            padding: 13px 15px;
-            border: 1.5px solid var(--line);
+            padding: 13px 14px;
+            border: 1.5px solid #e0d8ca;
             border-radius: 12px;
             font-size: 15px;
             font-family: inherit;
             background: #ffffff;
-            color: var(--ink);
-            transition: all 0.25s ease;
+            color: #1a2230;
+        }
 
+        input:focus, select:focus, textarea:focus {
+            border-color: #d4a24c;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 162, 76, 0.25);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #e8682c 0%, #c9521b 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 10px 24px rgba(232, 104, 44, 0.4);
+        }
+
+        .packages-link-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-top: 14px;
+            background: #142642;
+            color: #f3c978;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            border: 2px solid #d4a24c;
+            box-shadow: 0 8px 20px rgba(20, 38, 66, 0.25);
+        }
+
+        #thankYouMessage {
+            display: none;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        #thankYouMessage h2 {
+            color: #16a34a;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        #thankYouMessage p {
+            font-size: 15.5px;
+            color: #1a2230;
+        }
+    </style>
+</head>
 <body>
+
 <div class="container">
     <div id="formSection">
         <div class="header">
@@ -168,7 +208,6 @@
                 <label>Travel Details (Origin, Destination & Date)</label>
                 <textarea id="details" rows="3" placeholder="e.g., Jalgaon to Goa, 15 Passengers, 25 Dec"></textarea>
             </div>
-    
 
             <div class="form-group">
                 <label>Referred By / Agent Name (Optional)</label>
@@ -177,6 +216,7 @@
 
             <button type="submit">Submit Inquiry</button>
         </form>
+
         <a href="github.html" class="packages-link-btn">🌍 View All Tour Packages & Details →</a>
     </div>
 
@@ -184,25 +224,26 @@
         <h2>✅ Inquiry Submitted!</h2>
         <p><strong>Our management team will contact you soon.</strong></p>
         <p style="font-size: 13px; color: #666; margin-top: 15px;">Thank you for choosing Shree Shyam Tours and Travels!</p>
+        <a href="github.html" class="packages-link-btn" style="margin-top: 20px;">🌍 View All Tour Packages & Details →</a>
     </div>
 </div>
 
 <script>
-        const bgImages = [
-        "https://unsplash.com", // Amber Fort Heritage
-        "https://unsplash.com", // Manali Mountains
-        "https://unsplash.com"  // Maldives Beach
+    const bgImages = [
+        "https://unsplash.com",
+        "https://unsplash.com",
+        "https://unsplash.com"
     ];
     let bgIndex = 0;
     setInterval(() => {
         bgIndex = (bgIndex + 1) % bgImages.length;
-        document.body.style.backgroundImage = `linear-gradient(135deg, rgba(12, 24, 44, 0.78) 0%, rgba(20, 38, 66, 0.72) 50%, rgba(10, 18, 32, 0.84) 100%), url('${bgImages[bgIndex]}')`;
+        document.body.style.backgroundImage = `linear-gradient(135deg, rgba(12, 24, 44, 0.80) 0%, rgba(20, 38, 66, 0.75) 50%, rgba(10, 18, 32, 0.86) 100%), url('${bgImages[bgIndex]}')`;
     }, 5000);
-    
+
     document.getElementById('inquiryForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
-        var myWhatsAppNumber = "919834008850"; 
+        var myWhatsAppNumber = "919834008850";
 
         var name = document.getElementById('name').value;
         var phone = document.getElementById('phone').value;
@@ -225,8 +266,6 @@
         }, 1500);
     });
 </script>
-<div style="text-align: center; margin: 18px 0;">
-  <a href="github.html" style="display: inline-block; width: 100%; padding: 13px; background: #142642; color: #ffffff; text-decoration: none
-        
+
 </body>
-</html>  
+</html>
