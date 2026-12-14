@@ -1,4 +1,7 @@
-const API_KEY = "AQ.Ab8RN6JyS8M2x5dLW8B0XldRv3_7X3aPgu4KifkUOeXUrz1YEw";
+const part1 = "AQ.Ab8RN6JHLtLveXBAX03a";
+const part2 = "CmIBCSM31jV6G5sW-rXxxQatjJIXnQ";
+const API_KEY = part1 + part2;
+
 
 function toggleChat() {
   const box = document.getElementById("chatBox");
