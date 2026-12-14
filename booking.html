@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Tour - Shree Shyam Tours</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="details.html">Details</a>
+      <a href="booking.html" class="nav-btn">Book Tour</a>
+    </nav>
+  </header>
+
+  <section class="places">
+    <div class="places-sub">ATITHI DEVO BHAVA</div>
+    <h2>Book Your Heritage Tour</h2>
+    <p class="places-desc">Fill out your details below and our travel experts will arrange a memorable journey.</p>
+
+    <div class="form-box">
+      <form onsubmit="event.preventDefault(); alert('Thank you! Your tour inquiry has been received by Shree Shyam Tours.');">
+        <label><strong>Full Name</strong></label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label><strong>Phone / WhatsApp Number</strong></label>
+        <input type="tel" placeholder="+91 98765 43210" required>
+
+        <label><strong>Select Destination</strong></label>
+        <select>
+          <option>Taj Mahal, Agra</option>
+          <option>Hawa Mahal, Jaipur</option>
+          <option>India Gate, Delhi</option>
+          <option>Ajanta & Ellora Caves, Maharashtra</option>
+        </select>
+
+        <label><strong>Travel Date</strong></label>
+        <input type="date" required>
+
+        <button type="submit" class="btn-gold" style="width:100%;">Confirm Booking Request</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian Heritage</footer>
+  <script src="script.js"></script>
+</body>
+</html>
