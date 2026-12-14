@@ -21,7 +21,7 @@ async function sendMsg() {
 
   try {
     const host = "generativelanguage" + ".googleapis.com";
-    const path = "/v1beta/models/gemini-2.0-flash:generateContent?key=";
+  const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
     const url = "https://" + host + path + API_KEY;
 
     const response = await fetch(url, {
