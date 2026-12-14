@@ -17,6 +17,64 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Center Popup Modal (Navy + Gold + Saffron Theme) -->
+<div id="shyamCenterPopup" style="display: flex; position: fixed; inset: 0; background: rgba(10, 20, 38, 0.78); backdrop-filter: blur(4px); z-index: 99999; justify-content: center; align-items: center; padding: 16px;">
+  <div style="background: #ffffff; width: 100%; max-width: 420px; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.4); border: 2px solid #d4a24c; position: relative; animation: popIn 0.3s ease;">
+    
+    <!-- Close (X) Button -->
+    <button onclick="closeShyamPopup()" style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.15); color: #fff; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; font-weight: bold;">✕</button>
+
+    <!-- Popup Header -->
+    <div style="background: radial-gradient(circle at top right, #22406d, #142642); color: #ffffff; padding: 24px 20px 20px; text-align: center; border-bottom: 3px solid #d4a24c;">
+      <span style="display: inline-block; background: rgba(212,162,76,0.2); color: #f3c978; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; margin-bottom: 8px;">Jai Shree Shyam 🙏</span>
+      <h2 style="margin: 0 0 6px; font-size: 22px; color: #ffffff;">Shree Shyam Tours & Travels</h2>
+      <p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.8);">Group Booking • Railway • Flight • Passport • Packages</p>
+    </div>
+
+    <!-- Popup Body -->
+    <div style="padding: 22px 20px; text-align: center;">
+      <p style="margin: 0 0 18px; font-size: 14.5px; color: #444; line-height: 1.5;">
+        Aap kya karna chahte hain? Agle page par jakar <strong>Enquiry / Help</strong> lein ya humare <strong>Tour Packages</strong> dekhein:
+      </p>
+
+      <!-- Button 1: Agla Page Open Karega (index.html) -->
+      <a href="index.html" style="display: block; width: 100%; padding: 14px; background: #e8682c; color: #ffffff; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 15.5px; margin-bottom: 12px; box-sizing: border-box; box-shadow: 0 6px 16px rgba(232,104,44,0.35);">
+        📝 Open Enquiry & Help Page →
+      </a>
+
+      <!-- Button 2: Isi Page Par Packages Dekhne Ke Liye -->
+      <button onclick="closeShyamPopup()" style="display: block; width: 100%; padding: 12px; background: #eef2f8; color: #142642; border: 1px solid #cbd5e1; border-radius: 10px; font-weight: 700; font-size: 14.5px; cursor: pointer;">
+        🌍 Explore Tour Packages Here
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>
+
+<script>
+  function closeShyamPopup() {
+    document.getElementById('shyamCenterPopup').style.display = 'none';
+  }
+  function openShyamPopup() {
+    document.getElementById('shyamCenterPopup').style.display = 'flex';
+  }
+
+  // Purane #contact links ko rok kar Center Popup kholne ke liye
+  document.querySelectorAll('a[href="#contact"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      openShyamPopup();
+    });
+  });
+</script>
+  
   <!-- TOP OFFER BANNER START -->
 <div style="background: linear-gradient(90deg, #d4af37 0%, #f5d77f 50%, #d4af37 100%); color: #0f2347; text-align: center; padding: 10px 15px; font-size: 13.5px; font-weight: 800; border-bottom: 2px solid #0f2347; position: sticky; top: 0; z-index: 9999;">
   🎉 SPECIAL DEAL: FLAT 10% OFF ON GROUP BOOKINGS (10+ Pax) • Domestic, International & Water Sports 
