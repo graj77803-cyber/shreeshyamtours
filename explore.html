@@ -78,5 +78,37 @@
     <div class="chat-in"><input type="text" id="userInp" placeholder="Type here..." onkeypress="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">Send</button></div>
   </div>
 <script src="script.js?v=3"></script>
+    <!-- AI Floating Button & Chat Window -->
+  <button type="button" class="ai-btn" onclick="var b=document.getElementById('chatBox'); b.style.display=(b.style.display==='flex'?'none':'flex');">💬 AI Guide</button>
+  
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <span>✦ Shree Shyam AI Guide</span>
+      <span onclick="toggleChat()" style="cursor:pointer;">✕</span>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg-bot">🙏 Jay Shree Shyam! Ask me about Taj Mahal, Jaipur, Delhi, or Ajanta-Ellora!</div>
+    </div>
+    <div class="chat-in">
+      <input type="text" id="userInp" placeholder="Type here..." onkeypress="if(event.key==='Enter') sendMsg()">
+      <button type="button" onclick="sendMsg()">Send</button>  <!-- AI Floating Button & Chat Window -->
+  <button type="button" class="ai-btn" onclick="var b=document.getElementById('chatBox'); b.style.display=(b.style.display==='flex'?'none':'flex');">💬 AI Guide</button>
+
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <span>✦ Shree Shyam AI Guide</span>
+      <span onclick="toggleChat()" style="cursor:pointer;">✕</span>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg-bot">🙏 Jay Shree Shyam! Ask me about Taj Mahal, Jaipur, Delhi, or Ajanta-Ellora!</div>
+    </div>
+    <div class="chat-in">
+      <input type="text" id="userInp" placeholder="Type here..." onkeypress="if(event.key==='Enter') sendMsg()">
+      <button type="button" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=4"></script>
+
 </body>
 </html>
