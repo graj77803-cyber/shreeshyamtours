@@ -80,8 +80,8 @@ h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; }
 footer { background: var(--navy); color: rgba(255, 255, 255, 0.75); text-align: center; padding: 25px 6%; font-size: 0.9rem; }
 
 /* AI Assistant */
-.ai-btn { position: fixed; bottom: 22px; right: 22px; background: var(--gold); color: var(--navy); border: none; padding: 14px 24px; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.3); z-index: 200; }
-.chat-box { display: none; position: fixed; bottom: 85px; right: 22px; width: 320px; background: #fff; border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.25); overflow: hidden; flex-direction: column; z-index: 200; }
+.ai-btn { position: fixed; bottom: 22px; right: 22px; background: var(--gold); color: var(--navy); border: none; padding: 14px 24px; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.chat-box { display: none; position: fixed; bottom: 85px; right: 22px; width: 320px; background: #fff; border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.25); overflow: hidden; flex-direction: column; z-index: 9999; }
 .chat-head { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; font-weight: 700; }
 .chat-msgs { height: 220px; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: var(--cream); font-size: 0.9rem; }
 .msg-bot { background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 12px; align-self: flex-start; max-width: 85%; }
