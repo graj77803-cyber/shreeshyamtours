@@ -3,305 +3,199 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curated Tour Details | Shree Shyam Tours</title>
+  <title>Tour Details | Shree Shyam Tours</title>
   <style>
-    :root {
-      --navy: #10233f;
-      --gold: #e0a541;
-      --saffron: #e2672b;
-      --cream: #faf6f0;
-      --white: #ffffff;
-      --text-muted: #5a6475;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: var(--cream); color: var(--navy); }
-
-    /* Navbar (Same as Index) */
-    header {
-      background: var(--navy);
-      padding: 16px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    }
-    .logo { color: var(--white); font-size: 1.3rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .logo span { color: var(--gold); }
-    nav { display: flex; align-items: center; gap: 22px; }
-    nav a { color: #d0d7e2; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: 0.2s; }
-    nav a:hover, nav a.active { color: var(--gold); }
-    .btn-nav {
-      background: var(--gold);
-      color: var(--navy) !important;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-weight: 700;
-    }
-
-    /* Header Banner */
-    .page-banner {
-      background: var(--navy);
-      color: var(--white);
-      text-align: center;
-      padding: 45px 20px 55px;
-      border-bottom: 3px solid var(--gold);
-    }
-    .page-banner .tag {
-      color: var(--gold);
-      font-size: 0.8rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: block;
-    }
-    .page-banner h1 { font-size: 2.2rem; font-family: Georgia, serif; margin-bottom: 10px; }
-    .page-banner p { color: #cbd5e1; max-width: 600px; margin: 0 auto; font-size: 0.95rem; }
-
-    /* Main Container */
-    .container { max-width: 950px; margin: -25px auto 50px; padding: 0 20px; }
-
-    /* Accordion Card */
-    .dest-card {
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: 0 6px 20px rgba(16, 35, 63, 0.08);
-      margin-bottom: 20px;
-      overflow: hidden;
-      border: 1px solid #ece4d8;
-      transition: all 0.3s ease;
-    }
-
-    .dest-card.active {
-      border: 2px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(16, 35, 63, 0.14);
-    }
-
-    /* Summary Header (Always Visible) */
-    .dest-summary {
-      padding: 22px 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      background: var(--white);
-      gap: 15px;
-    }
-    .dest-summary:hover { background: #fffdf9; }
-
-    .summary-left .badge {
-      display: inline-block;
-      background: #fdf0e6;
-      color: var(--saffron);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .summary-left h2 { font-family: Georgia, serif; font-size: 1.45rem; color: var(--navy); margin-bottom: 4px; }
-    .summary-left .short-desc { color: var(--text-muted); font-size: 0.92rem; }
-
-    .summary-right { text-align: right; flex-shrink: 0; }
-    .duration-pill {
-      display: block;
-      background: var(--navy);
-      color: var(--gold);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-    .toggle-text {
-      color: var(--saffron);
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    /* Expanded Details (Hidden by default, shown only when .active) */
-    .dest-details {
-      display: none;
-      padding: 0 26px 28px;
-      border-top: 1px solid #f0e8dc;
-      background: #fffefb;
-    }
-    .dest-card.active .dest-details {
-      display: block;
-      animation: fadeIn 0.35s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      margin-top: 22px;
-    }
-
-    .detail-block h4 {
-      color: var(--navy);
-      font-size: 1rem;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--gold);
-      display: inline-block;
-    }
-    .detail-block ul { list-style: none; }
-    .detail-block ul li {
-      font-size: 0.92rem;
-      color: #334155;
-      margin-bottom: 9px;
-      line-height: 1.5;
-      padding-left: 18px;
-      position: relative;
-    }
-    .detail-block ul li::before {
-      content: "✦";
-      color: var(--saffron);
-      position: absolute;
-      left: 0;
-      font-size: 0.8rem;
-    }
-
-    .action-bar {
-      margin-top: 25px;
-      padding-top: 18px;
-      border-top: 1px dashed #e2d8c8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .note-text { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
-    .btn-group { display: flex; gap: 12px; }
-    .btn-primary {
-      background: var(--saffron);
-      color: var(--white);
-      padding: 11px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: 0.2s;
-    }
-    .btn-primary:hover { background: #c9541c; }
-    .btn-secondary {
-      background: var(--navy);
-      color: var(--gold);
-      padding: 11px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    footer {
-      background: var(--navy);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 20px;
-      font-size: 0.85rem;
-    }
-
-    @media (max-width: 600px) {
-      .dest-summary { flex-direction: column; align-items: flex-start; }
-      .summary-right { text-align: left; display: flex; align-items: center; gap: 12px; width: 100%; justify-content: space-between; }
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: #faf6f0; color: #10233f; }
+    header { background: #10233f; padding: 15px 6%; display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: #fff; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+    .logo span { color: #e0a541; }
+    nav a { color: #d0d7e2; text-decoration: none; margin-left: 16px; font-size: 0.9rem; }
+    nav a.btn { background: #e0a541; color: #10233f; padding: 7px 15px; border-radius: 20px; font-weight: 700; }
+    .banner { background: #10233f; color: #fff; text-align: center; padding: 35px 20px 50px; border-bottom: 3px solid #e0a541; }
+    .banner h1 { font-family: Georgia, serif; margin: 6px 0; }
+    .banner p { color: #cbd5e1; font-size: 0.9rem; }
+    .wrap { max-width: 900px; margin: -25px auto 40px; padding: 0 16px; }
+    .card { background: #fff; border-radius: 14px; margin-bottom: 16px; border: 1px solid #e5dccb; box-shadow: 0 5px 15px rgba(0,0,0,0.06); overflow: hidden; }
+    .card.open { border: 2px solid #e0a541; }
+    .head { padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; }
+    .tag { background: #fdf0e6; color: #e2672b; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; }
+    .head h2 { font-family: Georgia, serif; font-size: 1.3rem; margin: 5px 0 3px; }
+    .head p { color: #5a6475; font-size: 0.88rem; }
+    .right { text-align: right; flex-shrink: 0; }
+    .days { display: inline-block; background: #10233f; color: #e0a541; font-size: 0.75rem; padding: 4px 10px; border-radius: 15px; margin-bottom: 5px; }
+    .hint { display: block; color: #e2672b; font-size: 0.82rem; font-weight: 700; }
+    .body { display: none; padding: 18px 22px 22px; border-top: 1px solid #eee; background: #fffefb; }
+    .card.open .body { display: block; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    h4 { border-bottom: 2px solid #e0a541; display: inline-block; padding-bottom: 4px; margin-bottom: 10px; font-size: 0.95rem; }
+    ul { list-style: none; }
+    li { font-size: 0.88rem; color: #334155; margin-bottom: 7px; padding-left: 15px; position: relative; }
+    li::before { content: "✦"; color: #e2672b; position: absolute; left: 0; font-size: 0.75rem; }
+    .btns { display: flex; gap: 10px; justify-content: flex-end; }
+    .b1 { background: #10233f; color: #e0a541; padding: 9px 15px; border-radius: 7px; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    .b2 { background: #e2672b; color: #fff; padding: 9px 18px; border-radius: 7px; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    footer { background: #10233f; color: #cbd5e1; text-align: center; padding: 16px; font-size: 0.82rem; }
   </style>
 </head>
 <body>
-
   <header>
-    <a href="index.html" class="logo"><span>✦</span> Shree Shyam Tours</a>
+    <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
     <nav>
       <a href="index.html">Home</a>
-      <a href="details.html" class="active">Details</a>
-      <a href="login.html" class="btn-nav">Book Tour</a>
+      <a href="explore.html">Explore</a>
+      <a href="details.html">Details</a>
+      <a href="booking.html" class="btn">Book Tour</a>
     </nav>
   </header>
 
-  <div class="page-banner">
-    <span class="tag">ROYAL HERITAGE EXPERIENCES</span>
+  <div class="banner">
+    <small style="color:#e0a541;letter-spacing:2px;font-weight:700;">ROYAL HERITAGE EXPERIENCES</small>
     <h1>Curated Tour Itineraries</h1>
-    <p>Select any destination below to view complete sightseeing highlights and bespoke travel services.</p>
+    <p>Tap any destination below to view complete sightseeing highlights and luxury facilities.</p>
   </div>
 
-  <div class="container" id="destinations-list">
-
-    <!-- 1. AGRA -->
-    <div class="dest-card" id="agra">
-      <div class="dest-summary" onclick="toggleCard('agra')">
-        <div class="summary-left">
-          <span class="badge">UNESCO World Heritage</span>
-          <h2>Taj Mahal & Royal Agra</h2>
-          <p class="short-desc">Agra, Uttar Pradesh • A timeless Mughal architectural marvel crafted in ivory-white marble.</p>
+  <div class="wrap" id="list">
+    <div class="card" id="agra">
+      <div class="head" onclick="toggle('agra')">
+        <div>
+          <span class="tag">UNESCO World Heritage</span>
+          <h2>Taj Mahal &amp; Royal Agra</h2>
+          <p>Agra, Uttar Pradesh • Iconic ivory-white marble monument and Mughal architectural marvels.</p>
         </div>
-        <div class="summary-right">
-          <span class="duration-pill">2 Days / 1 Night</span>
-          <span class="toggle-text" id="btn-text-agra">View Full Details ↓</span>
+        <div class="right">
+          <span class="days">2 Days / 1 Night</span>
+          <span class="hint" id="h-agra">View Full Details ↓</span>
         </div>
       </div>
-
-      <div class="dest-details">
-        <div class="details-grid">
-          <div class="detail-block">
-            <h4>Curated Sightseeing & Experience</h4>
+      <div class="body">
+        <div class="cols">
+          <div>
+            <h4>Curated Sightseeing</h4>
             <ul>
-              <li><strong>Taj Mahal:</strong> Guided heritage walk exploring intricate Pietra Dura marble inlay work.</li>
-              <li><strong>Agra Fort:</strong> Royal residence of the Mughal emperors with panoramic Yamuna views.</li>
-              <li><strong>Fatehpur Sikri:</strong> Excursion to the historic red-sandstone imperial capital.</li>
-              <li><strong>Artisan Walk:</strong> Exclusive visit to traditional marble-craft and Zardozi workshops.</li>
+              <li><strong>Taj Mahal:</strong> Guided walk exploring intricate marble inlay artistry.</li>
+              <li><strong>Agra Fort:</strong> Royal Mughal citadel with panoramic Yamuna views.</li>
+              <li><strong>Fatehpur Sikri:</strong> Historic red-sandstone imperial capital excursion.</li>
             </ul>
           </div>
-          <div class="detail-block">
-            <h4>Shree Shyam Tours Privileges</h4>
+          <div>
+            <h4>Shree Shyam Privileges</h4>
             <ul>
-              <li>Chauffeur-driven luxury AC Sedan / SUV for seamless intercity & local travel.</li>
-              <li>Handpicked 4-Star / Heritage hotel accommodation with daily buffet breakfast.</li>
-              <li>Ministry of Tourism approved multilingual heritage storyteller/guide.</li>
-              <li>Priority monument entry assistance & 24/7 dedicated trip concierge.</li>
+              <li>Luxury chauffeur-driven AC Sedan / SUV for seamless travel.</li>
+              <li>4-Star / Heritage hotel stay with daily buffet breakfast.</li>
+              <li>Approved heritage guide &amp; 24/7 trip concierge support.</li>
             </ul>
           </div>
         </div>
-        <div class="action-bar">
-          <span class="note-text">* Customizable itinerary available for families & private groups.</span>
-          <div class="btn-group">
-            <a href="index.html" class="btn-secondary">← Back</a>
-            <a href="login.html" class="btn-primary">Proceed to Book</a>
-          </div>
+        <div class="btns">
+          <a href="index.html" class="b1">← Back</a>
+          <a href="booking.html" class="b2">Proceed to Book</a>
         </div>
       </div>
     </div>
 
-    <!-- 2. JAIPUR -->
-    <div class="dest-card" id="jaipur">
-      <div class="dest-summary" onclick="toggleCard('jaipur')">
-        <div class="summary-left">
-          <span class="badge">Royal Rajputana Heritage</span>
-          <h2>Hawa Mahal & Pink City Jaipur</h2>
-          <p class="short-desc">Jaipur, Rajasthan • Grand hilltop forts, royal palaces, and vibrant cultural traditions.</p>
+    <div class="card" id="jaipur">
+      <div class="head" onclick="toggle('jaipur')">
+        <div>
+          <span class="tag">Royal Rajputana Heritage</span>
+          <h2>Hawa Mahal &amp; Pink City Jaipur</h2>
+          <p>Jaipur, Rajasthan • Grand hilltop forts, royal palaces, and vibrant cultural traditions.</p>
         </div>
-        <div class="summary-right">
-          <span class="duration-pill">3 Days / 2 Nights</span>
-          <span class="toggle-text" id="btn-text-jaipur">View Full Details ↓</span>
+        <div class="right">
+          <span class="days">3 Days / 2 Nights</span>
+          <span class="hint" id="h-jaipur">View Full Details ↓</span>
         </div>
       </div>
-
-      <div class="dest-details">
-        <div class="details-grid">
-          <div class="detail-block">
-            <h4>Curated Sightseeing & Experience</h4>
+      <div class="body">
+        <div class="cols">
+          <div>
+            <h4>Curated Sightseeing</h4>
             <ul>
-              <li><strong>Hawa Mahal & City Palace:</strong> Explore the iconic 953-window facade and royal museum galleries.</li>
+              <li><strong>Hawa Mahal &amp; City Palace:</strong> Iconic 953-window facade &amp; royal museums.</li>
+              <li><strong>Amer Fort:</strong> Majestic hilltop fort featuring Sheesh Mahal.</li>
+              <li><strong>Jantar Mantar &amp; Jal Mahal:</strong> Royal observatory &amp; scenic Water Palace.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Shree Shyam Privileges</h4>
+            <ul>
+              <li>Verified Royal Heritage Haveli or Boutique Resort stay.</li>
+              <li>Private AC vehicle with experienced highway chauffeur.</li>
+              <li>Airport / Railway station transfers &amp; dedicated trip manager.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="btns">
+          <a href="index.html" class="b1">← Back</a>
+          <a href="booking.html" class="b2">Proceed to Book</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="delhi">
+      <div class="head" onclick="toggle('delhi')">
+        <div>
+          <span class="tag">National Heritage Capital</span>
+          <h2>India Gate &amp; Imperial Delhi</h2>
+          <p>New Delhi, India • Historic monuments, grand boulevards, and iconic spiritual landmarks.</p>
+        </div>
+        <div class="right">
+          <span class="days">2 Days / 1 Night</span>
+          <span class="hint" id="h-delhi">View Full Details ↓</span>
+        </div>
+      </div>
+      <div class="body">
+        <div class="cols">
+          <div>
+            <h4>Curated Sightseeing</h4>
+            <ul>
+              <li><strong>India Gate &amp; Kartavya Path:</strong> Grand war memorial &amp; Lutyens' Delhi.</li>
+              <li><strong>Qutub Minar &amp; Humayun’s Tomb:</strong> UNESCO Indo-Islamic monuments.</li>
+              <li><strong>Red Fort &amp; Akshardham:</strong> Historic Old Delhi &amp; spiritual landmarks.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Shree Shyam Privileges</h4>
+            <ul>
+              <li>Doorstep pickup/drop from IGI Airport, Station, or NCR Hotels.</li>
+              <li>Sanitized AC fleet with uniformed, route-expert drivers.</li>
+              <li>Premium hotel stay with breakfast &amp; toll/parking covered.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="btns">
+          <a href="index.html" class="b1">← Back</a>
+          <a href="booking.html" class="b2">Proceed to Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Shree Shyam Tours • Preserving &amp; Exploring Indian Heritage</footer>
+
+  <script>
+    function toggle(id) {
+      var cards = document.querySelectorAll('.card');
+      var el = document.getElementById(id);
+      var open = el.classList.contains('open');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('open');
+        document.getElementById('h-' + cards[i].id).textContent = 'View Full Details ↓';
+      }
+      if (!open) {
+        el.classList.add('open');
+        document.getElementById('h-' + id).textContent = 'Hide Details ↑';
+      }
+    }
+    var p = new URLSearchParams(location.search).get('place');
+    if (p) {
+      var t = document.getElementById(p.toLowerCase());
+      if (t) {
+        document.getElementById('list').prepend(t);
+        t.classList.add('open');
+        document.getElementById('h-' + t.id).textContent = 'Hide Details ↑';
+      }
+    }
+  </script>
+</body>
+</html>
