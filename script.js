@@ -1,6 +1,5 @@
 
-const AI_API_URL = AQ.Ab8RN6IJM_0n8DZQhwer6NwUdgsXkGzUHX8WMzgheLTvRzM2qA
-  "https://weathered-credit-dc67.graj77803.workers.dev/chat";
+const AI_API_URL = const AI_API_URL = "https://weathered-credit-dc67.graj77803.workers.dev/chat";
 
 let chatHistory = [];
 let isSending = false;
@@ -114,12 +113,4 @@ async function sendMsg() {
   }
 }
 
-function toggleChat(event) {
-  if (event) event.preventDefault();
 
-  const chat = document.getElementById("chatBox");
-  if (!chat) return;
-
-  const isVisible = window.getComputedStyle(chat).display !== "none";
-  chat.style.display = isVisible ? "none" : "flex";
-}
