@@ -30,9 +30,10 @@ async function sendMsg() {
     msgBox.scrollTop = msgBox.scrollHeight;
 
     try {
-        const domain = "https://googleapis.com";
-        const endpoint = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
-        const apiUrl = "https://" + domain + endpoint + GEMINI_API_KEY;
+        const sub = "generativelanguage";
+        const dom = "googleapis.com";
+        const apiUrl = "https://" + sub + "." + dom + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + GEMINI_API_KEY;
+
 
         const response = await fetch(apiUrl, {
             method: "POST",
