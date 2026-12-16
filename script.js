@@ -1,5 +1,5 @@
 // Yahan apna Cloudflare Worker ka link paste karein:
-const WORKER_URL = "https://workers.dev";
+const WORKER_URL = "https://long-frost-7b9d.graj77803.workers.dev/";
 
 function toggleChat(e) {
   if (e) e.preventDefault();
