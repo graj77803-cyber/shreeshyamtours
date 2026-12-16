@@ -4,8 +4,13 @@ const API_KEY = part1 + part2;
 
 
 function toggleChat() {
-  const box = document.getElementById("chatBox");
-  box.style.display = box.style.display === "flex" ? "none" : "flex";
+  const chat = document.getElementById("chatBox");
+
+  if (chat.style.display === "flex") {
+    chat.style.display = "none";
+  } else {
+    chat.style.display = "flex";
+  }
 }
 
 async function sendMsg() {
