@@ -163,6 +163,6 @@ footer { background: var(--navy); color: rgba(255, 255, 255, 0.75); text-align: 
       rgba(16, 35, 63, 0.72) 50%, 
       rgba(16, 35, 63, 0.45) 100%
     ),
-    url("background.jpg") center/cover no-repeat !important;
+    url("frontpage.jpg") center/cover no-repeat !important;
   position: relative;
 }
