@@ -90,17 +90,19 @@ async function sendMsg() {
       text: data.reply
     });
 
-  } catch (error) {
-    console.error("Shree Shyam AI:", error);
+  } } catch (error) {
+  console.error("Shree Shyam AI:", error);
 
-    if (loading) {
-      loading.innerText =
-        "🙏 Jay Shree Shyam! Connection problem. Please try again.";
-    }
+  if (loading) {
+    loading.innerText =
+      "Connection Error: " + error.message;
+  }
 
-    chatHistory.pop();
-
-  } finally {
+  chatHistory.pop();
+}
+  
+  
+  finally {
     isSending = false;
 
     if (sendBtn) {
