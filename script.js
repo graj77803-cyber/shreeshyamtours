@@ -1,71 +1,61 @@
-// यहाँ अपनी Google AI Studio की नई API Key डालें
-const GEMINI_API_KEY = "AQ.Ab8RN6I45gCEdvw-x-6p6IsVq-pz2MorN8kGanqf8-WlDXdCeQ";
+// Yahan apna Cloudflare Worker ka link paste karein:
+const WORKER_URL = "https://workers.dev";
 
-// चैट बॉक्स खोलने और बंद करने का फंक्शन
-function toggleChat() {
-    const chatBox = document.getElementById("chatBox");
-    if (chatBox.style.display === "block") {
-        chatBox.style.display = "none";
-    } else {
-        chatBox.style.display = "block";
-    }
+function toggleChat(e) {
+  if (e) e.preventDefault();
+  const box = document.getElementById("chatBox");
+  box.style.display = box.style.display === "flex" ? "none" : "flex";
 }
 
-// मैसेज भेजने और AI से जवाब लाने का फंक्शन
+function formatReply(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // Bold text
+    .replace(/\n/g, "<br>"); // Line breaks
+}
+
 async function sendMsg() {
-    const input = document.getElementById("userInp");
-    const msgBox = document.getElementById("chatMsgs");
-    const userText = input.value.trim();
+  const input = document.getElementById("userInp");
+  const msgs = document.getElementById("chatMsgs");
+  const text = input.value.trim();
 
-    if (!userText) return;
+  if (!text) return;
 
-    // यूज़र का मैसेज स्क्रीन पर दिखाएं
-    msgBox.innerHTML += `<div style="background:#d97706; color:#fff; padding:8px 12px; border-radius:10px; margin:5px 0; align-self:flex-end; max-width:80%; margin-left:auto;">${userText}</div>`;
-    input.value = "";
-    msgBox.scrollTop = msgBox.scrollHeight;
+  // User ka message dikhayein
+  const userDiv = document.createElement("div");
+  userDiv.className = "msg-user";
+  userDiv.textContent = text;
+  msgs.appendChild(userDiv);
 
-    // टाइपिंग इंडिकेटर दिखाएं
-    const loadingId = "loading-" + Date.now();
-    msgBox.innerHTML += `<div id="${loadingId}" class="msg-bot">Typing...</div>`;
-    msgBox.scrollTop = msgBox.scrollHeight;
+  input.value = "";
+  msgs.scrollTop = msgs.scrollHeight;
 
-    try {
-        const sub = "generativelanguage";
-        const dom = "googleapis.com";
-        const apiUrl = "https://" + sub + "." + dom + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + GEMINI_API_KEY;
+  // Typing indicator
+  const botDiv = document.createElement("div");
+  botDiv.className = "msg-bot";
+  botDiv.innerHTML = "<em>Soch raha hoon... ✨</em>";
+  msgs.appendChild(botDiv);
+  msgs.scrollTop = msgs.scrollHeight;
 
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userMessage: text }),
+    });
 
-        const response = await fetch(apiUrl, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                systemInstruction: {
-                    parts: [{
-                        text: "You are the helpful AI Guide for Shree Shyam Tours. Answer every question clearly and accurately in the exact same language the user uses (Hindi, English, Hinglish, Marathi, Gujarati, or any language)."
-                    }]
-                },
-                contents: [{
-                    parts: [{ text: userText }]
-                }]
-            })
-        });
+    const data = await res.json();
 
-        const data = await response.json();
-        document.getElementById(loadingId).remove();
-
-        if (data.candidates && data.candidates[0].content) {
-            const aiReply = data.candidates[0].content.parts[0].text;
-            msgBox.innerHTML += `<div class="msg-bot">${aiReply.replace(/\n/g, "<br>")}</div>`;
-        } else {
-            const errMsg = data.error ? data.error.message : "API Key ya model check karein.";
-            msgBox.innerHTML += `<div class="msg-bot">⚠️ Error: ${errMsg}</div>`;
-        }
-    } catch (error) {
-        document.getElementById(loadingId).remove();
-        msgBox.innerHTML += `<div class="msg-bot">❌ Network Error: ${error.message}</div>`;
+    if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+      const rawReply = data.candidates[0].content.parts[0].text;
+      botDiv.innerHTML = formatReply(rawReply);
+    } else if (data.error) {
+      botDiv.innerHTML = `⚠️ Error: ${data.error.message || data.error}`;
+    } else {
+      botDiv.innerHTML = "⚠️ Jawab nahi mil paya, kripya dubara poochein.";
     }
+  } catch (error) {
+    botDiv.innerHTML = "⚠️ Connection problem! Internet ya Worker link check karein.";
+  }
 
-    msgBox.scrollTop = msgBox.scrollHeight;
+  msgs.scrollTop = msgs.scrollHeight;
 }
