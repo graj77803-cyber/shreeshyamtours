@@ -1,5 +1,4 @@
-
-const AI_API_URL = const AI_API_URL = "https://weathered-credit-dc67.graj77803.workers.dev/chat";
+const AI_API_URL = "https://weathered-credit-dc67.graj77803.workers.dev/chat";
 
 let chatHistory = [];
 let isSending = false;
