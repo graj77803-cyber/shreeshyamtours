@@ -1,5 +1,5 @@
 // यहाँ अपनी Google AI Studio की नई API Key डालें
-const GEMINI_API_KEY = "AQ.Ab8RN6KcnrAgnMR6Qf5SokLHRiTIrpBoCFLwwkQmk1Uh4CUswA";
+const GEMINI_API_KEY = "AQ.Ab8RN6I45gCEdvw-x-6p6IsVq-pz2MorN8kGanqf8-WlDXdCeQ";
 
 // चैट बॉक्स खोलने और बंद करने का फंक्शन
 function toggleChat() {
