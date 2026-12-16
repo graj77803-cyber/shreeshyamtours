@@ -113,3 +113,13 @@ async function sendMsg() {
     inp.focus();
   }
 }
+
+function toggleChat(event) {
+  if (event) event.preventDefault();
+
+  const chat = document.getElementById("chatBox");
+  if (!chat) return;
+
+  const isVisible = window.getComputedStyle(chat).display !== "none";
+  chat.style.display = isVisible ? "none" : "flex";
+}
