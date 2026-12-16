@@ -5,6 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Tour - Shree Shyam Tours</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: 
+        linear-gradient(rgba(255, 253, 249, 0.90), rgba(255, 253, 249, 0.92)),
+        url("hawa.jpg") center/cover fixed no-repeat;
+    }
+    .booking-wrapper {
+      max-width: 520px;
+      margin: 40px auto 60px;
+      background: #ffffff;
+      padding: 35px 30px;
+      border-radius: 18px;
+      border-top: 5px solid #e0a541;
+      box-shadow: 0 15px 40px rgba(16, 35, 63, 0.12);
+    }
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #10233f;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: #e0a541;
+    }
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #e0a541, #e2672b);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 6px 20px rgba(226, 103, 43, 0.3);
+      transition: transform 0.2s;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+    #thankYouBox {
+      display: none;
+      text-align: center;
+      padding: 25px 15px;
+      background: #10233f;
+      color: #ffffff;
+      border-radius: 14px;
+      border: 2px solid #e0a541;
+      margin-top: 15px;
+    }
+  </style>
 </head>
 <body>
 
@@ -18,43 +85,96 @@
     </nav>
   </header>
 
-  <section class="places">
-    <div class="places-sub">ATITHI DEVO BHAVA</div>
-    <h2>Book Your Heritage Tour</h2>
-    <p class="places-desc">Fill out your details below and our travel experts will arrange a memorable journey.</p>
-
-    <div class="form-box">
-      <form onsubmit="event.preventDefault(); alert('Thank you! Your tour inquiry has been received by Shree Shyam Tours.');">
-        <label><strong>Full Name</strong></label>
-        <input type="text" placeholder="Enter your name" required>
-
-        <label><strong>Phone / WhatsApp Number</strong></label>
-        <input type="tel" placeholder="+91 98765 43210" required>
-
-        <label><strong>Select Destination</strong></label>
-        <select>
-          <option>Taj Mahal, Agra</option>
-          <option>Hawa Mahal, Jaipur</option>
-          <option>India Gate, Delhi</option>
-          <option>Ajanta & Ellora Caves, Maharashtra</option>
-        </select>
-
-        <label><strong>Travel Date</strong></label>
-        <input type="date" required>
-
-        <button type="submit" class="btn-gold" style="width:100%;">Confirm Booking Request</button>
-      </form>
-    </div>
+  <section style="text-align:center; padding: 45px 20px 10px;">
+    <h1 style="color:#10233f; font-size:36px; margin-bottom:10px;">Book Your Heritage Tour</h1>
+    <p style="color:#4b5563; max-width:500px; margin:0 auto;">Fill out your details below and our travel experts will arrange a memorable journey.</p>
   </section>
 
-  <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian Heritage</footer>
-<script src="script.js"></script>
+  <div class="booking-wrapper">
+    <form id="tourBookingForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="Full_Name" placeholder="Enter your name" required>
+      </div>
 
+      <div class="form-group">
+        <label>Phone / WhatsApp Number</label>
+        <input type="tel" name="Phone_WhatsApp" placeholder="+91 98765 43210" required>
+      </div>
+
+      <div class="form-group">
+        <label>Select Destination</label>
+        <select name="Destination" required>
+          <option value="Taj Mahal, Agra">Taj Mahal, Agra</option>
+          <option value="Hawa Mahal & Forts, Jaipur">Hawa Mahal & Forts, Jaipur</option>
+          <option value="India Gate & Heritage, Delhi">India Gate & Heritage, Delhi</option>
+          <option value="Ellora Caves, Maharashtra">Ellora Caves, Maharashtra</option>
+          <option value="Custom Tour Package">Custom Tour Package</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Travel Date</label>
+        <input type="date" name="Travel_Date" required>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">Confirm Booking Request</button>
+    </form>
+
+    <!-- Thank You Message Box -->
+    <div id="thankYouBox">
+      <div style="font-size:40px; margin-bottom:10px;">🙏✨</div>
+      <h2 style="color:#e0a541; margin-bottom:10px;">Jai Shree Shyam!</h2>
+      <p style="font-size:16px; line-height:1.6; margin-bottom:15px;">
+        Thank you for choosing <strong>Shree Shyam Tours</strong>. Your booking request has been received.<br>
+        <strong>Our executive will contact you shortly!</strong>
+      </p>
+      <button onclick="resetBookingForm()" style="background:#e0a541; color:#10233f; border:none; padding:10px 20px; border-radius:20px; font-weight:bold; cursor:pointer;">Book Another Tour</button>
+    </div>
+  </div>
+
+  <script>
+    // YAHAN APNA BUSINESS EMAIL DAALEIN:
+    const BUSINESS_EMAIL = "explore.shreeshyamtours@gmail.com";
+
+    document.getElementById("tourBookingForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.textContent = "Sending Request... ⏳";
+      btn.disabled = true;
+
+      const formData = new FormData(this);
+      formData.append("_subject", "New Tour Booking Request - Shree Shyam Tours!");
+      formData.append("_captcha", "false");
+
+      try {
+        const res = await fetch(`https://formsubmit.co{BUSINESS_EMAIL}`, {
+          method: "POST",
+          body: formData
+        });
+
+        if (res.ok) {
+          document.getElementById("tourBookingForm").style.display = "none";
+          document.getElementById("thankYouBox").style.display = "block";
+        } else {
+          alert("Something went wrong. Please try again!");
+        }
+      } catch (err) {
+        alert("Network error! Please check your internet connection.");
+      }
+
+      btn.textContent = "Confirm Booking Request";
+      btn.disabled = false;
+    });
+
+    function resetBookingForm() {
+      document.getElementById("tourBookingForm").reset();
+      document.getElementById("tourBookingForm").style.display = "block";
+      document.getElementById("thankYouBox").style.display = "none";
+    }
+  </script>
+
+  <!-- Gol Moveable Live AI Button -->
+  <script src="script.js"></script>
 </body>
 </html>
-  <button class="ai-btn" onclick="toggleChat()">💬 AI Guide</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head"><span>🤖 Shree Shyam AI Guide</span><span onclick="toggleChat()" style="cursor:pointer; color:#e0a541;">✖</span></div>
-    <div class="chat-msgs" id="chatMsgs"><div class="msg-bot">Namaste! Need help choosing a tour package? Ask me!</div></div>
-    <div class="chat-in"><input type="text" id="userInp" placeholder="Ask anything..." onkeypress="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">Send</button></div>
-  </div>
