@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,7 @@
     <p class="places-desc">Discover magnificent forts, ancient caves, and historic monuments across India.</p>
 
     <div class="grid">
+
       <div class="card">
         <img src="taj.jpg" alt="Taj Mahal">
         <div class="card-body">
@@ -36,7 +38,7 @@
       </div>
 
       <div class="card">
-        • <img src="hawa.jpg" alt="Hawa Mahal">
+        <img src="hawa.jpg" alt="Hawa Mahal">
         <div class="card-body">
           <span class="badge">Royal Palace</span>
           <h3>Hawa Mahal, Jaipur</h3>
@@ -64,41 +66,146 @@
           <h3>Ajanta & Ellora Caves</h3>
           <div class="loc">Chhatrapati Sambhajinagar • Maharashtra</div>
           <p>Extraordinary rock-cut cave temples and monasteries carved out of basalt cliffs.</p>
-          <div class="card-footer"><span>Most Famous Historical Place </span><a href="details.html">Timings & Info →</a></div>
+          <div class="card-footer"><span>Most Famous Historical Place</span><a href="details.html">Timings & Info →</a></div>
         </div>
       </div>
+
     </div>
   </section>
 
   <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian Heritage</footer>
-  <button class="ai-btn" onclick="toggleChat()">💬 AI Guide</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head"><span>🤖 Shree Shyam AI Guide</span><span onclick="toggleChat()" style="cursor:pointer;">✖</span></div>
-    <div class="chat-msgs" id="chatMsgs"><div class="msg-bot">Namaste! Ask me about Taj Mahal, Jaipur, Delhi, or Ajanta-Ellora!</div></div>
-    <div class="chat-in"><input type="text" id="userInp" placeholder="Type here..." onkeypress="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">Send</button></div>
-  </div>
-<script src="script.js?v=3"></script>
-    <!-- AI Floating Button & Chat Window -->
-   <!-- AI Floating Button & Chat Window -->
-  <button type="button" class="ai-btn" onclick="var b=document.getElementById('chatBox'); b.style.display=(b.style.display==='flex'?'none':'flex');">💬 AI Guide</button>
+
+  <!-- Shree Shyam AI -->
+  <button type="button" class="ai-btn" onclick="toggleChat()">
+    💬 AI Guide
+  </button>
 
   <div class="chat-box" id="chatBox">
+
     <div class="chat-head">
-      <span>✦ Shree Shyam AI Guide</span>
-      <span onclick="document.getElementById('chatBox').style.display='none'" style="cursor:pointer;">✕</span>
+      <span>🙏 Shree Shyam AI Guide</span>
+      <span onclick="toggleChat()" style="cursor:pointer;">✖</span>
     </div>
+
     <div class="chat-msgs" id="chatMsgs">
-      <div class="msg-bot">🙏 Jay Shree Shyam! Ask me about Taj Mahal, Jaipur, Delhi, or Ajanta-Ellora!</div>
+      <div class="msg-bot">
+        🙏 Jay Shree Shyam! Welcome to Shree Shyam Tours!
+        Ask me about destinations, tours, travel services and bookings.
+      </div>
     </div>
+
     <div class="chat-in">
-      <input type="text" id="userInp" placeholder="Type here..." onkeypress="if(event.key==='Enter') sendMsg()">
-      <button type="button" onclick="sendMsg()">Send</button>
+      <input
+        type="text"
+        id="userInp"
+        placeholder="Ask anything in your language..."
+        onkeydown="if(event.key==='Enter') sendMsg()"
+      >
+      <button type="button" id="sendBtn" onclick="sendMsg()">Send</button>
     </div>
+
   </div>
 
-  <script src="script.js?v=5"></script>
-</body>
-</html>
+  <script>
+    const AI_API_URL =
+      "https://weathered-credit-dc67.graj77803.workers.dev/chat";
+
+    let chatHistory = [];
+    let isSending = false;
+
+    function toggleChat() {
+      const box = document.getElementById("chatBox");
+      box.style.display =
+        box.style.display === "flex" ? "none" : "flex";
+    }
+
+    function addMsg(text, cls) {
+      const box = document.getElementById("chatMsgs");
+      const div = document.createElement("div");
+
+      div.className = cls;
+      div.innerText = text;
+
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+
+      return div;
+    }
+
+    async function sendMsg() {
+      if (isSending) return;
+
+      const input = document.getElementById("userInp");
+      const sendBtn = document.getElementById("sendBtn");
+
+      const message = input.value.trim();
+
+      if (!message) return;
+
+      addMsg(message, "msg-user");
+      input.value = "";
+
+      isSending = true;
+      sendBtn.disabled = true;
+      sendBtn.innerText = "Wait...";
+
+      const loading = addMsg(
+        "🙏 Jay Shree Shyam! Let me help you...",
+        "msg-bot"
+      );
+
+      chatHistory.push({
+        role: "user",
+        text: message
+      });
+
+      try {
+        const response = await fetch(AI_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            messages: chatHistory
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.error || "Server error: " + response.status
+          );
+        }
+
+        const aiReply = data.reply;
+
+        if (!aiReply) {
+          throw new Error("AI response was empty.");
+        }
+
+        loading.innerText = aiReply;
+
+        chatHistory.push({
+          role: "assistant",
+          text: aiReply
+        });
+
+      } catch (error) {
+        loading.innerText =
+          "🙏 Jay Shree Shyam! Sorry, connection problem. Please try again.";
+
+        console.error("Shree Shyam AI Error:", error);
+
+        chatHistory.pop();
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        sendBtn.innerText = "Send";
+        input.focus();
+      }
+    }
+  </script>
 
 </body>
 </html>
