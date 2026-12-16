@@ -152,9 +152,10 @@
         Destination: this.Destination.value,
         Travel_Date: this.Travel_Date.value
       };
+const wSub = "api";
+const wDom = "web3forms.com";
+const apiUrl = "https://" + wSub + "." + wDom + "/submit";
 
-      const apiSub = "https://web3forms.com";
-      const apiUrl = "https://" + apiSub + "/submit";
 
       try {
         const res = await fetch(apiUrl, {
