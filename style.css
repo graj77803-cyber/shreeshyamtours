@@ -154,3 +154,15 @@ footer { background: var(--navy); color: rgba(255, 255, 255, 0.75); text-align: 
   z-index: 9999 !important;
 }
 
+/* === HERO SECTION ROYAL BACKGROUND IMAGE WITH DARK OVERLAY === */
+.hero, header.hero, section.hero {
+  background: 
+    linear-gradient(
+      90deg, 
+      rgba(16, 35, 63, 0.92) 0%, 
+      rgba(16, 35, 63, 0.72) 50%, 
+      rgba(16, 35, 63, 0.45) 100%
+    ),
+    url("https://unsplash.com") center/cover no-repeat !important;
+  position: relative;
+}
