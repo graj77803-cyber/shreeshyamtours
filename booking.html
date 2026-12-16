@@ -134,7 +134,8 @@
   </div>
 
   <script>
-    const BUSINESS_EMAIL = "explore.shreeshyamtours@gmail.com";
+    // YAHAN APNI WEB3FORMS ACCESS KEY PASTE KAREIN:
+    const ACCESS_KEY = "b4f3bf0f-7233-4ebf-8609-66b336d5ffa4";
 
     document.getElementById("tourBookingForm").addEventListener("submit", async function(e) {
       e.preventDefault();
@@ -143,19 +144,20 @@
       btn.disabled = true;
 
       const dataObj = {
+        access_key: ACCESS_KEY,
+        subject: "New Tour Booking Request - Shree Shyam Tours!",
+        from_name: "Shree Shyam Tours Website",
         Full_Name: this.Full_Name.value,
         Phone_WhatsApp: this.Phone_WhatsApp.value,
         Destination: this.Destination.value,
-        Travel_Date: this.Travel_Date.value,
-        _subject: "New Tour Booking Request - Shree Shyam Tours!",
-        _captcha: "false"
+        Travel_Date: this.Travel_Date.value
       };
 
-      const formDomain = "formsubmit.co";
-      const formUrl = "https://" + formDomain + "/ajax/" + BUSINESS_EMAIL;
+      const apiSub = "https://web3forms.com";
+      const apiUrl = "https://" + apiSub + "/submit";
 
       try {
-        const res = await fetch(formUrl, {
+        const res = await fetch(apiUrl, {
           method: "POST",
           headers: { 
             "Content-Type": "application/json",
@@ -166,11 +168,11 @@
 
         const result = await res.json();
 
-        if (res.ok) {
+        if (result.success) {
           document.getElementById("tourBookingForm").style.display = "none";
           document.getElementById("thankYouBox").style.display = "block";
         } else {
-          alert("Note: " + (result.message || "Please check your Gmail to activate FormSubmit!"));
+          alert("Error: " + (result.message || "Please check your Access Key!"));
         }
       } catch (err) {
         alert("Network error! Please check your internet connection.");
