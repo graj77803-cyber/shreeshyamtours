@@ -148,9 +148,10 @@
       formData.append("_captcha", "false");
 
       try {
-        const res = await fetch(`https://formsubmit.co{BUSINESS_EMAIL}`, {
-          method: "POST",
-          body: formData
+     const formDomain = "formsubmit.co";
+const formUrl = "https://" + formDomain + "/ajax/" + BUSINESS_EMAIL;
+const res = await fetch(formUrl, {
+
         });
 
         if (res.ok) {
