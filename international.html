@@ -1,193 +1,136 @@
-<script>
-const C50 = [
-  "United Arab Emirates|AE|E-VISA|60 DAYS|Photo, Passport|3-4 Days",
-  "Thailand|TH|VISA-FREE|60 DAYS|Passport|Instant Pass",
-  "Vietnam|VN|E-VISA|90 DAYS|Photo, Passport|4-5 Days",
-  "United States|US|STICKER|10 YEARS|Photo, Passport, Bank|Priority Slot",
-  "Singapore|SG|E-VISA|30 DAYS|Photo, Passport|3-5 Days",
-  "Malaysia|MY|VISA-FREE|30 DAYS|Passport, MDAC|No Visa",
-  "Indonesia (Bali)|ID|E-VISA|30 DAYS|Photo, Passport|E-VOA",
-  "Maldives|MV|VISA-FREE|90 DAYS|Passport, IMUGA|Free VOA",
-  "Switzerland|CH|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "France|FR|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "United Kingdom|GB|STICKER|6 MONTHS|Bank, Passport, Photo|15 Days",
-  "Japan|JP|STICKER|90 DAYS|Photo, Passport, Bank|5-7 Days",
-  "Australia|AU|E-VISA|1 YEAR|Bank, Passport, Photo|7-12 Days",
-  "Canada|CA|STICKER|5 YEARS|Bank, Passport, Photo|Biometric",
-  "Sri Lanka|LK|E-VISA|30 DAYS|Passport|24-48 Hrs",
-  "Nepal|NP|VISA-FREE|UNLIMITED|Passport / Voter ID|No Visa",
-  "Bhutan|BT|VISA-FREE|PERMIT|Passport / Voter ID|Instant",
-  "Mauritius|MU|VISA-FREE|90 DAYS|Passport|Free VOA",
-  "Seychelles|SC|VISA-FREE|30 DAYS|Passport|Free Permit",
-  "Turkey|TR|E-VISA|30 DAYS|Passport, Photo|2-4 Days",
-  "Azerbaijan|AZ|E-VISA|30 DAYS|Passport|3 Days",
-  "Georgia|GE|E-VISA|30 DAYS|Photo, Passport|5 Days",
-  "Kazakhstan|KZ|VISA-FREE|14 DAYS|Passport|No Visa",
-  "Uzbekistan|UZ|E-VISA|30 DAYS|Photo, Passport|2-3 Days",
-  "South Korea|KR|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
-  "Hong Kong|HK|VISA-FREE|14 DAYS|Passport, PAR|Instant",
-  "Philippines|PH|E-VISA|30 DAYS|Photo, Passport, Bank|5-7 Days",
-  "Cambodia|KH|E-VISA|30 DAYS|Photo, Passport|3 Days",
-  "Laos|LA|E-VISA|30 DAYS|Photo, Passport|3 Days",
-  "Qatar|QA|VISA-FREE|30 DAYS|Passport, Hotel|Free VOA",
-  "Oman|OM|E-VISA|30 DAYS|Photo, Passport|2-4 Days",
-  "Bahrain|BH|E-VISA|30 DAYS|Passport, Bank|3-5 Days",
-  "Saudi Arabia|SA|E-VISA|90 DAYS|Photo, Passport|3-5 Days",
-  "Egypt|EG|E-VISA|30 DAYS|Passport|5 Days",
-  "South Africa|ZA|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
-  "Kenya|KE|E-VISA|90 DAYS|Photo, Passport|3 Days",
-  "Tanzania|TZ|E-VISA|90 DAYS|Photo, Passport|5-7 Days",
-  "New Zealand|NZ|E-VISA|6 MONTHS|Photo, Passport, Bank|10-15 Days",
-  "Italy|IT|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "Germany|DE|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "Spain|ES|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "Greece|GR|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "Netherlands|NL|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "Austria|AT|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-  "Russia|RU|E-VISA|16 DAYS|Photo, Passport|4 Days",
-  "Jordan|JO|E-VISA|30 DAYS|Passport|VOA / E-Visa",
-  "Armenia|AM|E-VISA|21 DAYS|Photo, Passport|3 Days",
-  "Fiji|FJ|VISA-FREE|120 DAYS|Passport|Free VOA",
-  "Brazil|BR|E-VISA|90 DAYS|Photo, Passport, Bank|5-7 Days",
-  "Argentina|AR|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days"
-];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyPort Global — 50+ International Destinations & Visas</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #ffffff !important; color: #111827 !important; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
+    .spg-header { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 100; }
+    .spg-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .spg-brand-text { font-size: 1.4rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+    .spg-brand-text span { color: #2563eb; }
+    .spg-tag { font-size: 0.65rem; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px; }
 
-const grid = document.getElementById('countriesGrid');
-C50.forEach(row => {
-  const c = row.split('|');
-  const code = c[1].toUpperCase();
-  const bgUrl = 'https://atlys.com' + '/w_400/b2c/Home%20page/country-bg-gradient/' + code + '.avif?q=60&v=1';
-  const flagUrl = 'https://flagcdn.com' + '/w80/' + c[1].toLowerCase() + '.png';
+    .atlys-pill-bar { display: flex; align-items: center; background: #fff; border: 1px solid #d1d5db; border-radius: 999px; padding: 6px 8px 6px 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); gap: 14px; flex-wrap: wrap; }
+    .pill-item { display: flex; flex-direction: column; border-right: 1px solid #e5e7eb; padding-right: 14px; }
+    .pill-item:last-of-type { border-right: none; }
+    .pill-item label { font-size: 0.7rem; color: #6b7280; font-weight: 600; }
+    .pill-item input, .pill-item select { border: none; outline: none; font-size: 0.85rem; font-weight: 600; color: #111827; background: transparent; cursor: pointer; }
+    .pill-search-btn { width: 36px; height: 36px; border-radius: 50%; background: #111827; color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
 
-  const d = document.createElement('div');
-  d.className = 'country-wrap';
-  d.dataset.name = c[0].toLowerCase();
-  d.dataset.type = c[2];
-  d.dataset.docs = c[4];
-  d.onclick = function() { openSpgGate(c[0]); };
-  d.innerHTML =
-    '<div class="country-card">' +
-      '<img class="bg-pic" src="' + bgUrl + '" alt="' + c[0] + '" loading="lazy" onerror="this.style.display=\'none\'">' +
-      '<div class="card-overlay">' +
-        '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '" onerror="this.style.display=\'none\'">' +
-        '<h3 class="country-title">' + c[0] + '</h3>' +
-        '<div class="meta-3col">' +
-          '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
-          '<div><span>VALID</span><strong>' + c[3] + '</strong></div>' +
-          '<div><span>PACKAGE</span><strong class="login-lock-pill">🔒 Login</strong></div>' +
-        '</div>' +
-        '<div class="docs-drawer"><small>Documents Needed:</small><div>' + c[4] + '</div></div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="below-card-info">Processing / Entry<strong>' + c[5] + '</strong></div>';
-  grid.appendChild(d);
-});
+    .top-links { display: flex; align-items: center; gap: 16px; }
+    .top-links a { text-decoration: none; color: #374151; font-size: 0.88rem; font-weight: 600; }
+    .user-chip { background: #2563eb; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; color: #ffffff; }
 
-let spgDest = '', spgCap = '', spgOtp = '';
+    .atlys-grid { max-width: 1320px; margin: 28px auto 60px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+    .country-wrap { cursor: pointer; transition: transform 0.2s ease; }
+    .country-wrap:hover { transform: translateY(-4px); }
+    .country-card { position: relative; height: 325px; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,0.12); background: linear-gradient(135deg, #1e3a8a, #0f172a); }
+    .country-card img.bg-pic { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+    .country-wrap:hover .country-card img.bg-pic { transform: scale(1.06); }
+    .card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,15,28,0.95) 20%, rgba(10,15,28,0.32) 58%, rgba(0,0,0,0.08) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 16px; color: #fff; text-align: center; }
+    .flag-circle { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin: 0 auto 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.4); background: #fff; }
+    .country-title { font-family: Georgia, serif; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin: 0 0 12px; color: #fff; }
 
-window.addEventListener('DOMContentLoaded', () => {
-  if (localStorage.getItem('sst_logged_in') === 'true') {
-    const uName = localStorage.getItem('sst_user_name') || 'Account';
-    document.getElementById('headerAccountBtn').innerText = '👤 ' + uName + ' (Logout)';
-    document.querySelectorAll('.login-lock-pill').forEach(el => {
-      el.innerText = 'View →';
-      el.style.background = '#16a34a';
-    });
-  }
-  const q = new URLSearchParams(window.location.search).get('search');
-  if (q) { document.getElementById('countrySearch').value = q; filterCountries(); }
-});
+    .meta-3col { display: grid; grid-template-columns: 1fr 1fr 1.15fr; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 10px; font-size: 0.68rem; text-align: center; }
+    .meta-3col span { display: block; color: #9ca3af; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px; }
+    .meta-3col strong { color: #fff; font-weight: 700; font-size: 0.72rem; }
+    .login-lock-pill { background: #2563eb; color: #fff !important; padding: 2px 7px; border-radius: 6px; display: inline-block; font-size: 0.66rem !important; }
 
-function filterCountries() {
-  const q = document.getElementById('countrySearch').value.trim().toLowerCase();
-  const type = document.getElementById('visaTypeFilter').value;
-  const doc = document.getElementById('docFilter').value;
-  document.querySelectorAll('#countriesGrid .country-wrap').forEach(card => {
-    card.style.display = ((!q || card.dataset.name.includes(q)) && (type === 'all' || card.dataset.type === type) && (doc === 'all' || card.dataset.docs.includes(doc))) ? '' : 'none';
-  });
-}
+    .docs-drawer { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.3s ease; text-align: left; border-top: 1px solid rgba(255,255,255,0.15); }
+    .country-wrap:hover .docs-drawer { max-height: 65px; opacity: 1; margin-top: 10px; padding-top: 8px; }
+    .docs-drawer small { display: block; color: #9ca3af; font-size: 0.6rem; text-transform: uppercase; }
+    .docs-drawer div { color: #fff; font-size: 0.74rem; font-weight: 600; }
 
-function spgGenCap() {
-  spgCap = Math.floor(10000 + Math.random() * 90000).toString();
-  document.getElementById('spgCapDisplay').innerText = spgCap;
-  document.getElementById('spgCapInput').value = '';
-}
+    .below-card-info { padding: 10px 4px 0; font-size: 0.8rem; color: #4b5563; }
+    .below-card-info strong { display: block; color: #111827; font-size: 0.85rem; margin-top: 2px; }
 
-function openSpgGate(dest) {
-  spgDest = dest;
-  if (localStorage.getItem('sst_logged_in') === 'true') {
-    if (dest === 'International Holiday / Visa' && confirm('Do you want to logout from your current account?')) {
-      localStorage.removeItem('sst_logged_in');
-      location.reload();
-      return;
-    }
-    spgGoBooking();
-  } else {
-    document.getElementById('spgDestLabel').innerText = dest;
-    document.getElementById('spgModalHeading').innerText = '🔐 Login Required to View Info';
-    document.getElementById('spgStep1').style.display = 'block';
-    document.getElementById('spgStep2').style.display = 'none';
-    document.getElementById('spgStep3').style.display = 'none';
-    document.getElementById('spgErr1').style.display = 'none';
-    spgGenCap();
-    document.getElementById('spgModal').style.display = 'flex';
-  }
-}
+    .spg-modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.78); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .spg-modal-box { background: #fff; color: #111827; max-width: 420px; width: 100%; border-radius: 18px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.28); max-height: 92vh; overflow-y: auto; }
+    .spg-modal-box input { width: 100%; padding: 10px 12px; margin: 4px 0 11px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 0.92rem; box-sizing: border-box; }
+    .cap-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; }
+    .cap-code { background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 1.3rem; font-weight: 800; letter-spacing: 4px; padding: 8px 14px; border-radius: 10px; user-select: none; }
+    .spg-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    .spg-btn:hover { background: #1d4ed8; }
+    .otp-box { background: #eff6ff; border: 1px solid #93c5fd; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 12px; color: #1e3a8a; }
+    .spg-footer { background: #f9fafb; border-top: 1px solid #e5e7eb; color: #4b5563; text-align: center; padding: 24px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
 
-function closeSpgModal() { document.getElementById('spgModal').style.display = 'none'; }
+  <header class="spg-header">
+    <a href="international.html" class="spg-brand">
+      <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="21" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <ellipse cx="24" cy="24" rx="10" ry="21" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path d="M14 29L34 17L28 31L23 26L14 29Z" fill="#0f172a"/>
+      </svg>
+      <div>
+        <div class="spg-brand-text">SkyPort <span>Global</span></div>
+        <div class="spg-tag">50+ Destinations • Visas On Time</div>
+      </div>
+    </a>
 
-function spgVerifyCaptcha(e) {
-  e.preventDefault();
-  if (document.getElementById('spgCapInput').value.trim() !== spgCap) {
-    document.getElementById('spgErr1').innerText = '❌ Incorrect number captcha.';
-    document.getElementById('spgErr1').style.display = 'block';
-    spgGenCap(); return;
-  }
-  document.getElementById('spgErr1').style.display = 'none';
-  spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
-  document.getElementById('spgShowContact').innerText = document.getElementById('spgContact').value.trim();
-  document.getElementById('spgDemoOtp').innerText = spgOtp;
-  document.getElementById('spgModalHeading').innerText = '📲 Verify OTP';
-  document.getElementById('spgStep1').style.display = 'none';
-  document.getElementById('spgStep2').style.display = 'block';
-}
+    <div class="atlys-pill-bar">
+      <div class="pill-item">
+        <label>Destination (50 Countries)</label>
+        <input type="text" id="countrySearch" placeholder="Search UAE, Thailand, USA..." onkeyup="filterCountries()">
+      </div>
+      <div class="pill-item">
+        <label>Visa / Entry Type</label>
+        <select id="visaTypeFilter" onchange="filterCountries()">
+          <option value="all">All Visa Types</option>
+          <option value="VISA-FREE">No Visa Required</option>
+          <option value="E-VISA">E-Visa</option>
+          <option value="STICKER">Sticker Visa</option>
+        </select>
+      </div>
+      <div class="pill-item">
+        <label>Documents</label>
+        <select id="docFilter" onchange="filterCountries()">
+          <option value="all">Any Documents</option>
+          <option value="Passport">Passport</option>
+          <option value="Photo">Photo & Passport</option>
+          <option value="Bank">Bank Statement / ITR</option>
+        </select>
+      </div>
+      <button type="button" class="pill-search-btn" onclick="filterCountries()">🔍</button>
+    </div>
 
-function spgVerifyOtp(e) {
-  e.preventDefault();
-  if (document.getElementById('spgOtpInput').value.trim() !== spgOtp) {
-    document.getElementById('spgErr2').innerText = '❌ Invalid OTP. Please check the 6-digit code.';
-    document.getElementById('spgErr2').style.display = 'block'; return;
-  }
-  const name = document.getElementById('spgName').value.trim();
-  const contact = document.getElementById('spgContact').value.trim();
-  const city = document.getElementById('spgCity').value.trim();
-  const zip = document.getElementById('spgZip').value.trim();
-  const accId = 'SPG-' + Math.floor(1000 + Math.random() * 9000);
+    <div class="top-links">
+      <a href="index.html">🇮🇳 India Tours</a>
+      <button type="button" class="user-chip" id="headerAccountBtn" onclick="openSpgGate('International Holiday / Visa')">👤 Login</button>
+    </div>
+  </header>
 
-  localStorage.setItem('sst_logged_in', 'true');
-  localStorage.setItem('sst_user_name', name);
-  localStorage.setItem('sst_user_contact', contact);
-  localStorage.setItem('sst_user_city', city + ' - ' + zip);
-  localStorage.setItem('sst_account_id', accId);
+  <main class="atlys-grid" id="countriesGrid"></main>
 
-  document.getElementById('recAccId').innerText = accId;
-  document.getElementById('recName').innerText = name;
-  document.getElementById('recContact').innerText = contact;
-  document.getElementById('recLocation').innerText = city + ' (' + zip + ')';
-  document.getElementById('recDest').innerText = spgDest;
+  <div class="spg-modal" id="spgModal">
+    <div class="spg-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="margin:0;" id="spgModalHeading">🔐 Login Required to View Info</h3>
+        <span onclick="closeSpgModal()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
+      </div>
+      <p style="font-size:0.84rem; color:#4b5563; margin:0 0 12px;">Selected Destination: <strong id="spgDestLabel"></strong></p>
 
-  document.getElementById('spgModalHeading').innerText = '✅ Account Verified';
-  document.getElementById('spgStep2').style.display = 'none';
-  document.getElementById('spgStep3').style.display = 'block';
-}
-
-function spgGoBooking() {
-  window.location.href = 'booking.html?service=' + encodeURIComponent(spgDest) +
-    '&name=' + encodeURIComponent(localStorage.getItem('sst_user_name') || '') +
-    '&phone=' + encodeURIComponent(localStorage.getItem('sst_user_contact') || '') +
-    '&city=' + encodeURIComponent(localStorage.getItem('sst_user_city') || '') +
-    '&id=' + encodeURIComponent(localStorage.getItem('sst_account_id') || '');
-}
-</script>
-</body>
-</html>
+      <form id="spgStep1" onsubmit="spgVerifyCaptcha(event)">
+        <label style="font-size:0.82rem; font-weight:600;">Full Name *</label>
+        <input type="text" id="spgName" placeholder="Enter your full name" required>
+        <label style="font-size:0.82rem; font-weight:600;">Email ID or Mobile Number *</label>
+        <input type="text" id="spgContact" placeholder="e.g., rahul@gmail.com or 9876543210" required>
+        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:10px;">
+          <div>
+            <label style="font-size:0.82rem; font-weight:600;">City Name *</label>
+            <input type="text" id="spgCity" placeholder="e.g., Jalgaon" required>
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:600;">Zip / PIN Code *</label>
+            <input type="text" id="spgZip" placeholder="e.g., 425001" maxlength="6" required>
+          </div>
+        </div>
+        <label style="font-size:0.82rem; font-weight:600;">Enter Number Captcha *</label>
+        <div class="cap-row">
+          <div class="cap-code" id="spgCapDisplay">74920</div>
+          <button type="button" onclick="spgGenCap()" style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer;">↻</button>
