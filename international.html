@@ -293,7 +293,7 @@ async function getIntlPhoto(countryName) {
   C50.forEach(function(row) {
     const c = row.split('|');
         const flagUrl = "https://flagcdn.com" + c[1].toLowerCase() + ".png";
-    '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '" onerror="this.style.display=\'none\'">' +
+    
     const d = document.createElement('div');
     d.className = 'country-wrap';
     d.dataset.name = c[0].toLowerCase();
