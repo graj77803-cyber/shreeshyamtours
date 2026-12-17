@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Domestic Tours — Shree Shyam Tours</title>
+  <title>32+ Domestic Tour Packages — Shree Shyam Tours</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 25px auto; max-width: 900px; padding: 0 15px; }
-    .filter-btn { background: #10233f; color: #fff; border: 1px solid #e0a541; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 25px auto; max-width: 1050px; padding: 0 15px; }
+    .filter-btn { background: #10233f; color: #fff; border: 1px solid #e0a541; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 0.88rem; }
     .filter-btn.active, .filter-btn:hover { background: #e0a541; color: #10233f; }
-    .page-banner { background: linear-gradient(135deg, #10233f, #1c3b68); color: #fff; text-align: center; padding: 50px 20px; border-bottom: 3px solid #e0a541; }
+    .page-banner { background: linear-gradient(135deg, #10233f, #1c3b68); color: #fff; text-align: center; padding: 48px 20px; border-bottom: 3px solid #e0a541; }
     .page-banner h1 { color: #e0a541; margin-bottom: 8px; }
+    .dom-search { max-width: 420px; margin: 16px auto 0; display: flex; background: rgba(255,255,255,0.12); border: 1px solid #e0a541; border-radius: 25px; padding: 6px 14px; }
+    .dom-search input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 0.92rem; }
+    .card img { width: 100%; height: 200px; object-fit: cover; display: block; }
   </style>
 </head>
 <body>
@@ -19,7 +22,7 @@
     <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
     <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
       <a href="index.html">Home</a>
-      <a href="domestic.html" style="color: #e0a541;">Domestic</a>
+      <a href="domestic.html" style="color: #e0a541;">Domestic (32+)</a>
       <a href="international.html">International</a>
       <a href="services.html">Tickets & Passport</a>
       <a href="booking.html" class="nav-btn">Book Tour</a>
@@ -27,106 +30,24 @@
   </header>
 
   <section class="page-banner">
-    <h1>Explore Incredible India</h1>
-    <p>Pilgrimage Yatras, Himalayan Hill Stations, Royal Heritage & Beach Escapes</p>
+    <h1>Explore Incredible India (32+ Curated Tours)</h1>
+    <p>Pilgrimage Yatras • Himalayan Hill Stations • Royal Heritage • Beaches & North-East</p>
+    <div class="dom-search">
+      <input type="text" id="domSearchInp" placeholder="Search Manali, Kedarnath, Kerala, Goa, Ladakh..." onkeyup="applyDomFilter()">
+    </div>
   </section>
 
   <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterTours('all', this)">All India</button>
-    <button class="filter-btn" onclick="filterTours('pilgrimage', this)">🛕 Pilgrimage</button>
-    <button class="filter-btn" onclick="filterTours('north', this)">🏔️ North & Hills</button>
-    <button class="filter-btn" onclick="filterTours('west', this)">🏰 West & Rajasthan</button>
-    <button class="filter-btn" onclick="filterTours('south', this)">🌴 South & Beaches</button>
+    <button class="filter-btn active" onclick="setDomCat('all', this)">All India (32)</button>
+    <button class="filter-btn" onclick="setDomCat('pilgrimage', this)">🛕 Pilgrimage</button>
+    <button class="filter-btn" onclick="setDomCat('north', this)">🏔️ North & Hills</button>
+    <button class="filter-btn" onclick="setDomCat('west', this)">🏰 West & Rajasthan</button>
+    <button class="filter-btn" onclick="setDomCat('south', this)">🌴 South & Beaches</button>
+    <button class="filter-btn" onclick="setDomCat('east', this)">🌄 East & North-East</button>
   </div>
 
-  <section style="max-width: 1200px; margin: 0 auto 50px; padding: 0 20px;">
-    <div class="grid" id="domesticGrid">
-
-      <div class="card" data-cat="pilgrimage north" data-name="char dham kedarnath badrinath uttarakhand">
-        <img src="https://pexels.com" alt="Uttarakhand Yatra">
-        <div class="card-body">
-          <span class="badge">🛕 Pilgrimage • 6N / 7D</span>
-          <h3>Char Dham & Kedarnath Yatra</h3>
-          <div class="loc">Haridwar • Rishikesh • Kedarnath • Badrinath</div>
-          <p>Complete family and senior-citizen friendly spiritual yatra with comfortable stays and transport.</p>
-          <div class="card-footer">
-            <span>Best: May–Oct</span>
-            <a href="details.html?place=Uttarakhand">View Details</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" data-cat="north" data-name="shimla manali himachal kullu">
-        <img src="https://pexels.com" alt="Shimla Manali">
-        <div class="card-body">
-          <span class="badge">🏔️ Hill Station • 5N / 6D</span>
-          <h3>Shimla & Manali Snow Escape</h3>
-          <div class="loc">Kufri • Solang Valley • Atal Tunnel • Kullu</div>
-          <p>Scenic Himalayan valleys, snow viewpoints, and Mall Road shopping for families and couples.</p>
-          <div class="card-footer">
-            <span>All Year</span>
-            <a href="details.html?place=Manali">View Details</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" data-cat="west" data-name="jaipur udaipur jodhpur rajasthan">
-        <img src="hawa.jpg" alt="Jaipur Rajasthan">
-        <div class="card-body">
-          <span class="badge">🏰 Royal Heritage • 4N / 5D</span>
-          <h3>Royal Rajasthan Tour</h3>
-          <div class="loc">Jaipur • Jodhpur • Udaipur • Pushkar</div>
-          <p>Explore majestic forts, Hawa Mahal, Lake Pichola, and vibrant Rajasthani culture.</p>
-          <div class="card-footer">
-            <span>Best: Oct–Mar</span>
-            <a href="details.html?place=Jaipur">View Details</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" data-cat="pilgrimage north" data-name="varanasi ayodhya prayagraj uttar pradesh">
-        <img src="https://pexels.com" alt="Varanasi Ayodhya">
-        <div class="card-body">
-          <span class="badge">🛕 Spiritual • 4N / 5D</span>
-          <h3>Kashi Vishwanath & Ayodhya</h3>
-          <div class="loc">Varanasi • Ayodhya Ram Mandir • Prayagraj</div>
-          <p>Witness Ganga Aarti at Dashashwamedh Ghat and darshan at Shri Ram Janmabhoomi.</p>
-          <div class="card-footer">
-            <span>Best: Oct–Mar</span>
-            <a href="details.html?place=Varanasi">View Details</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" data-cat="south" data-name="kerala munnar alleppey cochin">
-        <img src="https://pexels.com" alt="Kerala Backwaters">
-        <div class="card-body">
-          <span class="badge">🌴 Nature & Hills • 5N / 6D</span>
-          <h3>Kerala Hills & Backwaters</h3>
-          <div class="loc">Munnar • Thekkady • Alleppey Houseboat</div>
-          <p>Lush tea gardens, spice plantations, and a peaceful overnight stay in a traditional houseboat.</p>
-          <div class="card-footer">
-            <span>Best: Sep–Apr</span>
-            <a href="details.html?place=Kerala">View Details</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" data-cat="south west" data-name="goa beach north south">
-        <img src="https://pexels.com" alt="Goa Beaches">
-        <div class="card-body">
-          <span class="badge">🏖️ Beach Holiday • 3N / 4D</span>
-          <h3>Goa Sun & Sand Getaway</h3>
-          <div class="loc">Baga • Calangute • Aguada Fort • Old Goa</div>
-          <p>Relaxing beaches, water sports, sunset cruises, and heritage churches.</p>
-          <div class="card-footer">
-            <span>Best: Oct–Mar</span>
-            <a href="details.html?place=Goa">View Details</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+  <section style="max-width: 1240px; margin: 0 auto 55px; padding: 0 20px;">
+    <div class="grid" id="domesticGrid"></div>
   </section>
 
   <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian Heritage</footer>
@@ -138,32 +59,39 @@
       <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
     </div>
     <div class="chat-msgs" id="chatMsgs">
-      <div class="msg-bot">Namaste! Ask me about any India tour, Char Dham, Manali, Rajasthan, or Kerala!</div>
+      <div class="msg-bot">Namaste! Ask me about any of our 32+ India tours, Char Dham, Kashmir, Kerala, or Rajasthan!</div>
     </div>
     <div class="chat-input">
-      <input type="text" id="userInp" placeholder="Ask about tours...">
+      <input type="text" id="userInp" placeholder="Ask about India tours...">
       <button type="button" onclick="sendMsg()">Send</button>
     </div>
   </div>
 
   <script src="script.js"></script>
   <script>
-    function filterTours(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.querySelectorAll('#domesticGrid .card').forEach(card => {
-        const categories = card.getAttribute('data-cat');
-        card.style.display = (cat === 'all' || categories.includes(cat)) ? '' : 'none';
-      });
-    }
-    const params = new URLSearchParams(window.location.search);
-    const searchQ = params.get('search');
-    if (searchQ) {
-      document.querySelectorAll('#domesticGrid .card').forEach(card => {
-        const name = card.getAttribute('data-name');
-        card.style.display = name.includes(searchQ) ? '' : 'none';
-      });
-    }
-  </script>
-</body>
-</html>
+    const domTours = [
+      ["Char Dham Yatra", "pilgrimage north", "6N / 7D", "Yamunotri • Gangotri • Kedarnath • Badrinath", "May–Oct", "Uttarakhand", "https://wikimedia.org"],
+      ["Shimla & Manali Snow Escape", "north", "5N / 6D", "Kufri • Solang Valley • Atal Tunnel • Kullu", "All Year", "Manali", "https://wikimedia.org"],
+      ["Kashmir Paradise Tour", "north", "5N / 6D", "Srinagar Dal Lake • Gulmarg • Pahalgam • Sonamarg", "Mar–Oct", "Kashmir", "https://wikimedia.org"],
+      ["Leh Ladakh Adventure", "north", "6N / 7D", "Pangong Lake • Nubra Valley • Khardung La", "May–Sep", "Ladakh", "https://wikimedia.org"],
+      ["Kashi Vishwanath & Ayodhya", "pilgrimage north", "4N / 5D", "Varanasi Ganga Aarti • Ayodhya Ram Mandir • Prayagraj", "Oct–Mar", "Varanasi", "https://wikimedia.org"],
+      ["Royal Jaipur & Udaipur", "west", "4N / 5D", "Hawa Mahal • Amer Fort • Lake Pichola • City Palace", "Oct–Mar", "Jaipur", "hawa.jpg"],
+      ["Agra Taj Mahal & Mathura", "pilgrimage north", "2N / 3D", "Taj Mahal • Agra Fort • Mathura • Vrindavan Prem Mandir", "Oct–Mar", "Agra", "taj.jpg"],
+      ["Kerala Hills & Backwaters", "south", "5N / 6D", "Munnar Tea Gardens • Thekkady • Alleppey Houseboat", "Sep–Apr", "Kerala", "https://wikimedia.org"],
+      ["Goa Sun & Sand Getaway", "south west", "3N / 4D", "Baga • Calangute • Aguada Fort • Dudhsagar Falls", "Oct–Mar", "Goa", "https://wikimedia.org"],
+      ["Ajanta & Ellora Heritage", "west", "2N / 3D", "Ellora Kailasa Temple • Ajanta Caves • Bibi Ka Maqbara", "Oct–Mar", "Ellora", "ellora.jpg"],
+      ["Delhi & Golden Triangle", "north west", "5N / 6D", "India Gate • Qutub Minar • Agra • Jaipur Pink City", "Oct–Mar", "Delhi", "gate.jpg"],
+      ["Shirdi & Shani Shingnapur", "pilgrimage west", "2N / 3D", "Sai Baba Samadhi Mandir • Trimbakeshwar Jyotirlinga", "All Year", "Shirdi", "https://wikimedia.org"],
+      ["Ujjain Mahakal & Omkareshwar", "pilgrimage west", "3N / 4D", "Mahakaleshwar Jyotirlinga • Mahakal Lok • Indore", "Oct–Mar", "Ujjain", "https://wikimedia.org"],
+      ["Khatu Shyam & Salasar Balaji", "pilgrimage west", "2N / 3D", "Khatu Shyam Ji Temple • Salasar Balaji • Jaipur", "All Year", "KhatuShyam", "https://wikimedia.org"],
+      ["Tirupati Balaji Darshan", "pilgrimage south", "3N / 4D", "Tirumala Venkateswara Temple • Padmavathi Temple", "All Year", "Tirupati", "https://wikimedia.org"],
+      ["Rameswaram & Kanyakumari", "pilgrimage south", "4N / 5D", "Ramanathaswamy Temple • Madurai Meenakshi • Vivekananda Rock", "Oct–Mar", "Rameswaram", "https://wikimedia.org"],
+      ["Dwarka & Somnath Yatra", "pilgrimage west", "4N / 5D", "Dwarkadhish Temple • Bet Dwarka • Somnath Jyotirlinga", "Oct–Mar", "Dwarka", "https://wikimedia.org"],
+      ["Rann of Kutch & Gir Safari", "west", "4N / 5D", "White Rann Tent City • Asiatic Lion Safari • Bhuj", "Nov–Feb", "Kutch", "https://wikimedia.org"],
+      ["Jaisalmer Desert Camp", "west", "3N / 4D", "Sonar Quila • Sam Sand Dunes Camel Safari • Folk Night", "Oct–Mar", "Jaisalmer", "https://wikimedia.org"],
+      ["Nainital & Jim Corbett", "north", "4N / 5D", "Naini Lake • Bhimtal • Kainchi Dham • Jungle Safari", "Mar–Jun", "Nainital", "https://wikimedia.org"],
+      ["Mussoorie & Rishikesh", "north pilgrimage", "3N / 4D", "Kempty Falls • Gun Hill • Laxman Jhula • Ganga Aarti", "Mar–Nov", "Rishikesh", "https://wikimedia.org"],
+      ["Dharamshala & Dalhousie", "north", "4N / 5D", "McLeod Ganj • Khajjiar Mini Switzerland • Triund", "Mar–Jun", "Dalhousie", "https://wikimedia.org"],
+      ["Amritsar & Vaishno Devi", "pilgrimage north", "4N / 5D", "Mata Vaishno Devi Katra • Golden Temple • Wagah Border", "All Year", "VaishnoDevi", "https://wikimedia.org"],
+      ["Ooty & Kodaikanal Hills", "south", "4N / 5D", "Nilgiri Toy Train • Botanical Garden • Coaker's Walk", "Oct–May", "Ooty", "https://wikimedia.org"],
+      ["Coorg & Mysore Royal Tour", "south", "4N / 5D", "Mysore Palace • Abbey Falls • Coffee Plantations", "Oct–Mar", "Coorg", "https://wikimedia.org"],
