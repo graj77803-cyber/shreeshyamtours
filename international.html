@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>International Tour Packages — Shree Shyam Tours</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 25px auto; max-width: 900px; padding: 0 15px; }
+    .filter-btn { background: #10233f; color: #fff; border: 1px solid #e0a541; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: #e0a541; color: #10233f; }
+    .page-banner { background: linear-gradient(135deg, #10233f, #18345e); color: #fff; text-align: center; padding: 50px 20px; border-bottom: 3px solid #e0a541; }
+    .page-banner h1 { color: #e0a541; margin-bottom: 8px; }
+    .visa-tag { display: inline-block; background: #1b6b3a; color: #fff; font-size: 0.75rem; padding: 3px 9px; border-radius: 12px; font-weight: 600; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar" style="flex-wrap: wrap; gap: 12px;">
+    <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
+    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <a href="index.html">Home</a>
+      <a href="domestic.html">Domestic</a>
+      <a href="international.html" style="color: #e0a541;">International</a>
+      <a href="services.html">Tickets & Passport</a>
+      <a href="booking.html" class="nav-btn">Book Tour</a>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <h1>International Holiday Packages</h1>
+    <p>Customized Foreign Trips • Visa-Free Destinations • Flights, Hotels & Sightseeing</p>
+  </section>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterIntl('all', this)">All Destinations</button>
+    <button class="filter-btn" onclick="filterIntl('asia', this)">🌏 South East Asia</button>
+    <button class="filter-btn" onclick="filterIntl('island', this)">🏝️ Island Escapes</button>
+    <button class="filter-btn" onclick="filterIntl('middleeast', this)">🏙️ Middle East</button>
+    <button class="filter-btn" onclick="filterIntl('europe', this)">🏔️ Europe</button>
+  </div>
+
+  <section style="max-width: 1200px; margin: 0 auto 50px; padding: 0 20px;">
+    <div class="grid" id="intlGrid">
+
+      <div class="card" data-cat="asia" data-name="thailand bangkok pattaya phuket">
+        <img src="https://pexels.com" alt="Thailand">
+        <div class="card-body">
+          <span class="visa-tag">✓ Visa-Free Entry</span>
+          <span class="badge">4N / 5D</span>
+          <h3>Thailand: Bangkok & Pattaya</h3>
+          <div class="loc">Coral Island • Temple Tour • Safari World</div>
+          <p>Vibrant city life, golden temples, island speedboats, and family entertainment.</p>
+          <div class="card-footer">
+            <span>Visa Assistance</span>
+            <a href="details.html?place=Thailand">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="middleeast" data-name="dubai abu dhabi uae">
+        <img src="https://pexels.com" alt="Dubai">
+        <div class="card-body">
+          <span class="visa-tag">✈ Express E-Visa</span>
+          <span class="badge">4N / 5D</span>
+          <h3>Dubai & Abu Dhabi Explorer</h3>
+          <div class="loc">Burj Khalifa • Desert Safari • Marina Dhow Cruise</div>
+          <p>World-class skyscrapers, thrilling desert dune bashing, and Sheikh Zayed Grand Mosque.</p>
+          <div class="card-footer">
+            <span>Visa Included</span>
+            <a href="details.html?place=Dubai">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="island asia" data-name="bali indonesia kuta ubud">
+        <img src="https://pexels.com" alt="Bali">
+        <div class="card-body">
+          <span class="visa-tag">✓ Visa on Arrival</span>
+          <span class="badge">5N / 6D</span>
+          <h3>Bali Scenic Island Escape</h3>
+          <div class="loc">Kuta • Ubud Rice Terraces • Nusa Penida</div>
+          <p>Tropical beaches, ancient sea temples, waterfalls, and private pool villas.</p>
+          <div class="card-footer">
+            <span>Honeymoon & Family</span>
+            <a href="details.html?place=Bali">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="island" data-name="maldives resort water villa">
+        <img src="https://pexels.com" alt="Maldives">
+        <div class="card-body">
+          <span class="visa-tag">✓ Free Visa on Arrival</span>
+          <span class="badge">3N / 4D</span>
+          <h3>Maldives Overwater Bliss</h3>
+          <div class="loc">Male • Private Island Resort • Speedboat Transfer</div>
+          <p>Crystal-clear turquoise lagoons, overwater villas, snorkeling, and sunset dining.</p>
+          <div class="card-footer">
+            <span>All-Inclusive Option</span>
+            <a href="details.html?place=Maldives">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="asia" data-name="singapore malaysia sentosa">
+        <img src="https://pexels.com" alt="Singapore">
+        <div class="card-body">
+          <span class="visa-tag">✈ E-Visa Support</span>
+          <span class="badge">5N / 6D</span>
+          <h3>Singapore & Sentosa Discovery</h3>
+          <div class="loc">Marina Bay • Gardens by the Bay • Universal Studios</div>
+          <p>Futuristic skyline, night safari, and thrilling theme parks for all age groups.</p>
+          <div class="card-footer">
+            <span>Family Favorite</span>
+            <a href="details.html?place=Singapore">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="europe" data-name="europe switzerland paris italy">
+        <img src="https://pexels.com" alt="Europe">
+        <div class="card-body">
+          <span class="visa-tag">🛂 Schengen Visa Help</span>
+          <span class="badge">8N / 9D</span>
+          <h3>Switzerland & Paris Highlights</h3>
+          <div class="loc">Paris • Eiffel Tower • Zurich • Mt. Titlis</div>
+          <p>Romantic European boulevards, snow-capped Swiss Alps, and scenic train journeys.</p>
+          <div class="card-footer">
+            <span>Guided Group / Custom</span>
+            <a href="details.html?place=Europe">View Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian & Global Heritage</footer>
+
+  <button type="button" class="ai-btn" onclick="toggleChat(event)">✦ AI Guide</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <span>✦ Shree Shyam AI Guide</span>
+      <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg-bot">Namaste! Ask me about Thailand, Dubai, Bali, Maldives, or Visa requirements!</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInp" placeholder="Ask about international trips...">
+      <button type="button" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function filterIntl(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#intlGrid .card').forEach(card => {
+        const categories = card.getAttribute('data-cat');
+        card.style.display = (cat === 'all' || categories.includes(cat)) ? '' : 'none';
+      });
+    }
+    const params = new URLSearchParams(window.location.search);
+    const searchQ = params.get('search');
+    if (searchQ) {
+      document.querySelectorAll('#intlGrid .card').forEach(card => {
+        const name = card.getAttribute('data-name');
+        card.style.display = name.includes(searchQ) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
