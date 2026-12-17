@@ -3,56 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>India Tour Packages — Shree Shyam Tours</title>
+  <title>Incredible India Tour Packages — Shree Shyam Tours</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    body { background: #f8fafc !important; color: #0f172a !important; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
-    .tc-nav { background: #10233f; padding: 14px 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #e0a541; }
-    .tc-hero { background: linear-gradient(135deg, #10233f 0%, #1d3f72 100%); color: #fff; padding: 48px 20px 54px; text-align: center; }
-    .tc-hero h1 { font-size: 2.1rem; margin: 0 0 8px; color: #fff; }
-    .tc-hero p { color: #cbd5e1; margin: 0 0 22px; font-size: 1rem; }
-    .tc-search-pill { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 999px; padding: 6px 8px 6px 20px; display: flex; align-items: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-    .tc-search-pill input { border: none; outline: none; flex: 1; font-size: 0.95rem; color: #0f172a; }
-    .tc-search-pill button { background: #e2672b; color: #fff; border: none; padding: 10px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    .quick-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
-    .q-chip { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(224,165,65,0.4); padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; }
-    .q-chip:hover { background: #e0a541; color: #10233f; font-weight: 600; }
+    .tc-hero { background: linear-gradient(rgba(16,35,63,0.68), rgba(16,35,63,0.82)), url('frontpage.jpg.jpg') center/cover no-repeat; padding: 75px 20px; text-align: center; color: #fff; border-bottom: 3px solid #e0a541; }
+    .tc-hero h1 { font-size: 2.3rem; margin: 0 0 8px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+    .tc-hero p { color: #f1f5f9; font-size: 1.05rem; margin: 0 0 24px; }
+    .tc-search-box { max-width: 580px; margin: 0 auto; background: #fff; border-radius: 999px; padding: 6px 8px 6px 22px; display: flex; align-items: center; box-shadow: 0 10px 28px rgba(0,0,0,0.28); }
+    .tc-search-box input { border: none; outline: none; flex: 1; font-size: 0.96rem; color: #10233f; }
+    .tc-search-btn { width: 42px; height: 42px; border-radius: 50%; background: #10233f; color: #e0a541; border: none; cursor: pointer; font-size: 1rem; font-weight: bold; }
 
-    .sec-wrap { max-width: 1260px; margin: 36px auto; padding: 0 20px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-    .sec-head h2 { margin: 0; font-size: 1.45rem; color: #10233f; }
-    .sec-head span { font-size: 0.85rem; color: #64748b; }
+    .sec-block { max-width: 1260px; margin: 42px auto; padding: 0 20px; }
+    .sec-title { font-size: 1.5rem; color: #e0a541; margin: 0 0 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .sec-title small { font-size: 0.85rem; color: #cbd5e1; font-weight: 400; }
 
-    /* Theme Cards */
-    .theme-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 36px; }
-    .theme-box { border-radius: 16px; padding: 20px; color: #fff; cursor: pointer; transition: 0.2s; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
-    .theme-box:hover { transform: translateY(-4px); }
-    .theme-box h3 { margin: 8px 0 4px; font-size: 1.1rem; }
-    .theme-box p { margin: 0; font-size: 0.82rem; opacity: 0.9; }
+    /* Trending Oval/Arch Cards (Thomas Cook Style) */
+    .oval-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 18px; }
+    .oval-card { border-radius: 999px; overflow: hidden; height: 245px; position: relative; cursor: pointer; border: 2px solid rgba(224,165,65,0.45); transition: transform 0.25s; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .oval-card:hover { transform: translateY(-6px); border-color: #e0a541; }
+    .oval-card img { width: 100%; height: 100%; object-fit: cover; }
+    .oval-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,35,63,0.92) 15%, rgba(16,35,63,0.25) 55%, rgba(16,35,63,0.55) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 22px 12px; text-align: center; color: #fff; }
+    .oval-overlay h4 { margin: 0; font-size: 1rem; color: #fde68a; letter-spacing: 0.4px; }
+    .oval-overlay span { font-size: 0.72rem; background: #e2672b; color: #fff; padding: 3px 10px; border-radius: 12px; margin: 0 auto; font-weight: 600; }
+
+    /* Explore Themes (Expandable Hover Cards) */
+    .themes-flex { display: flex; gap: 14px; height: 270px; overflow-x: auto; }
+    .theme-panel { flex: 1; min-width: 170px; border-radius: 18px; position: relative; overflow: hidden; cursor: pointer; transition: flex 0.35s ease; border: 1px solid rgba(224,165,65,0.35); }
+    .theme-panel:hover { flex: 2.2; }
+    .theme-panel img { width: 100%; height: 100%; object-fit: cover; }
+    .theme-info { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,20,38,0.94) 15%, rgba(10,20,38,0.2) 70%); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; color: #fff; }
+    .theme-info h3 { margin: 0 0 4px; color: #e0a541; font-size: 1.15rem; }
+    .theme-info p { margin: 0; font-size: 0.8rem; color: #e2e8f0; }
 
     /* Region Filter Tabs */
-    .region-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-    .r-tab { background: #fff; color: #10233f; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 22px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
-    .r-tab.active, .r-tab:hover { background: #10233f; color: #e0a541; border-color: #10233f; }
+    .reg-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .reg-btn { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(224,165,65,0.45); padding: 8px 18px; border-radius: 22px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .reg-btn.active, .reg-btn:hover { background: #e0a541; color: #10233f; }
 
-    /* Package Cards Grid */
-    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px; }
-    .pkg-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,0.07); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
-    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15,23,42,0.12); }
-    .pkg-thumb { height: 185px; width: 100%; object-fit: cover; display: block; }
-    .pkg-body { padding: 16px; }
-    .pkg-tags { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .dur-pill { background: #eff6ff; color: #1d4ed8; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
-    .cat-pill { background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
-    .pkg-body h3 { margin: 0 0 6px; font-size: 1.08rem; color: #0f172a; }
-    .pkg-route { font-size: 0.82rem; color: #475569; margin-bottom: 12px; line-height: 1.4; }
-    .pkg-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #f1f5f9; }
-    .login-price-btn { background: #e2672b; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .view-link { color: #10233f; font-weight: 700; font-size: 0.82rem; text-decoration: none; }
+    /* Cards & Login Button */
+    .card img { width: 100%; height: 195px; object-fit: cover; display: block; }
+    .lock-btn { background: #e2672b; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 
     /* Login Gate Modal */
-    .dom-modal { display: none; position: fixed; inset: 0; background: rgba(16,35,63,0.82); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
-    .dom-modal-box { background: #fff; color: #0f172a; max-width: 410px; width: 100%; border-radius: 16px; padding: 24px; border-top: 5px solid #e0a541; }
+    .dom-modal { display: none; position: fixed; inset: 0; background: rgba(16,35,63,0.86); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .dom-modal-box { background: #fff; color: #10233f; max-width: 410px; width: 100%; border-radius: 16px; padding: 24px; border-top: 5px solid #e0a541; }
     .dom-modal-box input { width: 100%; padding: 10px 12px; margin: 5px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
     .cap-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
     .cap-code { background: #10233f; color: #e0a541; font-family: monospace; font-size: 1.25rem; font-weight: 800; letter-spacing: 4px; padding: 8px 14px; border-radius: 8px; }
@@ -61,89 +55,64 @@
 </head>
 <body>
 
-  <header class="tc-nav">
+  <header class="navbar" style="flex-wrap: wrap; gap: 12px;">
     <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
-    <nav class="nav-links" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
       <a href="index.html">Home</a>
-      <a href="domestic.html" style="color:#e0a541;">India Holidays</a>
+      <a href="domestic.html" style="color: #e0a541;">India Holidays</a>
       <a href="international.html">International</a>
       <a href="services.html">Tickets & Passport</a>
-      <button type="button" id="domUserBtn" onclick="openDomGate('Custom India Holiday')" style="background:#e0a541; color:#10233f; border:none; padding:7px 14px; border-radius:20px; font-weight:700; cursor:pointer;">👤 Customer Login</button>
+      <button type="button" id="domUserBtn" onclick="openDomGate('Custom India Holiday')" class="nav-btn" style="border:none; cursor:pointer;">👤 Login</button>
     </nav>
   </header>
 
+  <!-- 1. Thomas Cook Style Hero Search -->
   <section class="tc-hero">
     <h1>Incredible India, Handpicked for You</h1>
-    <p>Local Wonders, Spiritual Yatras & Family Holidays — Expertly Curated by Shree Shyam Tours</p>
-    <div class="tc-search-pill">
-      <input type="text" id="tcSearchInp" placeholder="Enter your favorite destination (e.g., Kashmir, Char Dham, Kerala, Goa)..." onkeyup="filterDomCards()">
-      <button type="button" onclick="filterDomCards()">Search</button>
-    </div>
-    <div class="quick-chips">
-      <span class="q-chip" onclick="quickSearch('Char Dham')">🛕 Char Dham</span>
-      <span class="q-chip" onclick="quickSearch('Kashmir')">❄️ Kashmir</span>
-      <span class="q-chip" onclick="quickSearch('Kerala')">🌴 Kerala</span>
-      <span class="q-chip" onclick="quickSearch('Rajasthan')">🏰 Rajasthan</span>
-      <span class="q-chip" onclick="quickSearch('Himachal')">🏔️ Himachal</span>
-      <span class="q-chip" onclick="quickSearch('Andaman')">🏝️ Andaman</span>
+    <p>Local Wonders, Bhakti Yatras & Family Holidays — Expertly Curated</p>
+    <div class="tc-search-box">
+      <input type="text" id="tcSearchInp" placeholder="Search 'Kashmir', 'Char Dham', 'Kerala', 'Rajasthan'..." onkeyup="filterDomCards()">
+      <button type="button" class="tc-search-btn" onclick="filterDomCards()">🔍</button>
     </div>
   </section>
 
-  <main class="sec-wrap">
-    <!-- Explore Themes -->
-    <div class="sec-head">
-      <h2>Explore Themes That Inspire Travel</h2>
-      <span>Select a theme to filter packages</span>
+  <!-- 2. Trending Holiday Destinations (Oval Arch Row) -->
+  <section class="sec-block">
+    <h2 class="sec-title">Trending Holiday Destinations <small>Click any destination to explore</small></h2>
+    <div class="oval-row">
+      <div class="oval-card" onclick="quickFilter('North East')"><img src="https://loremflickr.com" alt="North East"><div class="oval-overlay"><h4>North East</h4><span>Explore →</span></div></div>
+      <div class="oval-card" onclick="quickFilter('Andaman')"><img src="https://loremflickr.com" alt="Andaman"><div class="oval-overlay"><h4>Andaman</h4><span>Explore →</span></div></div>
+      <div class="oval-card" onclick="quickFilter('Kerala')"><img src="https://loremflickr.com" alt="Kerala"><div class="oval-overlay"><h4>Kerala</h4><span>Explore →</span></div></div>
+      <div class="oval-card" onclick="quickFilter('Rajasthan')"><img src="hawa.jpg" alt="Rajasthan"><div class="oval-overlay"><h4>Rajasthan</h4><span>Explore →</span></div></div>
+      <div class="oval-card" onclick="quickFilter('Himachal')"><img src="https://loremflickr.com" alt="Himachal"><div class="oval-overlay"><h4>Himachal</h4><span>Explore →</span></div></div>
+      <div class="oval-card" onclick="quickFilter('Kashmir')"><img src="https://loremflickr.com" alt="Kashmir"><div class="oval-overlay"><h4>Kashmir</h4><span>Explore →</span></div></div>
     </div>
-    <div class="theme-row">
-      <div class="theme-box" style="background:linear-gradient(135deg,#b45309,#d97706);" onclick="setRegion('bhakti', null)">
-        <div style="font-size:1.5rem;">🛕</div>
-        <h3>Bhakti Special</h3>
-        <p>Char Dham, Jyotirlinga, Ayodhya & Tirupati</p>
-      </div>
-      <div class="theme-box" style="background:linear-gradient(135deg,#0f766e,#14b8a6);" onclick="setRegion('south', null)">
-        <div style="font-size:1.5rem;">🌴</div>
-        <h3>Nature & Beaches</h3>
-        <p>Kerala Backwaters, Goa & Andaman Islands</p>
-      </div>
-      <div class="theme-box" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);" onclick="setRegion('north', null)">
-        <div style="font-size:1.5rem;">🏔️</div>
-        <h3>Himalayan Hills</h3>
-        <p>Kashmir, Manali, Ladakh & Uttarakhand</p>
-      </div>
-      <div class="theme-box" style="background:linear-gradient(135deg,#7c2d12,#c2410c);" onclick="setRegion('west', null)">
-        <div style="font-size:1.5rem;">🏰</div>
-        <h3>Royal Heritage</h3>
-        <p>Jaipur, Udaipur, Jaisalmer & Rann of Kutch</p>
-      </div>
+  </section>
+
+  <!-- 3. Bhakti Special (Pilgrimage Section) -->
+  <section class="sec-block">
+    <h2 class="sec-title">🛕 Bhakti Special Yatras <small>Senior-citizen & family friendly spiritual tours</small></h2>
+    <div class="grid" id="bhaktiGrid"></div>
+  </section>
+
+  <!-- 4. Explore Themes That Inspire Travel -->
+  <section class="sec-block">
+    <h2 class="sec-title">Explore Themes That Inspire Travel <small>Hover or click a theme</small></h2>
+    <div class="themes-flex">
+      <div class="theme-panel" onclick="setRegion('bhakti', null)"><img src="https://loremflickr.com" alt="Bhakti"><div class="theme-info"><h3>Bhakti Special</h3><p>Ayodhya, Jyotirlinga, Char Dham & Tirupati</p></div></div>
+      <div class="theme-panel" onclick="setRegion('south', null)"><img src="https://loremflickr.com" alt="Honeymoon"><div class="theme-info"><h3>Honeymoon</h3><p>Kashmir Shikara, Kerala Houseboat & Andaman</p></div></div>
+      <div class="theme-panel" onclick="setRegion('west', null)"><img src="hawa.jpg" alt="Luxury"><div class="theme-info"><h3>Royal Heritage</h3><p>Palace stays & heritage walks in Rajasthan</p></div></div>
+      <div class="theme-panel" onclick="setRegion('north', null)"><img src="taj.jpg" alt="Taj Special"><div class="theme-info"><h3>Taj & Golden Triangle</h3><p>Delhi, Agra Taj Mahal & Jaipur Pink City</p></div></div>
+      <div class="theme-panel" onclick="setRegion('east', null)"><img src="https://loremflickr.com" alt="Wildlife"><div class="theme-info"><h3>Wildlife & Nature</h3><p>Jim Corbett, Kaziranga & Gir Lion Safari</p></div></div>
     </div>
+  </section>
 
-    <!-- India & Around Region Tabs + 32 Packages -->
-    <div class="sec-head">
-      <h2>India & Around Holiday Packages (32+ Tours)</h2>
-      <span>Login to unlock package quotes & custom itineraries</span>
-    </div>
-    <div class="region-tabs">
-      <button class="r-tab active" onclick="setRegion('all', this)">All India (32)</button>
-      <button class="r-tab" onclick="setRegion('bhakti', this)">🛕 Bhakti Special</button>
-      <button class="r-tab" onclick="setRegion('north', this)">🏔️ North India</button>
-      <button class="r-tab" onclick="setRegion('south', this)">🌴 South India</button>
-      <button class="r-tab" onclick="setRegion('west', this)">🏰 West & Central</button>
-      <button class="r-tab" onclick="setRegion('east', this)">🌄 East & North-East</button>
-    </div>
-
-    <div class="pkg-grid" id="tcDomGrid"></div>
-  </main>
-
-  <!-- Login Gate Modal -->
-  <div class="dom-modal" id="domModal">
-    <div class="dom-modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h3 style="margin:0;">🔐 Customer Login to Book</h3>
-        <span onclick="closeDomModal()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
-      </div>
-      <p style="font-size:0.85rem; color:#475569; margin-bottom:12px;">Selected Tour: <strong id="domTourLabel"></strong></p>
-
-      <form id="domStep1" onsubmit="domCheckCap(event)">
-        <label style="font-size:0.83rem; font-weight:600;">Full Name *</label>
-        <input type="text" id="domName" placeholder="Enter your full name" required>
+  <!-- 5. India & Around Holiday (Region Tabs + All 32 Packages) -->
+  <section class="sec-block" id="allToursSec">
+    <h2 class="sec-title">India & Around Holiday Packages (32+ Tours) <small>Login required to view quotes & book</small></h2>
+    <div class="reg-tabs">
+      <button class="reg-btn active" onclick="setRegion('all', this)">All India (32)</button>
+      <button class="reg-btn" onclick="setRegion('north', this)">North</button>
+      <button class="reg-btn" onclick="setRegion('south', this)">South</button>
+      <button class="reg-btn" onclick="setRegion('east', this)">East & North-East</button>
+      <button class="reg-btn" onclick="setRegion('west', this)">West & Central</button>
