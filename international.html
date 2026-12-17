@@ -248,7 +248,7 @@
   const UNSPLASH_KEY = "TLc2btrHpnw0d_ruAU3ndcgyBt9QAq72u0DHpK75Rrg";
 
   async function getIntlPhoto(countryName) {
-    const cacheKey = "spg_intl_" + countryName.toLowerCase();
+    const cacheKey = "spg_v2_" + countryName.toLowerCase();
     const saved = localStorage.getItem(cacheKey);
     if (saved) return saved;
 
@@ -263,16 +263,14 @@
         localStorage.setItem(cacheKey, url);
         return url;
       }
-    } catch (e) {
-      console.error("Unsplash error:", e);
-    }
+    } catch (e) {}
     return "taj.jpg";
   }
 
   const grid = document.getElementById('countriesGrid');
   C50.forEach(function(row) {
     const c = row.split('|');
-    const flagUrl = 'https://flagcdn.com' + c[1].toLowerCase() + '.png';
+    const flagUrl = "https://flagcdn.com" + c[1].toLowerCase() + ".png";
 
     const d = document.createElement('div');
     d.className = 'country-wrap';
