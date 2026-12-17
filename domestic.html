@@ -3,167 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>32+ Domestic Tour Packages — Shree Shyam Tours</title>
+  <title>India Tour Packages — Shree Shyam Tours</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 25px auto; max-width: 1050px; padding: 0 15px; }
-    .filter-btn { background: #10233f; color: #fff; border: 1px solid #e0a541; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 0.88rem; }
-    .filter-btn.active, .filter-btn:hover { background: #e0a541; color: #10233f; }
-    .page-banner { background: linear-gradient(135deg, #10233f, #1c3b68); color: #fff; text-align: center; padding: 48px 20px; border-bottom: 3px solid #e0a541; }
-    .page-banner h1 { color: #e0a541; margin-bottom: 8px; }
-    .dom-search { max-width: 420px; margin: 16px auto 0; display: flex; background: rgba(255,255,255,0.12); border: 1px solid #e0a541; border-radius: 25px; padding: 6px 14px; }
-    .dom-search input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 0.92rem; }
-    .card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    body { background: #f8fafc !important; color: #0f172a !important; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
+    .tc-nav { background: #10233f; padding: 14px 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #e0a541; }
+    .tc-hero { background: linear-gradient(135deg, #10233f 0%, #1d3f72 100%); color: #fff; padding: 48px 20px 54px; text-align: center; }
+    .tc-hero h1 { font-size: 2.1rem; margin: 0 0 8px; color: #fff; }
+    .tc-hero p { color: #cbd5e1; margin: 0 0 22px; font-size: 1rem; }
+    .tc-search-pill { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 999px; padding: 6px 8px 6px 20px; display: flex; align-items: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .tc-search-pill input { border: none; outline: none; flex: 1; font-size: 0.95rem; color: #0f172a; }
+    .tc-search-pill button { background: #e2672b; color: #fff; border: none; padding: 10px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .quick-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .q-chip { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(224,165,65,0.4); padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; }
+    .q-chip:hover { background: #e0a541; color: #10233f; font-weight: 600; }
+
+    .sec-wrap { max-width: 1260px; margin: 36px auto; padding: 0 20px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+    .sec-head h2 { margin: 0; font-size: 1.45rem; color: #10233f; }
+    .sec-head span { font-size: 0.85rem; color: #64748b; }
+
+    /* Theme Cards */
+    .theme-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .theme-box { border-radius: 16px; padding: 20px; color: #fff; cursor: pointer; transition: 0.2s; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    .theme-box:hover { transform: translateY(-4px); }
+    .theme-box h3 { margin: 8px 0 4px; font-size: 1.1rem; }
+    .theme-box p { margin: 0; font-size: 0.82rem; opacity: 0.9; }
+
+    /* Region Filter Tabs */
+    .region-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .r-tab { background: #fff; color: #10233f; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 22px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .r-tab.active, .r-tab:hover { background: #10233f; color: #e0a541; border-color: #10233f; }
+
+    /* Package Cards Grid */
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px; }
+    .pkg-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,0.07); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15,23,42,0.12); }
+    .pkg-thumb { height: 185px; width: 100%; object-fit: cover; display: block; }
+    .pkg-body { padding: 16px; }
+    .pkg-tags { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .dur-pill { background: #eff6ff; color: #1d4ed8; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+    .cat-pill { background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
+    .pkg-body h3 { margin: 0 0 6px; font-size: 1.08rem; color: #0f172a; }
+    .pkg-route { font-size: 0.82rem; color: #475569; margin-bottom: 12px; line-height: 1.4; }
+    .pkg-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #f1f5f9; }
+    .login-price-btn { background: #e2672b; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .view-link { color: #10233f; font-weight: 700; font-size: 0.82rem; text-decoration: none; }
+
+    /* Login Gate Modal */
+    .dom-modal { display: none; position: fixed; inset: 0; background: rgba(16,35,63,0.82); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .dom-modal-box { background: #fff; color: #0f172a; max-width: 410px; width: 100%; border-radius: 16px; padding: 24px; border-top: 5px solid #e0a541; }
+    .dom-modal-box input { width: 100%; padding: 10px 12px; margin: 5px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+    .cap-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+    .cap-code { background: #10233f; color: #e0a541; font-family: monospace; font-size: 1.25rem; font-weight: 800; letter-spacing: 4px; padding: 8px 14px; border-radius: 8px; }
+    .cta-full { width: 100%; background: #e2672b; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
 
-  <header class="navbar" style="flex-wrap: wrap; gap: 12px;">
+  <header class="tc-nav">
     <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
-    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+    <nav class="nav-links" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
       <a href="index.html">Home</a>
-      <a href="domestic.html" style="color: #e0a541;">Domestic (32+)</a>
+      <a href="domestic.html" style="color:#e0a541;">India Holidays</a>
       <a href="international.html">International</a>
       <a href="services.html">Tickets & Passport</a>
-      <a href="booking.html" class="nav-btn">Book Tour</a>
+      <button type="button" id="domUserBtn" onclick="openDomGate('Custom India Holiday')" style="background:#e0a541; color:#10233f; border:none; padding:7px 14px; border-radius:20px; font-weight:700; cursor:pointer;">👤 Customer Login</button>
     </nav>
   </header>
 
-  <section class="page-banner">
-    <h1>Explore Incredible India (32+ Curated Tours)</h1>
-    <p>Pilgrimage Yatras • Himalayan Hill Stations • Royal Heritage • Beaches & North-East</p>
-    <div class="dom-search">
-      <input type="text" id="domSearchInp" placeholder="Search Manali, Kedarnath, Kerala, Goa, Ladakh..." onkeyup="applyDomFilter()">
+  <section class="tc-hero">
+    <h1>Incredible India, Handpicked for You</h1>
+    <p>Local Wonders, Spiritual Yatras & Family Holidays — Expertly Curated by Shree Shyam Tours</p>
+    <div class="tc-search-pill">
+      <input type="text" id="tcSearchInp" placeholder="Enter your favorite destination (e.g., Kashmir, Char Dham, Kerala, Goa)..." onkeyup="filterDomCards()">
+      <button type="button" onclick="filterDomCards()">Search</button>
+    </div>
+    <div class="quick-chips">
+      <span class="q-chip" onclick="quickSearch('Char Dham')">🛕 Char Dham</span>
+      <span class="q-chip" onclick="quickSearch('Kashmir')">❄️ Kashmir</span>
+      <span class="q-chip" onclick="quickSearch('Kerala')">🌴 Kerala</span>
+      <span class="q-chip" onclick="quickSearch('Rajasthan')">🏰 Rajasthan</span>
+      <span class="q-chip" onclick="quickSearch('Himachal')">🏔️ Himachal</span>
+      <span class="q-chip" onclick="quickSearch('Andaman')">🏝️ Andaman</span>
     </div>
   </section>
 
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="setDomCat('all', this)">All India (32)</button>
-    <button class="filter-btn" onclick="setDomCat('pilgrimage', this)">🛕 Pilgrimage</button>
-    <button class="filter-btn" onclick="setDomCat('north', this)">🏔️ North & Hills</button>
-    <button class="filter-btn" onclick="setDomCat('west', this)">🏰 West & Rajasthan</button>
-    <button class="filter-btn" onclick="setDomCat('south', this)">🌴 South & Beaches</button>
-    <button class="filter-btn" onclick="setDomCat('east', this)">🌄 East & North-East</button>
-  </div>
-
-  <section style="max-width: 1240px; margin: 0 auto 55px; padding: 0 20px;">
-    <div class="grid" id="domesticGrid"></div>
-  </section>
-
-  <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian Heritage</footer>
-
-  <button type="button" class="ai-btn" onclick="toggleChat(event)">✦ AI Guide</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head">
-      <span>✦ Shree Shyam AI Guide</span>
-      <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
+  <main class="sec-wrap">
+    <!-- Explore Themes -->
+    <div class="sec-head">
+      <h2>Explore Themes That Inspire Travel</h2>
+      <span>Select a theme to filter packages</span>
     </div>
-    <div class="chat-msgs" id="chatMsgs">
-      <div class="msg-bot">Namaste! Ask me about any of our 32+ India tours, Char Dham, Kashmir, Kerala, or Rajasthan!</div>
+    <div class="theme-row">
+      <div class="theme-box" style="background:linear-gradient(135deg,#b45309,#d97706);" onclick="setRegion('bhakti', null)">
+        <div style="font-size:1.5rem;">🛕</div>
+        <h3>Bhakti Special</h3>
+        <p>Char Dham, Jyotirlinga, Ayodhya & Tirupati</p>
+      </div>
+      <div class="theme-box" style="background:linear-gradient(135deg,#0f766e,#14b8a6);" onclick="setRegion('south', null)">
+        <div style="font-size:1.5rem;">🌴</div>
+        <h3>Nature & Beaches</h3>
+        <p>Kerala Backwaters, Goa & Andaman Islands</p>
+      </div>
+      <div class="theme-box" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);" onclick="setRegion('north', null)">
+        <div style="font-size:1.5rem;">🏔️</div>
+        <h3>Himalayan Hills</h3>
+        <p>Kashmir, Manali, Ladakh & Uttarakhand</p>
+      </div>
+      <div class="theme-box" style="background:linear-gradient(135deg,#7c2d12,#c2410c);" onclick="setRegion('west', null)">
+        <div style="font-size:1.5rem;">🏰</div>
+        <h3>Royal Heritage</h3>
+        <p>Jaipur, Udaipur, Jaisalmer & Rann of Kutch</p>
+      </div>
     </div>
-    <div class="chat-input">
-      <input type="text" id="userInp" placeholder="Ask about India tours...">
-      <button type="button" onclick="sendMsg()">Send</button>
+
+    <!-- India & Around Region Tabs + 32 Packages -->
+    <div class="sec-head">
+      <h2>India & Around Holiday Packages (32+ Tours)</h2>
+      <span>Login to unlock package quotes & custom itineraries</span>
     </div>
-  </div>
+    <div class="region-tabs">
+      <button class="r-tab active" onclick="setRegion('all', this)">All India (32)</button>
+      <button class="r-tab" onclick="setRegion('bhakti', this)">🛕 Bhakti Special</button>
+      <button class="r-tab" onclick="setRegion('north', this)">🏔️ North India</button>
+      <button class="r-tab" onclick="setRegion('south', this)">🌴 South India</button>
+      <button class="r-tab" onclick="setRegion('west', this)">🏰 West & Central</button>
+      <button class="r-tab" onclick="setRegion('east', this)">🌄 East & North-East</button>
+    </div>
 
-  <script src="script.js"></script>
-    <script>
-      const domPics = [
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "hawa.jpg",
-      "taj.jpg",
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "ellora.jpg",
-      "gate.jpg",
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "https://wikimedia.org",
-      "https://wikimedia.org"
-    ];
+    <div class="pkg-grid" id="tcDomGrid"></div>
+  </main>
 
+  <!-- Login Gate Modal -->
+  <div class="dom-modal" id="domModal">
+    <div class="dom-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0;">🔐 Customer Login to Book</h3>
+        <span onclick="closeDomModal()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
+      </div>
+      <p style="font-size:0.85rem; color:#475569; margin-bottom:12px;">Selected Tour: <strong id="domTourLabel"></strong></p>
 
-    const domList = [
-      ["Char Dham Yatra","pilgrimage north","6N / 7D","Yamunotri • Gangotri • Kedarnath • Badrinath","May–Oct","Uttarakhand"],
-      ["Shimla & Manali Snow Escape","north","5N / 6D","Kufri • Solang Valley • Atal Tunnel • Kullu","All Year","Manali"],
-      ["Kashmir Paradise Tour","north","5N / 6D","Srinagar Dal Lake • Gulmarg • Pahalgam • Sonamarg","Mar–Oct","Kashmir"],
-      ["Leh Ladakh Adventure","north","6N / 7D","Pangong Lake • Nubra Valley • Khardung La","May–Sep","Ladakh"],
-      ["Kashi Vishwanath & Ayodhya","pilgrimage north","4N / 5D","Varanasi Ganga Aarti • Ayodhya Ram Mandir • Prayagraj","Oct–Mar","Varanasi"],
-      ["Royal Jaipur & Udaipur","west","4N / 5D","Hawa Mahal • Amer Fort • Lake Pichola • City Palace","Oct–Mar","Jaipur"],
-      ["Agra Taj Mahal & Mathura","pilgrimage north","2N / 3D","Taj Mahal • Agra Fort • Mathura • Vrindavan","Oct–Mar","Agra"],
-      ["Kerala Hills & Backwaters","south","5N / 6D","Munnar Tea Gardens • Thekkady • Alleppey Houseboat","Sep–Apr","Kerala"],
-      ["Goa Sun & Sand Getaway","south west","3N / 4D","Baga • Calangute • Aguada Fort • Dudhsagar","Oct–Mar","Goa"],
-      ["Ajanta & Ellora Heritage","west","2N / 3D","Ellora Kailasa Temple • Ajanta Caves • Aurangabad","Oct–Mar","Ellora"],
-      ["Delhi & Golden Triangle","north west","5N / 6D","India Gate • Qutub Minar • Agra • Jaipur","Oct–Mar","Delhi"],
-      ["Shirdi & Shani Shingnapur","pilgrimage west","2N / 3D","Sai Baba Samadhi Mandir • Trimbakeshwar","All Year","Shirdi"],
-      ["Ujjain Mahakal & Omkareshwar","pilgrimage west","3N / 4D","Mahakaleshwar Jyotirlinga • Mahakal Lok • Indore","Oct–Mar","Ujjain"],
-      ["Khatu Shyam & Salasar Balaji","pilgrimage west","2N / 3D","Khatu Shyam Ji Temple • Salasar Balaji • Jaipur","All Year","KhatuShyam"],
-      ["Tirupati Balaji Darshan","pilgrimage south","3N / 4D","Tirumala Venkateswara Temple • Padmavathi Temple","All Year","Tirupati"],
-      ["Rameswaram & Kanyakumari","pilgrimage south","4N / 5D","Ramanathaswamy Temple • Madurai • Vivekananda Rock","Oct–Mar","Rameswaram"],
-      ["Dwarka & Somnath Yatra","pilgrimage west","4N / 5D","Dwarkadhish Temple • Bet Dwarka • Somnath","Oct–Mar","Dwarka"],
-      ["Rann of Kutch & Gir Safari","west","4N / 5D","White Rann Tent City • Asiatic Lion Safari","Nov–Feb","Kutch"],
-      ["Jaisalmer Desert Camp","west","3N / 4D","Sonar Quila • Sam Sand Dunes Camel Safari","Oct–Mar","Jaisalmer"],
-      ["Nainital & Jim Corbett","north","4N / 5D","Naini Lake • Bhimtal • Kainchi Dham • Safari","Mar–Jun","Nainital"],
-      ["Mussoorie & Rishikesh","north pilgrimage","3N / 4D","Kempty Falls • Gun Hill • Laxman Jhula","Mar–Nov","Rishikesh"],
-      ["Dharamshala & Dalhousie","north","4N / 5D","McLeod Ganj • Khajjiar Mini Switzerland","Mar–Jun","Dalhousie"],
-      ["Amritsar & Vaishno Devi","pilgrimage north","4N / 5D","Mata Vaishno Devi Katra • Golden Temple","All Year","VaishnoDevi"],
-      ["Ooty & Kodaikanal Hills","south","4N / 5D","Nilgiri Toy Train • Botanical Garden","Oct–May","Ooty"],
-      ["Coorg & Mysore Royal Tour","south","4N / 5D","Mysore Palace • Abbey Falls • Coffee Estates","Oct–Mar","Coorg"],
-      ["Hampi & Gokarna Escape","south west","4N / 5D","Virupaksha Temple • Stone Chariot • Om Beach","Oct–Mar","Hampi"],
-      ["Andaman Island Paradise","south","5N / 6D","Port Blair Cellular Jail • Havelock Beach","Oct–May","Andaman"],
-      ["Darjeeling & Gangtok","east north","5N / 6D","Tiger Hill Sunrise • Tsomgo Lake • MG Marg","Mar–May","Gangtok"],
-      ["Meghalaya & Kaziranga","east","5N / 6D","Shillong • Cherrapunji • Rhino Safari","Oct–Apr","Meghalaya"],
-      ["Jagannath Puri & Konark","pilgrimage east","3N / 4D","Puri Jagannath Temple • Konark Sun Temple","Oct–Mar","Puri"],
-      ["Mahabaleshwar & Lonavala","west","3N / 4D","Venna Lake • Pratapgad Fort • Tiger Point","Oct–May","Mahabaleshwar"],
-      ["Pachmarhi Hill Retreat","west","3N / 4D","Bee Falls • Dhoopgarh Sunset • Jatashankar","Oct–Mar","Pachmarhi"]
-    ];
-
-    const dGrid = document.getElementById('domesticGrid');
-    domList.forEach((t, i) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.dataset.cat = t[1];
-      card.dataset.name = (t[0] + ' ' + t[3]).toLowerCase();
-      card.innerHTML =
-        '<img src="' + domPics[i % domPics.length] + '" alt="' + t[0] + '" onerror="this.src=\'taj.jpg\'">' +
-        '<div class="card-body">' +
-          '<span class="badge">' + t[2] + '</span>' +
-          '<h3>' + t[0] + '</h3>' +
-          '<div class="loc">' + t[3] + '</div>' +
-          '<p>Comfortable family stays, private sightseeing cab, and complete tour assistance by Shree Shyam Tours.</p>' +
-          '<div class="card-footer"><span>Best: ' + t[4] + '</span><a href="details.html?place=' + encodeURIComponent(t[5]) + '">View Details</a></div>' +
-        '</div>';
-      dGrid.appendChild(card);
-    });
-
-    let activeCat = 'all';
-    function setDomCat(cat, btn) {
-      activeCat = cat;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      applyDomFilter();
-    }
-
-    function applyDomFilter() {
-      const q = document.getElementById('domSearchInp').value.trim().toLowerCase();
-      document.querySelectorAll('#domesticGrid .card').forEach(card => {
-        const matchCat = (activeCat === 'all') || card.dataset.cat.includes(activeCat);
-        const matchName = !q || card.dataset.name.includes(q);
-        card.style.display = (matchCat && matchName) ? '' : 'none';
-      });
-    }
-
-    const urlSearch = new URLSearchParams(window.location.search).get('search');
-    if (urlSearch) {
-      document.getElementById('domSearchInp').value = urlSearch;
-      applyDomFilter();
-    }
-  </script>
-</body>
-</html>
+      <form id="domStep1" onsubmit="domCheckCap(event)">
+        <label style="font-size:0.83rem; font-weight:600;">Full Name *</label>
+        <input type="text" id="domName" placeholder="Enter your full name" required>
