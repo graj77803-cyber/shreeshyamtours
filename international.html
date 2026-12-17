@@ -249,7 +249,7 @@ const grid = document.getElementById('countriesGrid');
 C50.forEach(row => {
   const c = row.split('|');
   const code = c[1].toUpperCase();
-  const bgUrl = 'https://atlys.com' + '/w_400/b2c/Home%20page/country-bg-gradient/' + code + '.avif?q=60&v=1';
+    const bgUrl = 'https://atlys.com' + code + '.avif?q=60&v=1';
   const flagUrl = 'https://flagcdn.com' + '/w80/' + c[1].toLowerCase() + '.png';
 
   const d = document.createElement('div');
