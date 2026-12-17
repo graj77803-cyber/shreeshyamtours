@@ -225,22 +225,13 @@ const C50 = [
   "Argentina|ar|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days"
 ];
 
-const PIXA = [
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com",
-  "https://pixabay.com"
-];
-
 const grid = document.getElementById('countriesGrid');
-C50.forEach((row, i) => {
+C50.forEach(row => {
   const c = row.split('|');
+  const code = c[1].toUpperCase();
+  const bgUrl = 'https://atlys.com' + code + '.avif?q=60&v=1';
+  const flagUrl = 'https://atlys.com' + code + '.png?q=50';
+
   const d = document.createElement('div');
   d.className = 'country-wrap';
   d.dataset.name = c[0].toLowerCase();
@@ -249,9 +240,9 @@ C50.forEach((row, i) => {
   d.onclick = function() { openSpgGate(c[0]); };
   d.innerHTML =
     '<div class="country-card">' +
-      '<img class="bg-pic" src="' + PIXA[i % PIXA.length] + '" alt="' + c[0] + '" loading="lazy" onerror="this.src=\'taj.jpg\'">' +
+      '<img class="bg-pic" src="' + bgUrl + '" alt="' + c[0] + '" loading="lazy">' +
       '<div class="card-overlay">' +
-        '<img class="flag-circle" src="https://flagcdn.com' + c[1] + '.png" alt="' + c[0] + '">' +
+        '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '">' +
         '<h3 class="country-title">' + c[0] + '</h3>' +
         '<div class="meta-3col">' +
           '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
@@ -264,7 +255,6 @@ C50.forEach((row, i) => {
     '<div class="below-card-info">Processing / Entry<strong>' + c[5] + '</strong></div>';
   grid.appendChild(d);
 });
-
 let spgDest = '', spgCap = '', spgOtp = '';
 function filterCountries() {
   const q = document.getElementById('countrySearch').value.trim().toLowerCase();
