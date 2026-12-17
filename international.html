@@ -292,7 +292,7 @@ async function getIntlPhoto(countryName) {
   const grid = document.getElementById('countriesGrid');
   C50.forEach(function(row) {
     const c = row.split('|');
-        const flagUrl = "https://flagcdn.com" + c[1].toLowerCase() + ".png";
+     const flagUrl = "https://flagcdn.com/w80/" + c[1].toLowerCase() + ".png";
     
     const d = document.createElement('div');
     d.className = 'country-wrap';
