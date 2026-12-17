@@ -171,10 +171,8 @@
   </div>
 
   <script src="script.js"></script>
-  <script>
+    <script>
     const pics = [
-      "https://wikimedia.org",
-      "https://wikimedia.org",
       "https://wikimedia.org",
       "https://wikimedia.org",
       "https://wikimedia.org",
@@ -335,3 +333,10 @@
 
     function spgGoBooking() {
       window.location.href = 'booking.html?service=' + encodeURIComponent(spgDest) +
+        '&name=' + encodeURIComponent(localStorage.getItem('sst_user_name') || '') +
+        '&phone=' + encodeURIComponent(localStorage.getItem('sst_user_contact') || '') +
+        '&id=' + encodeURIComponent(localStorage.getItem('sst_account_id') || '');
+    }
+  </script>
+</body>
+</html>
