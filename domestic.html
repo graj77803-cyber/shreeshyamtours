@@ -68,30 +68,94 @@
   </div>
 
   <script src="script.js"></script>
-  <script>
-    const domTours = [
-      ["Char Dham Yatra", "pilgrimage north", "6N / 7D", "Yamunotri • Gangotri • Kedarnath • Badrinath", "May–Oct", "Uttarakhand", "https://wikimedia.org"],
-      ["Shimla & Manali Snow Escape", "north", "5N / 6D", "Kufri • Solang Valley • Atal Tunnel • Kullu", "All Year", "Manali", "https://wikimedia.org"],
-      ["Kashmir Paradise Tour", "north", "5N / 6D", "Srinagar Dal Lake • Gulmarg • Pahalgam • Sonamarg", "Mar–Oct", "Kashmir", "https://wikimedia.org"],
-      ["Leh Ladakh Adventure", "north", "6N / 7D", "Pangong Lake • Nubra Valley • Khardung La", "May–Sep", "Ladakh", "https://wikimedia.org"],
-      ["Kashi Vishwanath & Ayodhya", "pilgrimage north", "4N / 5D", "Varanasi Ganga Aarti • Ayodhya Ram Mandir • Prayagraj", "Oct–Mar", "Varanasi", "https://wikimedia.org"],
-      ["Royal Jaipur & Udaipur", "west", "4N / 5D", "Hawa Mahal • Amer Fort • Lake Pichola • City Palace", "Oct–Mar", "Jaipur", "hawa.jpg"],
-      ["Agra Taj Mahal & Mathura", "pilgrimage north", "2N / 3D", "Taj Mahal • Agra Fort • Mathura • Vrindavan Prem Mandir", "Oct–Mar", "Agra", "taj.jpg"],
-      ["Kerala Hills & Backwaters", "south", "5N / 6D", "Munnar Tea Gardens • Thekkady • Alleppey Houseboat", "Sep–Apr", "Kerala", "https://wikimedia.org"],
-      ["Goa Sun & Sand Getaway", "south west", "3N / 4D", "Baga • Calangute • Aguada Fort • Dudhsagar Falls", "Oct–Mar", "Goa", "https://wikimedia.org"],
-      ["Ajanta & Ellora Heritage", "west", "2N / 3D", "Ellora Kailasa Temple • Ajanta Caves • Bibi Ka Maqbara", "Oct–Mar", "Ellora", "ellora.jpg"],
-      ["Delhi & Golden Triangle", "north west", "5N / 6D", "India Gate • Qutub Minar • Agra • Jaipur Pink City", "Oct–Mar", "Delhi", "gate.jpg"],
-      ["Shirdi & Shani Shingnapur", "pilgrimage west", "2N / 3D", "Sai Baba Samadhi Mandir • Trimbakeshwar Jyotirlinga", "All Year", "Shirdi", "https://wikimedia.org"],
-      ["Ujjain Mahakal & Omkareshwar", "pilgrimage west", "3N / 4D", "Mahakaleshwar Jyotirlinga • Mahakal Lok • Indore", "Oct–Mar", "Ujjain", "https://wikimedia.org"],
-      ["Khatu Shyam & Salasar Balaji", "pilgrimage west", "2N / 3D", "Khatu Shyam Ji Temple • Salasar Balaji • Jaipur", "All Year", "KhatuShyam", "https://wikimedia.org"],
-      ["Tirupati Balaji Darshan", "pilgrimage south", "3N / 4D", "Tirumala Venkateswara Temple • Padmavathi Temple", "All Year", "Tirupati", "https://wikimedia.org"],
-      ["Rameswaram & Kanyakumari", "pilgrimage south", "4N / 5D", "Ramanathaswamy Temple • Madurai Meenakshi • Vivekananda Rock", "Oct–Mar", "Rameswaram", "https://wikimedia.org"],
-      ["Dwarka & Somnath Yatra", "pilgrimage west", "4N / 5D", "Dwarkadhish Temple • Bet Dwarka • Somnath Jyotirlinga", "Oct–Mar", "Dwarka", "https://wikimedia.org"],
-      ["Rann of Kutch & Gir Safari", "west", "4N / 5D", "White Rann Tent City • Asiatic Lion Safari • Bhuj", "Nov–Feb", "Kutch", "https://wikimedia.org"],
-      ["Jaisalmer Desert Camp", "west", "3N / 4D", "Sonar Quila • Sam Sand Dunes Camel Safari • Folk Night", "Oct–Mar", "Jaisalmer", "https://wikimedia.org"],
-      ["Nainital & Jim Corbett", "north", "4N / 5D", "Naini Lake • Bhimtal • Kainchi Dham • Jungle Safari", "Mar–Jun", "Nainital", "https://wikimedia.org"],
-      ["Mussoorie & Rishikesh", "north pilgrimage", "3N / 4D", "Kempty Falls • Gun Hill • Laxman Jhula • Ganga Aarti", "Mar–Nov", "Rishikesh", "https://wikimedia.org"],
-      ["Dharamshala & Dalhousie", "north", "4N / 5D", "McLeod Ganj • Khajjiar Mini Switzerland • Triund", "Mar–Jun", "Dalhousie", "https://wikimedia.org"],
-      ["Amritsar & Vaishno Devi", "pilgrimage north", "4N / 5D", "Mata Vaishno Devi Katra • Golden Temple • Wagah Border", "All Year", "VaishnoDevi", "https://wikimedia.org"],
-      ["Ooty & Kodaikanal Hills", "south", "4N / 5D", "Nilgiri Toy Train • Botanical Garden • Coaker's Walk", "Oct–May", "Ooty", "https://wikimedia.org"],
-      ["Coorg & Mysore Royal Tour", "south", "4N / 5D", "Mysore Palace • Abbey Falls • Coffee Plantations", "Oct–Mar", "Coorg", "https://wikimedia.org"],
+    <script>
+    const domPics = [
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "hawa.jpg",
+      "taj.jpg",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "ellora.jpg",
+      "gate.jpg"
+    ];
+
+    const domList = [
+      ["Char Dham Yatra","pilgrimage north","6N / 7D","Yamunotri • Gangotri • Kedarnath • Badrinath","May–Oct","Uttarakhand"],
+      ["Shimla & Manali Snow Escape","north","5N / 6D","Kufri • Solang Valley • Atal Tunnel • Kullu","All Year","Manali"],
+      ["Kashmir Paradise Tour","north","5N / 6D","Srinagar Dal Lake • Gulmarg • Pahalgam • Sonamarg","Mar–Oct","Kashmir"],
+      ["Leh Ladakh Adventure","north","6N / 7D","Pangong Lake • Nubra Valley • Khardung La","May–Sep","Ladakh"],
+      ["Kashi Vishwanath & Ayodhya","pilgrimage north","4N / 5D","Varanasi Ganga Aarti • Ayodhya Ram Mandir • Prayagraj","Oct–Mar","Varanasi"],
+      ["Royal Jaipur & Udaipur","west","4N / 5D","Hawa Mahal • Amer Fort • Lake Pichola • City Palace","Oct–Mar","Jaipur"],
+      ["Agra Taj Mahal & Mathura","pilgrimage north","2N / 3D","Taj Mahal • Agra Fort • Mathura • Vrindavan","Oct–Mar","Agra"],
+      ["Kerala Hills & Backwaters","south","5N / 6D","Munnar Tea Gardens • Thekkady • Alleppey Houseboat","Sep–Apr","Kerala"],
+      ["Goa Sun & Sand Getaway","south west","3N / 4D","Baga • Calangute • Aguada Fort • Dudhsagar","Oct–Mar","Goa"],
+      ["Ajanta & Ellora Heritage","west","2N / 3D","Ellora Kailasa Temple • Ajanta Caves • Aurangabad","Oct–Mar","Ellora"],
+      ["Delhi & Golden Triangle","north west","5N / 6D","India Gate • Qutub Minar • Agra • Jaipur","Oct–Mar","Delhi"],
+      ["Shirdi & Shani Shingnapur","pilgrimage west","2N / 3D","Sai Baba Samadhi Mandir • Trimbakeshwar","All Year","Shirdi"],
+      ["Ujjain Mahakal & Omkareshwar","pilgrimage west","3N / 4D","Mahakaleshwar Jyotirlinga • Mahakal Lok • Indore","Oct–Mar","Ujjain"],
+      ["Khatu Shyam & Salasar Balaji","pilgrimage west","2N / 3D","Khatu Shyam Ji Temple • Salasar Balaji • Jaipur","All Year","KhatuShyam"],
+      ["Tirupati Balaji Darshan","pilgrimage south","3N / 4D","Tirumala Venkateswara Temple • Padmavathi Temple","All Year","Tirupati"],
+      ["Rameswaram & Kanyakumari","pilgrimage south","4N / 5D","Ramanathaswamy Temple • Madurai • Vivekananda Rock","Oct–Mar","Rameswaram"],
+      ["Dwarka & Somnath Yatra","pilgrimage west","4N / 5D","Dwarkadhish Temple • Bet Dwarka • Somnath","Oct–Mar","Dwarka"],
+      ["Rann of Kutch & Gir Safari","west","4N / 5D","White Rann Tent City • Asiatic Lion Safari","Nov–Feb","Kutch"],
+      ["Jaisalmer Desert Camp","west","3N / 4D","Sonar Quila • Sam Sand Dunes Camel Safari","Oct–Mar","Jaisalmer"],
+      ["Nainital & Jim Corbett","north","4N / 5D","Naini Lake • Bhimtal • Kainchi Dham • Safari","Mar–Jun","Nainital"],
+      ["Mussoorie & Rishikesh","north pilgrimage","3N / 4D","Kempty Falls • Gun Hill • Laxman Jhula","Mar–Nov","Rishikesh"],
+      ["Dharamshala & Dalhousie","north","4N / 5D","McLeod Ganj • Khajjiar Mini Switzerland","Mar–Jun","Dalhousie"],
+      ["Amritsar & Vaishno Devi","pilgrimage north","4N / 5D","Mata Vaishno Devi Katra • Golden Temple","All Year","VaishnoDevi"],
+      ["Ooty & Kodaikanal Hills","south","4N / 5D","Nilgiri Toy Train • Botanical Garden","Oct–May","Ooty"],
+      ["Coorg & Mysore Royal Tour","south","4N / 5D","Mysore Palace • Abbey Falls • Coffee Estates","Oct–Mar","Coorg"],
+      ["Hampi & Gokarna Escape","south west","4N / 5D","Virupaksha Temple • Stone Chariot • Om Beach","Oct–Mar","Hampi"],
+      ["Andaman Island Paradise","south","5N / 6D","Port Blair Cellular Jail • Havelock Beach","Oct–May","Andaman"],
+      ["Darjeeling & Gangtok","east north","5N / 6D","Tiger Hill Sunrise • Tsomgo Lake • MG Marg","Mar–May","Gangtok"],
+      ["Meghalaya & Kaziranga","east","5N / 6D","Shillong • Cherrapunji • Rhino Safari","Oct–Apr","Meghalaya"],
+      ["Jagannath Puri & Konark","pilgrimage east","3N / 4D","Puri Jagannath Temple • Konark Sun Temple","Oct–Mar","Puri"],
+      ["Mahabaleshwar & Lonavala","west","3N / 4D","Venna Lake • Pratapgad Fort • Tiger Point","Oct–May","Mahabaleshwar"],
+      ["Pachmarhi Hill Retreat","west","3N / 4D","Bee Falls • Dhoopgarh Sunset • Jatashankar","Oct–Mar","Pachmarhi"]
+    ];
+
+    const dGrid = document.getElementById('domesticGrid');
+    domList.forEach((t, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.cat = t[1];
+      card.dataset.name = (t[0] + ' ' + t[3]).toLowerCase();
+      card.innerHTML =
+        '<img src="' + domPics[i % domPics.length] + '" alt="' + t[0] + '" onerror="this.src=\'taj.jpg\'">' +
+        '<div class="card-body">' +
+          '<span class="badge">' + t[2] + '</span>' +
+          '<h3>' + t[0] + '</h3>' +
+          '<div class="loc">' + t[3] + '</div>' +
+          '<p>Comfortable family stays, private sightseeing cab, and complete tour assistance by Shree Shyam Tours.</p>' +
+          '<div class="card-footer"><span>Best: ' + t[4] + '</span><a href="details.html?place=' + encodeURIComponent(t[5]) + '">View Details</a></div>' +
+        '</div>';
+      dGrid.appendChild(card);
+    });
+
+    let activeCat = 'all';
+    function setDomCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyDomFilter();
+    }
+
+    function applyDomFilter() {
+      const q = document.getElementById('domSearchInp').value.trim().toLowerCase();
+      document.querySelectorAll('#domesticGrid .card').forEach(card => {
+        const matchCat = (activeCat === 'all') || card.dataset.cat.includes(activeCat);
+        const matchName = !q || card.dataset.name.includes(q);
+        card.style.display = (matchCat && matchName) ? '' : 'none';
+      });
+    }
+
+    const urlSearch = new URLSearchParams(window.location.search).get('search');
+    if (urlSearch) {
+      document.getElementById('domSearchInp').value = urlSearch;
+      applyDomFilter();
+    }
+  </script>
+</body>
+</html>
