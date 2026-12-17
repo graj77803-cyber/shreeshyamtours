@@ -247,15 +247,24 @@
   ];
 
 
-  const getCountryImage = (country, index) => {
-    return `https://loremflickr.com{encodeURIComponent(country)},travel,landmark?lock=${index + 1}`;
-  };
+   const LANDMARKS = [
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org",
+    "https://wikimedia.org"
+  ];
 
   const grid = document.getElementById('countriesGrid');
-  C50.forEach((row, i) => {
+  C50.forEach(function(row, i) {
     const c = row.split('|');
-    const flagUrl = 'https://flagcdn.com' + c[1].toLowerCase() + '.png';
-    const picUrl = getCountryImage(c[0], i);
+    const flagUrl = 'https://flagcdn.com' + c[1] + '.png';
+    const picUrl = LANDMARKS[i % LANDMARKS.length];
 
     const d = document.createElement('div');
     d.className = 'country-wrap';
@@ -265,9 +274,9 @@
     d.onclick = function() { openSpgGate(c[0]); };
     d.innerHTML =
       '<div class="country-card">' +
-        '<img class="bg-pic" src="' + picUrl + '" alt="' + c[0] + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+        '<img class="bg-pic" src="' + picUrl + '" alt="' + c[0] + '" loading="lazy">' +
         '<div class="card-overlay">' +
-          '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '" onerror="this.style.display=\'none\'">' +
+          '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '">' +
           '<h3 class="country-title">' + c[0] + '</h3>' +
           '<div class="meta-3col">' +
             '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
@@ -283,11 +292,11 @@
 
   let spgDest = '', spgCap = '', spgOtp = '';
 
-  window.addEventListener('DOMContentLoaded', () => {
+  window.addEventListener('DOMContentLoaded', function() {
     if (localStorage.getItem('sst_logged_in') === 'true') {
       const uName = localStorage.getItem('sst_user_name') || 'Account';
       document.getElementById('headerAccountBtn').innerText = '👤 ' + uName + ' (Logout)';
-      document.querySelectorAll('.login-lock-pill').forEach(el => {
+      document.querySelectorAll('.login-lock-pill').forEach(function(el) {
         el.innerText = 'View →';
         el.style.background = '#16a34a';
       });
@@ -300,7 +309,7 @@
     const q = document.getElementById('countrySearch').value.trim().toLowerCase();
     const type = document.getElementById('visaTypeFilter').value;
     const doc = document.getElementById('docFilter').value;
-    document.querySelectorAll('#countriesGrid .country-wrap').forEach(card => {
+    document.querySelectorAll('#countriesGrid .country-wrap').forEach(function(card) {
       card.style.display = ((!q || card.dataset.name.includes(q)) && (type === 'all' || card.dataset.type === type) && (doc === 'all' || card.dataset.docs.includes(doc))) ? '' : 'none';
     });
   }
