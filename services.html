@@ -14,10 +14,14 @@
     .srv-card ul { padding-left: 18px; margin-bottom: 18px; line-height: 1.7; color: #333; font-size: 0.94rem; }
     .srv-btn { display: inline-block; background: #10233f; color: #e0a541; border: 1px solid #e0a541; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; text-align: center; }
     .srv-btn:hover { background: #e0a541; color: #10233f; }
-    /* Atlys-Style Login Gate Modal */
-    .login-modal { display: none; position: fixed; inset: 0; background: rgba(16,35,63,0.82); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
-    .login-box { background: #fff; color: #10233f; max-width: 400px; width: 100%; border-radius: 14px; padding: 26px; border-top: 5px solid #e0a541; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
-    .login-box input { width: 100%; padding: 10px 12px; margin: 8px 0 14px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; }
+    .login-modal { display: none; position: fixed; inset: 0; background: rgba(16,35,63,0.85); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .login-box { background: #fff; color: #10233f; max-width: 420px; width: 100%; border-radius: 14px; padding: 26px; border-top: 5px solid #e0a541; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .login-box input { width: 100%; padding: 10px 12px; margin: 6px 0 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box; }
+    .captcha-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+    .captcha-badge { background: #10233f; color: #e0a541; font-family: monospace; font-size: 1.3rem; font-weight: bold; letter-spacing: 4px; padding: 8px 16px; border-radius: 8px; user-select: none; border: 1px dashed #e0a541; }
+    .refresh-cap { background: #eee; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .step-btn { width: 100%; background: #e2672b; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; margin-top: 4px; }
+    .otp-hint { background: #fff8e6; border: 1px solid #e0a541; color: #10233f; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -35,11 +39,10 @@
 
   <section class="page-banner">
     <h1>Tickets, Passport & Travel Services</h1>
-    <p>Browse all services freely • Quick Login required only when proceeding to booking</p>
+    <p>Browse all services freely • Quick Captcha & OTP Verification required only before booking</p>
   </section>
 
   <div class="srv-grid">
-
     <div class="srv-card">
       <h3>🚆 Railway Ticket Booking (IRCTC)</h3>
       <ul>
@@ -79,24 +82,57 @@
       </ul>
       <button class="srv-btn" onclick="openBookingWithGate('Cab & Hotel Booking')">Proceed to Book Cab / Hotel →</button>
     </div>
-
   </div>
 
-  <!-- Atlys-Style Login Gate Popup -->
+  <!-- Captcha + OTP + Account Creation Modal -->
   <div class="login-modal" id="loginGateModal">
     <div class="login-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">🔐 Customer Login</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0;" id="modalTitle">🔐 Verify & Create Account</h3>
         <span onclick="closeLoginGate()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
       </div>
-      <p style="font-size:0.88rem; color:#555; margin-bottom:14px;">Login to continue booking <strong id="selectedServiceLabel">your service</strong> and track your request.</p>
-      <form onsubmit="completeGateLogin(event)">
-        <label style="font-size:0.85rem; font-weight:600;">Full Name</label>
-        <input type="text" id="gateUserName" placeholder="Enter your name" required>
-        <label style="font-size:0.85rem; font-weight:600;">Mobile Number or Email</label>
-        <input type="text" id="gateUserContact" placeholder="e.g., 9876543210" required>
-        <button type="submit" style="width:100%; background:#e2672b; color:#fff; border:none; padding:11px; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.95rem;">Login & Continue to Booking</button>
+      <p style="font-size:0.86rem; color:#555; margin-bottom:12px;">Service: <strong id="selectedServiceLabel">Booking</strong></p>
+
+      <!-- STEP 1: Details & Number Captcha -->
+      <form id="step1Form" onsubmit="verifyCaptchaAndSendOTP(event)">
+        <label style="font-size:0.84rem; font-weight:600;">Full Name *</label>
+        <input type="text" id="gateUserName" placeholder="Enter your full name" required>
+
+        <label style="font-size:0.84rem; font-weight:600;">Mobile Number *</label>
+        <input type="tel" id="gateUserContact" placeholder="e.g., 9876543210" pattern="[0-9]{10}" maxlength="10" required>
+
+        <label style="font-size:0.84rem; font-weight:600;">Security Number Captcha *</label>
+        <div class="captcha-row">
+          <div class="captcha-badge" id="captchaDisplay">48291</div>
+          <button type="button" class="refresh-cap" onclick="generateNumberCaptcha()" title="Refresh Captcha">↻</button>
+          <input type="text" id="captchaInput" placeholder="Enter numbers" maxlength="5" style="margin:0;" required>
+        </div>
+
+        <p id="step1Error" style="color:#d93025; font-size:0.83rem; margin:0 0 8px; display:none;"></p>
+        <button type="submit" class="step-btn">Verify Captcha & Get OTP →</button>
       </form>
+
+      <!-- STEP 2: OTP Verification -->
+      <form id="step2Form" onsubmit="verifyOTPAndCreateAccount(event)" style="display:none;">
+        <div class="otp-hint">
+          OTP sent to <strong id="displayPhone"></strong><br>
+          <span style="color:#1b6b3a; font-weight:600;">Your Verification OTP: <span id="demoOtpCode"></span></span>
+        </div>
+
+        <label style="font-size:0.84rem; font-weight:600;">Enter 6-Digit OTP *</label>
+        <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
+
+        <p id="step2Error" style="color:#d93025; font-size:0.83rem; margin:0 0 8px; display:none;"></p>
+        <button type="submit" class="step-btn">Verify OTP & Create Account ✓</button>
+      </form>
+
+      <!-- STEP 3: Account Created & Redirect -->
+      <div id="step3Success" style="display:none; text-align:center; padding:10px 0;">
+        <div style="font-size:2.2rem; margin-bottom:6px;">✅</div>
+        <h4 style="margin:0 0 6px; color:#1b6b3a;">Account Created Successfully!</h4>
+        <p style="font-size:0.88rem; color:#333; margin-bottom:14px;" id="accountSummaryText"></p>
+        <button type="button" class="step-btn" onclick="goToBookingPage()">Continue to Fill Booking Details →</button>
+      </div>
     </div>
   </div>
 
@@ -120,13 +156,26 @@
   <script src="script.js"></script>
   <script>
     let pendingService = '';
+    let currentCaptcha = '';
+    let generatedOTP = '';
+
+    function generateNumberCaptcha() {
+      currentCaptcha = Math.floor(10000 + Math.random() * 90000).toString();
+      document.getElementById('captchaDisplay').innerText = currentCaptcha;
+      document.getElementById('captchaInput').value = '';
+    }
 
     function openBookingWithGate(serviceName) {
       pendingService = serviceName;
       if (localStorage.getItem('sst_logged_in') === 'true') {
-        window.location.href = 'booking.html?service=' + encodeURIComponent(serviceName);
+        goToBookingPage();
       } else {
         document.getElementById('selectedServiceLabel').innerText = serviceName;
+        document.getElementById('step1Form').style.display = 'block';
+        document.getElementById('step2Form').style.display = 'none';
+        document.getElementById('step3Success').style.display = 'none';
+        document.getElementById('step1Error').style.display = 'none';
+        generateNumberCaptcha();
         document.getElementById('loginGateModal').style.display = 'flex';
       }
     }
@@ -135,15 +184,4 @@
       document.getElementById('loginGateModal').style.display = 'none';
     }
 
-    function completeGateLogin(e) {
-      e.preventDefault();
-      const name = document.getElementById('gateUserName').value.trim();
-      const contact = document.getElementById('gateUserContact').value.trim();
-      localStorage.setItem('sst_logged_in', 'true');
-      localStorage.setItem('sst_user_name', name);
-      localStorage.setItem('sst_user_contact', contact);
-      window.location.href = 'booking.html?service=' + encodeURIComponent(pendingService);
-    }
-  </script>
-</body>
-</html>
+    function verifyCaptchaAndSendOTP(e) {
