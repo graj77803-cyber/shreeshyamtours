@@ -106,6 +106,7 @@
 
   <main class="atlys-grid" id="countriesGrid"></main>
 
+   <!-- Login Gate Modal -->
   <div class="spg-modal" id="spgModal">
     <div class="spg-modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -136,3 +137,87 @@
         </div>
         <label style="font-size:0.83rem; font-weight:600;">Enter 6-Digit OTP *</label>
         <input type="text" id="spgOtpInput" placeholder="6-digit OTP" maxlength="6" required>
+        <p id="spgErr2" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+        <button type="submit" class="spg-btn">Verify OTP & Create Account ✓</button>
+      </form>
+
+      <div id="spgStep3" style="display:none; text-align:center;">
+        <div class="otp-box" style="background:#ecfdf5; border-color:#6ee7b7; color:#065f46;">
+          ✅ <strong>SkyPort Global Account Created!</strong><br>
+          Account ID: <strong id="spgAccId"></strong>
+        </div>
+        <button type="button" class="spg-btn" onclick="spgGoBooking()">Continue to Package & Booking Details →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="spg-footer">
+    © 2026 <strong>SkyPort Global</strong> • 50+ International Destinations & Visas (A Division of Shree Shyam Tours)
+  </footer>
+
+  <button type="button" class="ai-btn" onclick="toggleChat(event)" style="background:#0f172a; color:#38bdf8; border:1px solid #2563eb;">✦ Global AI</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head" style="background:#0f172a; color:#fff;">
+      <span>✦ SkyPort Global AI</span>
+      <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg-bot">Welcome to SkyPort Global! Ask me about any of our 50+ countries, visas, or holiday packages!</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInp" placeholder="Ask about visas or holidays...">
+      <button type="button" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const liveTravelPhotos = [
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org",
+      "https://wikimedia.org"
+    ];
+
+    const countriesData = [
+      { name: "United Arab Emirates", code: "ae", type: "E-VISA", valid: "60 DAYS", docs: "Photo, Passport", time: "3 – 4 Working Days" },
+      { name: "Thailand", code: "th", type: "VISA-FREE", valid: "60 DAYS", docs: "Passport", time: "Instant Arrival Pass" },
+      { name: "Vietnam", code: "vn", type: "E-VISA", valid: "90 DAYS", docs: "Photo, Passport", time: "4 – 5 Working Days" },
+      { name: "United States", code: "us", type: "STICKER", valid: "10 YEARS", docs: "Photo, Passport, Bank", time: "Priority Slot Filing" },
+      { name: "Singapore", code: "sg", type: "E-VISA", valid: "30 DAYS", docs: "Photo, Passport", time: "3 – 5 Working Days" },
+      { name: "Malaysia", code: "my", type: "VISA-FREE", valid: "30 DAYS", docs: "Passport, MDAC", time: "No Visa Required" },
+      { name: "Indonesia (Bali)", code: "id", type: "E-VISA", valid: "30 DAYS", docs: "Photo, Passport", time: "Visa on Arrival / E-VOA" },
+      { name: "Maldives", code: "mv", type: "VISA-FREE", valid: "90 DAYS", docs: "Passport, IMUGA", time: "Free Visa on Arrival" },
+      { name: "Switzerland", code: "ch", type: "STICKER", valid: "90 DAYS", docs: "Bank, Passport, Photo", time: "Schengen Expert Filing" },
+      { name: "France (Paris)", code: "fr", type: "STICKER", valid: "90 DAYS", docs: "Bank, Passport, Photo", time: "Schengen Visa Support" },
+      { name: "United Kingdom", code: "gb", type: "STICKER", valid: "6 MONTHS", docs: "Bank, Passport, Photo", time: "15 Working Days" },
+      { name: "Japan", code: "jp", type: "STICKER", valid: "90 DAYS", docs: "Photo, Passport, Bank", time: "5 – 7 Working Days" },
+      { name: "Australia", code: "au", type: "E-VISA", valid: "1 YEAR", docs: "Bank, Passport, Photo", time: "7 – 12 Working Days" },
+      { name: "Canada", code: "ca", type: "STICKER", valid: "5 YEARS", docs: "Bank, Passport, Photo", time: "Biometric & Filing Help" },
+      { name: "Sri Lanka", code: "lk", type: "E-VISA", valid: "30 DAYS", docs: "Passport", time: "24 – 48 Hours" },
+      { name: "Nepal", code: "np", type: "VISA-FREE", valid: "UNLIMITED", docs: "Passport / Voter ID", time: "No Visa for Indians" },
+      { name: "Bhutan", code: "bt", type: "VISA-FREE", valid: "PERMIT", docs: "Passport / Voter ID", time: "Instant Entry Permit" },
+      { name: "Mauritius", code: "mu", type: "VISA-FREE", valid: "90 DAYS", docs: "Passport", time: "Free Visa on Arrival" },
+      { name: "Seychelles", code: "sc", type: "VISA-FREE", valid: "30 DAYS", docs: "Passport, Travel Auth", time: "Free Visitor Permit" },
+      { name: "Türkiye (Turkey)", code: "tr", type: "E-VISA", valid: "30 DAYS", docs: "Passport, Photo", time: "2 – 4 Working Days" },
+      { name: "Azerbaijan (Baku)", code: "az", type: "E-VISA", valid: "30 DAYS", docs: "Passport", time: "3 Working Days" },
+      { name: "Georgia", code: "ge", type: "E-VISA", valid: "30 DAYS", docs: "Photo, Passport", time: "5 Working Days" },
+      { name: "Kazakhstan", code: "kz", type: "VISA-FREE", valid: "14 DAYS", docs: "Passport", time: "No Visa Required" },
+      { name: "Uzbekistan", code: "uz", type: "E-VISA", valid: "30 DAYS", docs: "Photo, Passport", time: "2 – 3 Working Days" },
+      { name: "South Korea", code: "kr", type: "E-VISA", valid: "90 DAYS", docs: "Photo, Passport, Bank", time: "7 – 10 Working Days" },
