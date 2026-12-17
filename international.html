@@ -245,13 +245,22 @@ const C50 = [
   "Argentina|AR|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days"
 ];
 
-const grid = document.getElementById('countriesGrid');
-C50.forEach(row => {
-  const c = row.split('|');
-  const code = c[1].toUpperCase();
-    const bgUrl = 'https://atlys.com' + code + '.avif?q=60&v=1';
-  const flagUrl = 'https://flagcdn.com' + '/w80/' + c[1].toLowerCase() + '.png';
+const BG_PICS = [
+  "https://wikimedia.org",
+  "https://wikimedia.org",
+  "https://wikimedia.org",
+  "https://wikimedia.org",
+  "https://wikimedia.org",
+  "https://wikimedia.org",
+  "https://wikimedia.org",
+  "https://wikimedia.org"
+];
 
+const grid = document.getElementById('countriesGrid');
+C50.forEach((row, i) => {
+  const c = row.split('|');
+  const bgUrl = BG_PICS[i % BG_PICS.length];
+  const flagUrl = 'https://flagcdn.com' + c[1].toLowerCase() + '.png';
   const d = document.createElement('div');
   d.className = 'country-wrap';
   d.dataset.name = c[0].toLowerCase();
