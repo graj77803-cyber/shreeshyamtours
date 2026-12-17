@@ -247,9 +247,9 @@
   ];
 
 
-const getCountryImage = (country, index) => {
-  return `https://loremflickr.com/600/400/${encodeURIComponent(country)},travel,landmark?lock=${index + 1}`;
-};
+  const getCountryImage = (country, index) => {
+    return `https://loremflickr.com{encodeURIComponent(country)},travel,landmark?lock=${index + 1}`;
+  };
 
   const grid = document.getElementById('countriesGrid');
   C50.forEach((row, i) => {
@@ -305,4 +305,87 @@ const getCountryImage = (country, index) => {
     });
   }
 
+  function spgGenCap() {
+    spgCap = Math.floor(10000 + Math.random() * 90000).toString();
+    document.getElementById('spgCapDisplay').innerText = spgCap;
+    document.getElementById('spgCapInput').value = '';
+  }
 
+  function openSpgGate(dest) {
+    spgDest = dest;
+    if (localStorage.getItem('sst_logged_in') === 'true') {
+      if (dest === 'International Holiday / Visa' && confirm('Do you want to logout from your current account?')) {
+        localStorage.removeItem('sst_logged_in');
+        location.reload();
+        return;
+      }
+      spgGoBooking();
+    } else {
+      document.getElementById('spgDestLabel').innerText = dest;
+      document.getElementById('spgModalHeading').innerText = '🔐 Login Required to View Info';
+      document.getElementById('spgStep1').style.display = 'block';
+      document.getElementById('spgStep2').style.display = 'none';
+      document.getElementById('spgStep3').style.display = 'none';
+      document.getElementById('spgErr1').style.display = 'none';
+      spgGenCap();
+      document.getElementById('spgModal').style.display = 'flex';
+    }
+  }
+
+  function closeSpgModal() { document.getElementById('spgModal').style.display = 'none'; }
+
+  function spgVerifyCaptcha(e) {
+    e.preventDefault();
+    if (document.getElementById('spgCapInput').value.trim() !== spgCap) {
+      document.getElementById('spgErr1').innerText = '❌ Incorrect number captcha.';
+      document.getElementById('spgErr1').style.display = 'block';
+      spgGenCap(); return;
+    }
+    document.getElementById('spgErr1').style.display = 'none';
+    spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
+    document.getElementById('spgShowContact').innerText = document.getElementById('spgContact').value.trim();
+    document.getElementById('spgDemoOtp').innerText = spgOtp;
+    document.getElementById('spgModalHeading').innerText = '📲 Verify OTP';
+    document.getElementById('spgStep1').style.display = 'none';
+    document.getElementById('spgStep2').style.display = 'block';
+  }
+
+  function spgVerifyOtp(e) {
+    e.preventDefault();
+    if (document.getElementById('spgOtpInput').value.trim() !== spgOtp) {
+      document.getElementById('spgErr2').innerText = '❌ Invalid OTP. Please check the 6-digit code.';
+      document.getElementById('spgErr2').style.display = 'block'; return;
+    }
+    const name = document.getElementById('spgName').value.trim();
+    const contact = document.getElementById('spgContact').value.trim();
+    const city = document.getElementById('spgCity').value.trim();
+    const zip = document.getElementById('spgZip').value.trim();
+    const accId = 'SPG-' + Math.floor(1000 + Math.random() * 9000);
+
+    localStorage.setItem('sst_logged_in', 'true');
+    localStorage.setItem('sst_user_name', name);
+    localStorage.setItem('sst_user_contact', contact);
+    localStorage.setItem('sst_user_city', city + ' - ' + zip);
+    localStorage.setItem('sst_account_id', accId);
+
+    document.getElementById('recAccId').innerText = accId;
+    document.getElementById('recName').innerText = name;
+    document.getElementById('recContact').innerText = contact;
+    document.getElementById('recLocation').innerText = city + ' (' + zip + ')';
+    document.getElementById('recDest').innerText = spgDest;
+
+    document.getElementById('spgModalHeading').innerText = '✅ Account Verified';
+    document.getElementById('spgStep2').style.display = 'none';
+    document.getElementById('spgStep3').style.display = 'block';
+  }
+
+  function spgGoBooking() {
+    window.location.href = 'booking.html?service=' + encodeURIComponent(spgDest) +
+      '&name=' + encodeURIComponent(localStorage.getItem('sst_user_name') || '') +
+      '&phone=' + encodeURIComponent(localStorage.getItem('sst_user_contact') || '') +
+      '&city=' + encodeURIComponent(localStorage.getItem('sst_user_city') || '') +
+      '&id=' + encodeURIComponent(localStorage.getItem('sst_account_id') || '');
+  }
+  </script>
+</body>
+</html>
