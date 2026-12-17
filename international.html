@@ -192,139 +192,195 @@
 
   <script src="script.js"></script>
   <script>
-  const C50 = [
-    "United Arab Emirates|AE|E-VISA|60 DAYS|Photo, Passport|3-4 Days",
-    "Thailand|TH|VISA-FREE|60 DAYS|Passport|Instant Pass",
-    "Vietnam|VN|E-VISA|90 DAYS|Photo, Passport|4-5 Days",
-    "United States|US|STICKER|10 YEARS|Photo, Passport, Bank|Priority Slot",
-    "Singapore|SG|E-VISA|30 DAYS|Photo, Passport|3-5 Days",
-    "Malaysia|MY|VISA-FREE|30 DAYS|Passport, MDAC|No Visa",
-    "Indonesia (Bali)|ID|E-VISA|30 DAYS|Photo, Passport|E-VOA",
-    "Maldives|MV|VISA-FREE|90 DAYS|Passport, IMUGA|Free VOA",
-    "Switzerland|CH|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "France|FR|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "United Kingdom|GB|STICKER|6 MONTHS|Bank, Passport, Photo|15 Days",
-    "Japan|JP|STICKER|90 DAYS|Photo, Passport, Bank|5-7 Days",
-    "Australia|AU|E-VISA|1 YEAR|Bank, Passport, Photo|7-12 Days",
-    "Canada|CA|STICKER|5 YEARS|Bank, Passport, Photo|Biometric",
-    "Sri Lanka|LK|E-VISA|30 DAYS|Passport|24-48 Hrs",
-    "Nepal|NP|VISA-FREE|UNLIMITED|Passport / Voter ID|No Visa",
-    "Bhutan|BT|VISA-FREE|PERMIT|Passport / Voter ID|Instant",
-    "Mauritius|MU|VISA-FREE|90 DAYS|Passport|Free VOA",
-    "Seychelles|SC|VISA-FREE|30 DAYS|Passport|Free Permit",
-    "Turkey|TR|E-VISA|30 DAYS|Passport, Photo|2-4 Days",
-    "Azerbaijan|AZ|E-VISA|30 DAYS|Passport|3 Days",
-    "Georgia|GE|E-VISA|30 DAYS|Photo, Passport|5 Days",
-    "Kazakhstan|KZ|VISA-FREE|14 DAYS|Passport|No Visa",
-    "Uzbekistan|UZ|E-VISA|30 DAYS|Photo, Passport|2-3 Days",
-    "South Korea|KR|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
-    "Hong Kong|HK|VISA-FREE|14 DAYS|Passport, PAR|Instant",
-    "Philippines|PH|E-VISA|30 DAYS|Photo, Passport, Bank|5-7 Days",
-    "Cambodia|KH|E-VISA|30 DAYS|Photo, Passport|3 Days",
-    "Laos|LA|E-VISA|30 DAYS|Photo, Passport|3 Days",
-    "Qatar|QA|VISA-FREE|30 DAYS|Passport, Hotel|Free VOA",
-    "Oman|OM|E-VISA|30 DAYS|Photo, Passport|2-4 Days",
-    "Bahrain|BH|E-VISA|30 DAYS|Passport, Bank|3-5 Days",
-    "Saudi Arabia|SA|E-VISA|90 DAYS|Photo, Passport|3-5 Days",
-    "Egypt|EG|E-VISA|30 DAYS|Passport|5 Days",
-    "South Africa|ZA|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
-    "Kenya|KE|E-VISA|90 DAYS|Photo, Passport|3 Days",
-    "Tanzania|TZ|E-VISA|90 DAYS|Photo, Passport|5-7 Days",
-    "New Zealand|NZ|E-VISA|6 MONTHS|Photo, Passport, Bank|10-15 Days",
-    "Italy|IT|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "Germany|DE|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "Spain|ES|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "Greece|GR|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "Netherlands|NL|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "Austria|AT|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
-    "Russia|RU|E-VISA|16 DAYS|Photo, Passport|4 Days",
-    "Jordan|JO|E-VISA|30 DAYS|Passport|VOA / E-Visa",
-    "Armenia|AM|E-VISA|21 DAYS|Photo, Passport|3 Days",
-    "Fiji|FJ|VISA-FREE|120 DAYS|Passport|Free VOA",
-    "Brazil|BR|E-VISA|90 DAYS|Photo, Passport, Bank|5-7 Days",
-    "Argentina|AR|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days"
-  ];
+const C50 = [
+  "United Arab Emirates|AE|E-VISA|60 DAYS|Photo, Passport|3-4 Days",
+  "Thailand|TH|VISA-FREE|60 DAYS|Passport|Instant Pass",
+  "Vietnam|VN|E-VISA|90 DAYS|Photo, Passport|4-5 Days",
+  "United States|US|STICKER|10 YEARS|Photo, Passport, Bank|Priority Slot",
+  "Singapore|SG|E-VISA|30 DAYS|Photo, Passport|3-5 Days",
+  "Malaysia|MY|VISA-FREE|30 DAYS|Passport, MDAC|No Visa",
+  "Indonesia (Bali)|ID|E-VISA|30 DAYS|Photo, Passport|E-VOA",
+  "Maldives|MV|VISA-FREE|90 DAYS|Passport, IMUGA|Free VOA",
+  "Switzerland|CH|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "France|FR|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "United Kingdom|GB|STICKER|6 MONTHS|Bank, Passport, Photo|15 Days",
+  "Japan|JP|STICKER|90 DAYS|Photo, Passport, Bank|5-7 Days",
+  "Australia|AU|E-VISA|1 YEAR|Bank, Passport, Photo|7-12 Days",
+  "Canada|CA|STICKER|5 YEARS|Bank, Passport, Photo|Biometric",
+  "Sri Lanka|LK|E-VISA|30 DAYS|Passport|24-48 Hrs",
+  "Nepal|NP|VISA-FREE|UNLIMITED|Passport / Voter ID|No Visa",
+  "Bhutan|BT|VISA-FREE|PERMIT|Passport / Voter ID|Instant",
+  "Mauritius|MU|VISA-FREE|90 DAYS|Passport|Free VOA",
+  "Seychelles|SC|VISA-FREE|30 DAYS|Passport|Free Permit",
+  "Turkey|TR|E-VISA|30 DAYS|Passport, Photo|2-4 Days",
+  "Azerbaijan|AZ|E-VISA|30 DAYS|Passport|3 Days",
+  "Georgia|GE|E-VISA|30 DAYS|Photo, Passport|5 Days",
+  "Kazakhstan|KZ|VISA-FREE|14 DAYS|Passport|No Visa",
+  "Uzbekistan|UZ|E-VISA|30 DAYS|Photo, Passport|2-3 Days",
+  "South Korea|KR|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
+  "Hong Kong|HK|VISA-FREE|14 DAYS|Passport, PAR|Instant",
+  "Philippines|PH|E-VISA|30 DAYS|Photo, Passport, Bank|5-7 Days",
+  "Cambodia|KH|E-VISA|30 DAYS|Photo, Passport|3 Days",
+  "Laos|LA|E-VISA|30 DAYS|Photo, Passport|3 Days",
+  "Qatar|QA|VISA-FREE|30 DAYS|Passport, Hotel|Free VOA",
+  "Oman|OM|E-VISA|30 DAYS|Photo, Passport|2-4 Days",
+  "Bahrain|BH|E-VISA|30 DAYS|Passport, Bank|3-5 Days",
+  "Saudi Arabia|SA|E-VISA|90 DAYS|Photo, Passport|3-5 Days",
+  "Egypt|EG|E-VISA|30 DAYS|Passport|5 Days",
+  "South Africa|ZA|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
+  "Kenya|KE|E-VISA|90 DAYS|Photo, Passport|3 Days",
+  "Tanzania|TZ|E-VISA|90 DAYS|Photo, Passport|5-7 Days",
+  "New Zealand|NZ|E-VISA|6 MONTHS|Photo, Passport, Bank|10-15 Days",
+  "Italy|IT|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "Germany|DE|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "Spain|ES|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "Greece|GR|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "Netherlands|NL|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "Austria|AT|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+  "Russia|RU|E-VISA|16 DAYS|Photo, Passport|4 Days",
+  "Jordan|JO|E-VISA|30 DAYS|Passport|VOA / E-Visa",
+  "Armenia|AM|E-VISA|21 DAYS|Photo, Passport|3 Days",
+  "Fiji|FJ|VISA-FREE|120 DAYS|Passport|Free VOA",
+  "Brazil|BR|E-VISA|90 DAYS|Photo, Passport, Bank|5-7 Days",
+  "Argentina|AR|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days"
+];
 
-  const grid = document.getElementById('countriesGrid');
-  C50.forEach(row => {
-    const c = row.split('|');
-    const code = c[1].toUpperCase();
-    const bgUrl = 'https://atlys.com' + code + '.avif?q=60&v=1';
-    const flagUrl = 'https://atlys.com' + code + '.png?q=50';
+const grid = document.getElementById('countriesGrid');
+C50.forEach(row => {
+  const c = row.split('|');
+  const code = c[1].toUpperCase();
+  const bgUrl = 'https://atlys.com' + '/w_400/b2c/Home%20page/country-bg-gradient/' + code + '.avif?q=60&v=1';
+  const flagUrl = 'https://flagcdn.com' + '/w80/' + c[1].toLowerCase() + '.png';
 
-    const d = document.createElement('div');
-    d.className = 'country-wrap';
-    d.dataset.name = c[0].toLowerCase();
-    d.dataset.type = c[2];
-    d.dataset.docs = c[4];
-    d.onclick = function() { openSpgGate(c[0]); };
-    d.innerHTML =
-      '<div class="country-card">' +
-        '<img class="bg-pic" src="' + bgUrl + '" alt="' + c[0] + '" loading="lazy">' +
-        '<div class="card-overlay">' +
-          '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '">' +
-          '<h3 class="country-title">' + c[0] + '</h3>' +
-          '<div class="meta-3col">' +
-            '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
-            '<div><span>VALID</span><strong>' + c[3] + '</strong></div>' +
-            '<div><span>PACKAGE</span><strong class="login-lock-pill">🔒 Login</strong></div>' +
-          '</div>' +
-          '<div class="docs-drawer"><small>Documents Needed:</small><div>' + c[4] + '</div></div>' +
+  const d = document.createElement('div');
+  d.className = 'country-wrap';
+  d.dataset.name = c[0].toLowerCase();
+  d.dataset.type = c[2];
+  d.dataset.docs = c[4];
+  d.onclick = function() { openSpgGate(c[0]); };
+  d.innerHTML =
+    '<div class="country-card">' +
+      '<img class="bg-pic" src="' + bgUrl + '" alt="' + c[0] + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+      '<div class="card-overlay">' +
+        '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '" onerror="this.style.display=\'none\'">' +
+        '<h3 class="country-title">' + c[0] + '</h3>' +
+        '<div class="meta-3col">' +
+          '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
+          '<div><span>VALID</span><strong>' + c[3] + '</strong></div>' +
+          '<div><span>PACKAGE</span><strong class="login-lock-pill">🔒 Login</strong></div>' +
         '</div>' +
+        '<div class="docs-drawer"><small>Documents Needed:</small><div>' + c[4] + '</div></div>' +
       '</div>' +
-      '<div class="below-card-info">Processing / Entry<strong>' + c[5] + '</strong></div>';
-    grid.appendChild(d);
-  });
+    '</div>' +
+    '<div class="below-card-info">Processing / Entry<strong>' + c[5] + '</strong></div>';
+  grid.appendChild(d);
+});
 
-  let spgDest = '', spgCap = '', spgOtp = '';
+let spgDest = '', spgCap = '', spgOtp = '';
 
-  window.addEventListener('DOMContentLoaded', () => {
-    if (localStorage.getItem('sst_logged_in') === 'true') {
-      const uName = localStorage.getItem('sst_user_name') || 'Account';
-      document.getElementById('headerAccountBtn').innerText = '👤 ' + uName + ' (Logout)';
-      document.querySelectorAll('.login-lock-pill').forEach(el => {
-        el.innerText = 'View →';
-        el.style.background = '#16a34a';
-      });
-    }
-    const q = new URLSearchParams(window.location.search).get('search');
-    if (q) { document.getElementById('countrySearch').value = q; filterCountries(); }
-  });
-
-  function filterCountries() {
-    const q = document.getElementById('countrySearch').value.trim().toLowerCase();
-    const type = document.getElementById('visaTypeFilter').value;
-    const doc = document.getElementById('docFilter').value;
-    document.querySelectorAll('#countriesGrid .country-wrap').forEach(card => {
-      card.style.display = ((!q || card.dataset.name.includes(q)) && (type === 'all' || card.dataset.type === type) && (doc === 'all' || card.dataset.docs.includes(doc))) ? '' : 'none';
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('sst_logged_in') === 'true') {
+    const uName = localStorage.getItem('sst_user_name') || 'Account';
+    document.getElementById('headerAccountBtn').innerText = '👤 ' + uName + ' (Logout)';
+    document.querySelectorAll('.login-lock-pill').forEach(el => {
+      el.innerText = 'View →';
+      el.style.background = '#16a34a';
     });
   }
+  const q = new URLSearchParams(window.location.search).get('search');
+  if (q) { document.getElementById('countrySearch').value = q; filterCountries(); }
+});
 
-  function spgGenCap() {
-    spgCap = Math.floor(10000 + Math.random() * 90000).toString();
-    document.getElementById('spgCapDisplay').innerText = spgCap;
-    document.getElementById('spgCapInput').value = '';
-  }
+function filterCountries() {
+  const q = document.getElementById('countrySearch').value.trim().toLowerCase();
+  const type = document.getElementById('visaTypeFilter').value;
+  const doc = document.getElementById('docFilter').value;
+  document.querySelectorAll('#countriesGrid .country-wrap').forEach(card => {
+    card.style.display = ((!q || card.dataset.name.includes(q)) && (type === 'all' || card.dataset.type === type) && (doc === 'all' || card.dataset.docs.includes(doc))) ? '' : 'none';
+  });
+}
 
-  function openSpgGate(dest) {
-    spgDest = dest;
-    if (localStorage.getItem('sst_logged_in') === 'true') {
-      if (dest === 'International Holiday / Visa' && confirm('Do you want to logout from your current account?')) {
-        localStorage.removeItem('sst_logged_in');
-        location.reload();
-        return;
-      }
-      spgGoBooking();
-    } else {
-      document.getElementById('spgDestLabel').innerText = dest;
-      document.getElementById('spgModalHeading').innerText = '🔐 Login Required to View Info';
-      document.getElementById('spgStep1').style.display = 'block';
-      document.getElementById('spgStep2').style.display = 'none';
-      document.getElementById('spgStep3').style.display = 'none';
-      document.getElementById('spgErr1').style.display = 'none';
-      spgGenCap();
-      document.getElementById('spgModal').style.display = 'flex';
+function spgGenCap() {
+  spgCap = Math.floor(10000 + Math.random() * 90000).toString();
+  document.getElementById('spgCapDisplay').innerText = spgCap;
+  document.getElementById('spgCapInput').value = '';
+}
+
+function openSpgGate(dest) {
+  spgDest = dest;
+  if (localStorage.getItem('sst_logged_in') === 'true') {
+    if (dest === 'International Holiday / Visa' && confirm('Do you want to logout from your current account?')) {
+      localStorage.removeItem('sst_logged_in');
+      location.reload();
+      return;
     }
+    spgGoBooking();
+  } else {
+    document.getElementById('spgDestLabel').innerText = dest;
+    document.getElementById('spgModalHeading').innerText = '🔐 Login Required to View Info';
+    document.getElementById('spgStep1').style.display = 'block';
+    document.getElementById('spgStep2').style.display = 'none';
+    document.getElementById('spgStep3').style.display = 'none';
+    document.getElementById('spgErr1').style.display = 'none';
+    spgGenCap();
+    document.getElementById('spgModal').style.display = 'flex';
   }
+}
 
+function closeSpgModal() { document.getElementById('spgModal').style.display = 'none'; }
 
+function spgVerifyCaptcha(e) {
+  e.preventDefault();
+  if (document.getElementById('spgCapInput').value.trim() !== spgCap) {
+    document.getElementById('spgErr1').innerText = '❌ Incorrect number captcha.';
+    document.getElementById('spgErr1').style.display = 'block';
+    spgGenCap(); return;
+  }
+  document.getElementById('spgErr1').style.display = 'none';
+  spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
+  document.getElementById('spgShowContact').innerText = document.getElementById('spgContact').value.trim();
+  document.getElementById('spgDemoOtp').innerText = spgOtp;
+  document.getElementById('spgModalHeading').innerText = '📲 Verify OTP';
+  document.getElementById('spgStep1').style.display = 'none';
+  document.getElementById('spgStep2').style.display = 'block';
+}
+
+function spgVerifyOtp(e) {
+  e.preventDefault();
+  if (document.getElementById('spgOtpInput').value.trim() !== spgOtp) {
+    document.getElementById('spgErr2').innerText = '❌ Invalid OTP. Please check the 6-digit code.';
+    document.getElementById('spgErr2').style.display = 'block'; return;
+  }
+  const name = document.getElementById('spgName').value.trim();
+  const contact = document.getElementById('spgContact').value.trim();
+  const city = document.getElementById('spgCity').value.trim();
+  const zip = document.getElementById('spgZip').value.trim();
+  const accId = 'SPG-' + Math.floor(1000 + Math.random() * 9000);
+
+  localStorage.setItem('sst_logged_in', 'true');
+  localStorage.setItem('sst_user_name', name);
+  localStorage.setItem('sst_user_contact', contact);
+  localStorage.setItem('sst_user_city', city + ' - ' + zip);
+  localStorage.setItem('sst_account_id', accId);
+
+  document.getElementById('recAccId').innerText = accId;
+  document.getElementById('recName').innerText = name;
+  document.getElementById('recContact').innerText = contact;
+  document.getElementById('recLocation').innerText = city + ' (' + zip + ')';
+  document.getElementById('recDest').innerText = spgDest;
+
+  document.getElementById('spgModalHeading').innerText = '✅ Account Verified';
+  document.getElementById('spgStep2').style.display = 'none';
+  document.getElementById('spgStep3').style.display = 'block';
+}
+
+function spgGoBooking() {
+  window.location.href = 'booking.html?service=' + encodeURIComponent(spgDest) +
+    '&name=' + encodeURIComponent(localStorage.getItem('sst_user_name') || '') +
+    '&phone=' + encodeURIComponent(localStorage.getItem('sst_user_contact') || '') +
+    '&city=' + encodeURIComponent(localStorage.getItem('sst_user_city') || '') +
+    '&id=' + encodeURIComponent(localStorage.getItem('sst_account_id') || '');
+}
+</script>
+</body>
+</html>
