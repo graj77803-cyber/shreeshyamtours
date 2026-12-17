@@ -14,64 +14,122 @@
  const TOUR_DATA = [{"name": "Vaishno Devi Yatra", "region": "Jammu & Kashmir", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Katra • Bhawan • Bhairon Temple", "photo": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=82"}, {"name": "Kedarnath Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Haridwar • Guptkashi • Gaurikund • Kedarnath", "photo": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=82"}, {"name": "Badrinath Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "4 Days / 3 Nights", "route": "Rishikesh • Joshimath • Badrinath • Mana", "photo": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=82"}, {"name": "Do Dham Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "6 Days / 5 Nights", "route": "Kedarnath • Badrinath", "photo": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=82"}, {"name": "Char Dham Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "11 Days / 10 Nights", "route": "Yamunotri • Gangotri • Kedarnath • Badrinath", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Amarnath Yatra", "region": "Jammu & Kashmir", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Srinagar • Baltal / Pahalgam • Amarnath", "photo": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=82"}, {"name": "Shirdi Sai Baba Darshan", "region": "Maharashtra", "category": "Pilgrimage", "duration": "2 Days / 1 Night", "route": "Shirdi • Shani Shingnapur", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Trimbakeshwar & Nashik Darshan", "region": "Maharashtra", "category": "Pilgrimage", "duration": "2 Days / 1 Night", "route": "Trimbakeshwar • Panchavati • Sula area", "photo": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=82"}, {"name": "Maharashtra Jyotirlinga Circuit", "region": "Maharashtra", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Bhimashankar • Trimbakeshwar • Grishneshwar", "photo": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=82"}, {"name": "Ujjain Mahakaleshwar & Omkareshwar", "region": "Madhya Pradesh", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Ujjain • Maheshwar • Omkareshwar", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Somnath & Dwarka Yatra", "region": "Gujarat", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Dwarka • Bet Dwarka • Nageshwar • Somnath", "photo": "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=82"}, {"name": "Kashi Vishwanath & Ayodhya", "region": "Uttar Pradesh", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Varanasi • Sarnath • Ayodhya", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Jagannath Puri & Konark", "region": "Odisha", "category": "Pilgrimage", "duration": "4 Days / 3 Nights", "route": "Puri • Jagannath Temple • Konark • Chilika", "photo": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=900&q=82"}, {"name": "Tirupati Balaji Darshan", "region": "Andhra Pradesh", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Tirupati • Tirumala • Padmavathi Temple", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Rameswaram & Madurai", "region": "Tamil Nadu", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Madurai • Rameswaram • Dhanushkodi", "photo": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=82"}, {"name": "Ashtavinayak Yatra", "region": "Maharashtra", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Morgaon • Siddhatek • Pali • Mahad • Theur • Lenyadri • Ozar • Ranjangaon", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Golden Temple & Amritsar", "region": "Punjab", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Golden Temple • Jallianwala Bagh • Wagah Border", "photo": "https://images.unsplash.com/photo-1588096344356-9b6c2d4c2d4c?auto=format&fit=crop&w=900&q=82"}, {"name": "Shakti Peeth Himachal Circuit", "region": "Himachal Pradesh", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Naina Devi • Chintpurni • Jwalamukhi • Kangra • Chamunda", "photo": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=82"}, {"name": "Kashmir Valley Holiday", "region": "Jammu & Kashmir", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Srinagar • Gulmarg • Pahalgam • Sonamarg", "photo": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=82"}, {"name": "Shimla Manali Escape", "region": "Himachal Pradesh", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Shimla • Kufri • Manali • Solang Valley", "photo": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=82"}, {"name": "Dharamshala Dalhousie Khajjiar", "region": "Himachal Pradesh", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Dharamshala • McLeodganj • Dalhousie • Khajjiar", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Nainital & Jim Corbett", "region": "Uttarakhand", "category": "Nature", "duration": "5 Days / 4 Nights", "route": "Nainital • Bhimtal • Jim Corbett", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Rishikesh Haridwar Mussoorie", "region": "Uttarakhand", "category": "Nature", "duration": "5 Days / 4 Nights", "route": "Haridwar • Rishikesh • Mussoorie", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Leh Ladakh Adventure", "region": "Ladakh", "category": "Adventure", "duration": "7 Days / 6 Nights", "route": "Leh • Nubra • Pangong • Magnetic Hill", "photo": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=82"}, {"name": "Spiti Valley Road Trip", "region": "Himachal Pradesh", "category": "Adventure", "duration": "8 Days / 7 Nights", "route": "Shimla • Kalpa • Kaza • Key Monastery", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Goa Beach Holiday", "region": "Goa", "category": "Beach", "duration": "4 Days / 3 Nights", "route": "North Goa • South Goa • Beaches", "photo": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=82"}, {"name": "Andaman Island Escape", "region": "Andaman & Nicobar", "category": "Beach", "duration": "6 Days / 5 Nights", "route": "Port Blair • Havelock • Neil Island", "photo": "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=82"}, {"name": "Lakshadweep Island Holiday", "region": "Lakshadweep", "category": "Beach", "duration": "5 Days / 4 Nights", "route": "Agatti • Bangaram • Kavaratti (subject to permits)", "photo": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82"}, {"name": "Kerala Backwaters & Hills", "region": "Kerala", "category": "Nature", "duration": "6 Days / 5 Nights", "route": "Kochi • Munnar • Thekkady • Alleppey", "photo": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=82"}, {"name": "Ooty Kodaikanal & Coonoor", "region": "Tamil Nadu", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Ooty • Coonoor • Kodaikanal", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Mysore Coorg & Wayanad", "region": "Karnataka", "category": "Nature", "duration": "6 Days / 5 Nights", "route": "Mysore • Coorg • Wayanad", "photo": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=82"}, {"name": "Hampi Badami & Heritage", "region": "Karnataka", "category": "Heritage", "duration": "5 Days / 4 Nights", "route": "Hampi • Aihole • Pattadakal • Badami", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Rajasthan Royal Circuit", "region": "Rajasthan", "category": "Heritage", "duration": "7 Days / 6 Nights", "route": "Jaipur • Jodhpur • Jaisalmer • Udaipur", "photo": "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=82"}, {"name": "Golden Triangle India", "region": "Delhi / Agra / Jaipur", "category": "Heritage", "duration": "6 Days / 5 Nights", "route": "Delhi • Agra • Fatehpur Sikri • Jaipur", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Rann of Kutch & Gujarat", "region": "Gujarat", "category": "Heritage", "duration": "6 Days / 5 Nights", "route": "Ahmedabad • Bhuj • White Rann • Mandvi", "photo": "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=82"}, {"name": "Sikkim Gangtok & Darjeeling", "region": "Sikkim / West Bengal", "category": "Mountains", "duration": "7 Days / 6 Nights", "route": "Gangtok • Tsomgo • Pelling • Darjeeling", "photo": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=82"}, {"name": "Meghalaya & Assam Explorer", "region": "North East India", "category": "Nature", "duration": "7 Days / 6 Nights", "route": "Guwahati • Shillong • Cherrapunji • Dawki", "photo": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=82"}, {"name": "Arunachal Tawang Explorer", "region": "Arunachal Pradesh", "category": "Adventure", "duration": "7 Days / 6 Nights", "route": "Tezpur • Dirang • Tawang • Bomdila", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Puri Konark Chilika Holiday", "region": "Odisha", "category": "Beach", "duration": "4 Days / 3 Nights", "route": "Bhubaneswar • Puri • Konark • Chilika", "photo": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=900&q=82"}, {"name": "Kolkata & Sundarbans", "region": "West Bengal", "category": "Nature", "duration": "4 Days / 3 Nights", "route": "Kolkata • Sundarbans", "photo": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=82"}, {"name": "Mumbai Lonavala Mahabaleshwar", "region": "Maharashtra", "category": "Nature", "duration": "5 Days / 4 Nights", "route": "Mumbai • Lonavala • Khandala • Mahabaleshwar", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Ajanta Ellora & Chhatrapati Sambhajinagar", "region": "Maharashtra", "category": "Heritage", "duration": "3 Days / 2 Nights", "route": "Ellora • Grishneshwar • Ajanta • Bibi Ka Maqbara", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Tadoba Wildlife Safari", "region": "Maharashtra", "category": "Wildlife", "duration": "3 Days / 2 Nights", "route": "Chandrapur • Tadoba Tiger Reserve", "photo": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=82"}, {"name": "Statue of Unity & Kevadia", "region": "Gujarat", "category": "Family", "duration": "3 Days / 2 Nights", "route": "Kevadia • Statue of Unity • Valley of Flowers", "photo": "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=82"}, {"name": "Madhya Pradesh Heritage & Wildlife", "region": "Madhya Pradesh", "category": "Heritage", "duration": "6 Days / 5 Nights", "route": "Bhopal • Sanchi • Khajuraho • Orchha", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Hyderabad & Ramoji Film City", "region": "Telangana", "category": "Family", "duration": "3 Days / 2 Nights", "route": "Hyderabad • Charminar • Golconda • Ramoji", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Kanyakumari & South Coast", "region": "Tamil Nadu / Kerala", "category": "Beach", "duration": "5 Days / 4 Nights", "route": "Madurai • Kanyakumari • Kovalam • Trivandrum", "photo": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82"}, {"name": "Bodh Gaya Buddhist Circuit", "region": "Bihar / Uttar Pradesh", "category": "Pilgrimage", "duration": "6 Days / 5 Nights", "route": "Bodh Gaya • Rajgir • Nalanda • Varanasi", "photo": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=900&q=82"}, {"name": "Nashik Shirdi Shani Shingnapur", "region": "Maharashtra", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Nashik • Trimbakeshwar • Shirdi • Shani Shingnapur", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Baidyanath Dham Deoghar Yatra", "region": "Jharkhand", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Deoghar • Baba Baidyanath Dham • Basukinath", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Mallikarjuna Jyotirlinga Srisailam", "region": "Andhra Pradesh", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Hyderabad • Srisailam • Mallikarjuna Temple", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}];
 const UNSPLASH_ACCESS_KEY = "TLc2btrHpnw0d_ruAU3ndcgyBt9QAq72u0DHpK75Rrg";
 
-// टूर के नाम और कैटेगरी से अपने आप सही सर्च कीवर्ड बनाने वाला फंक्शन
+// Har tour ke liye destination-specific Unsplash search terms.
+// Isse generic mountain/temple photo ke bajay actual place ki photo search hogi.
 function buildSmartQuery(tour) {
-  const name = tour.name.toLowerCase();
-  const cat = (tour.category || "").toLowerCase();
+  const n = tour.name.toLowerCase();
+  const route = (tour.route || "").toLowerCase();
+  const text = n + " " + route;
 
-  if (name.includes("ujjain") || name.includes("mahakal")) return "Mahakaleshwar temple Ujjain";
-  if (name.includes("vaishno")) return "Vaishno Devi temple mountains";
-  if (name.includes("kedarnath")) return "Kedarnath temple mountains";
-  if (name.includes("goa")) return "Goa beach sunset";
-  
-  // अगर ऊपर वाला नाम मैच न हो, तो category के हिसाब से ऑटो कीवर्ड बनाएं
-  if (cat.includes("pilgrimage")) return `${tour.name} Hindu temple India`;
-  if (cat.includes("beach")) return `${tour.name} beach India`;
-  if (cat.includes("wildlife")) return `${tour.name} wildlife safari India`;
-  if (cat.includes("heritage")) return `${tour.name} palace fort India`;
+  const rules = [
+    [/vaishno/, "Vaishno Devi Bhawan Trikuta hills Katra Jammu India"],
+    [/kedarnath/, "Kedarnath temple Uttarakhand Himalaya India"],
+    [/badrinath/, "Badrinath temple Uttarakhand India"],
+    [/do dham/, "Kedarnath Badrinath temples Uttarakhand India"],
+    [/char dham/, "Yamunotri Gangotri Kedarnath Badrinath temples India"],
+    [/amarnath/, "Amarnath cave shrine Kashmir Himalaya India"],
+    [/shirdi/, "Shirdi Sai Baba temple Maharashtra India"],
+    [/trimbakeshwar/, "Trimbakeshwar Jyotirlinga temple Nashik India"],
+    [/maharashtra jyotirlinga/, "Bhimashankar Trimbakeshwar Grishneshwar Jyotirlinga temples"],
+    [/ujjain|mahakaleshwar/, "Mahakaleshwar Jyotirlinga temple Ujjain India"],
+    [/somnath/, "Somnath Jyotirlinga temple Gujarat sea India"],
+    [/dwarka/, "Dwarkadhish temple Dwarka Gujarat India"],
+    [/kashi|ayodhya/, "Kashi Vishwanath temple Varanasi Ayodhya Ram Mandir India"],
+    [/jagannath|puri/, "Jagannath temple Puri Odisha India"],
+    [/tirupati/, "Tirumala Venkateswara temple Tirupati India"],
+    [/rameswaram/, "Ramanathaswamy temple Rameswaram India"],
+    [/ashtavinayak/, "Ashtavinayak Ganpati temple Maharashtra India"],
+    [/golden temple/, "Golden Temple Harmandir Sahib Amritsar India"],
+    [/shakti peeth/, "Jwalamukhi Naina Devi Chintpurni temples Himachal India"],
+    [/kashmir/, "Dal Lake Srinagar Kashmir mountains India"],
+    [/shimla manali/, "Manali Solang Valley Himachal Pradesh India"],
+    [/dharamshala/, "Khajjiar Dalhousie Dharamshala Himachal Pradesh India"],
+    [/nainital/, "Nainital lake Uttarakhand India"],
+    [/rishikesh/, "Rishikesh Ganga river suspension bridge Uttarakhand India"],
+    [/ladakh/, "Pangong Lake Leh Ladakh India"],
+    [/spiti/, "Spiti Valley Key Monastery Himachal Pradesh India"],
+    [/goa/, "Goa beach Arabian sea palm trees India"],
+    [/andaman/, "Havelock Island Radhanagar Beach Andaman India"],
+    [/lakshadweep/, "Lakshadweep turquoise lagoon island India"],
+    [/kerala/, "Alleppey Kerala backwaters houseboat Munnar India"],
+    [/ooty|kodaikanal|coonoor/, "Ooty Nilgiri hills tea gardens Tamil Nadu India"],
+    [/mysore|coorg|wayanad/, "Coorg Karnataka coffee plantations green hills India"],
+    [/hampi/, "Hampi stone chariot ancient temple Karnataka India"],
+    [/rajasthan/, "Rajasthan Amer Fort Jaipur Jaisalmer palace India"],
+    [/golden triangle/, "Taj Mahal Agra India architecture"],
+    [/rann of kutch/, "Great Rann of Kutch white desert Gujarat India"],
+    [/sikkim|darjeeling/, "Darjeeling tea gardens Kanchenjunga Sikkim India"],
+    [/meghalaya|assam/, "Meghalaya living root bridge Dawki river India"],
+    [/tawang/, "Tawang monastery Arunachal Pradesh India"],
+    [/konark/, "Konark Sun Temple Odisha India"],
+    [/sundarbans/, "Sundarbans mangrove forest West Bengal India"],
+    [/lonavala|mahabaleshwar/, "Lonavala hill station waterfalls Maharashtra India"],
+    [/ajanta ellora/, "Ellora Kailasa temple Ajanta caves Maharashtra India"],
+    [/tadoba/, "Tadoba tiger reserve Maharashtra tiger safari India"],
+    [/statue of unity/, "Statue of Unity Kevadia Gujarat India"],
+    [/madhya pradesh heritage/, "Khajuraho temples Orchha fort Sanchi India"],
+    [/hyderabad/, "Charminar Hyderabad Golconda Fort India"],
+    [/kanyakumari/, "Kanyakumari Vivekananda Rock Memorial sea India"],
+    [/bodh gaya/, "Mahabodhi Temple Bodh Gaya Bihar India"],
+    [/nashik shirdi/, "Trimbakeshwar temple Shirdi Sai Baba Maharashtra India"],
+    [/baidyanath/, "Baba Baidyanath Dham Deoghar temple India"],
+    [/mallikarjuna/, "Mallikarjuna Jyotirlinga Srisailam temple India"]
+  ];
 
-  return `${tour.name} ${tour.region} tourism`;
+  for (const [pattern, query] of rules) {
+    if (pattern.test(text)) return query;
+  }
+
+  if (tour.category === "Pilgrimage") return `${tour.name} temple India`;
+  if (tour.category === "Beach") return `${tour.name} beach coastline India`;
+  if (tour.category === "Wildlife") return `${tour.name} wildlife sanctuary India`;
+  if (tour.category === "Heritage") return `${tour.name} fort palace monument India`;
+  if (tour.category === "Mountains") return `${tour.name} mountain landscape India`;
+  return `${tour.name} ${tour.region} India tourism landmark`;
+}
+
+async function fetchUnsplashPhoto(query) {
+  const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=1&orientation=landscape&content_filter=high&client_id=${UNSPLASH_ACCESS_KEY}`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Unsplash HTTP ${response.status}`);
+  const data = await response.json();
+  return data.results && data.results.length ? data.results[0].urls.regular : null;
 }
 
 async function autoLoadTourPhotos() {
-  const cache = JSON.parse(localStorage.getItem("shree_shyam_photos_v1") || "{}");
-  let hasNew = false;
+  // v2 cache purane generic/wrong photos ko dobara use nahi karega.
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem("shree_shyam_photos_v2") || "{}"); }
+  catch (e) { cache = {}; }
 
-  for (let tour of TOUR_DATA) {
-    if (cache[tour.name]) {
-      tour.photo = cache[tour.name];
-      continue;
-    }
+  // Cache se photos turant dikhayein; baaki photos Unsplash se load honge.
+  TOUR_DATA.forEach(tour => {
+    if (cache[tour.name]) tour.photo = cache[tour.name];
+  });
+  draw();
 
-    const searchQuery = encodeURIComponent(buildSmartQuery(tour));
+  // Unsplash demo API ki rate limit bachane ke liye ek-ek karke search.
+  for (const tour of TOUR_DATA) {
+    if (cache[tour.name]) continue;
     try {
-      const res = await fetch(
-        `https://unsplash.com{searchQuery}&per_page=1&orientation=landscape&client_id=${UNSPLASH_ACCESS_KEY}`
-      );
-      const data = await res.json();
-
-      if (data.results && data.results.length > 0) {
-        tour.photo = data.results[0].urls.regular;
-        cache[tour.name] = tour.photo;
-        hasNew = true;
+      const photo = await fetchUnsplashPhoto(buildSmartQuery(tour));
+      if (photo) {
+        tour.photo = photo;
+        cache[tour.name] = photo;
+        localStorage.setItem("shree_shyam_photos_v2", JSON.stringify(cache));
+        draw();
       }
     } catch (err) {
-      console.log("Photo fetch failed for:", tour.name);
+      console.warn("Unsplash photo search failed:", tour.name, err);
+      // API fail ho to TOUR_DATA mein pehle se di hui fallback photo rahegi.
     }
   }
-
-  if (hasNew) {
-    localStorage.setItem("shree_shyam_photos_v1", JSON.stringify(cache));
-  }
-
-  draw(); // कार्ड्स पर नई फोटो तुरंत अपडेट करें
 }
-
-autoLoadTourPhotos();
-
   const $=id=>document.getElementById(id), cats=[...new Set(TOUR_DATA.map(t=>t.category))],regs=[...new Set(TOUR_DATA.map(t=>t.region))];let selected="";
 $("region").innerHTML+=regs.sort().map(x=>`<option>${x}</option>`).join("");$("category").innerHTML+=cats.sort().map(x=>`<option>${x}</option>`).join("");$("checks").innerHTML=cats.map(x=>`<label><input type="checkbox" value="${x}" onchange="draw()"> ${x}</label>`).join("");
 function draw(){let q=$("q").value.toLowerCase(),r=$("region").value,c=$("category").value,d=$("duration").value,checks=[...document.querySelectorAll("#checks input:checked")].map(x=>x.value);let a=TOUR_DATA.filter(t=>(!q||(t.name+" "+t.route+" "+t.region).toLowerCase().includes(q))&&(!r||t.region===r)&&(!c||t.category===c)&&(!checks.length||checks.includes(t.category))&&(!d||(d==="short"&&parseInt(t.duration)<=4)||(d==="mid"&&parseInt(t.duration)>=5&&parseInt(t.duration)<=7)||(d==="long"&&parseInt(t.duration)>=8)));$("count").textContent=a.length+" tour ideas";$("cards").innerHTML=a.length?a.map(t=>`<article class="card"><img loading="lazy" src="${t.photo}" alt="${t.name}"><div class="body"><span class="tag">${t.category}</span><h3>${t.name}</h3><div class="route">📍 ${t.route}</div><div class="meta">🗓 ${t.duration} • Customizable</div><div class="foot"><span>Package price<b>On Request</b></span><button onclick="enquire('${t.name.replace(/'/g,"\\'")}')">Enquire</button></div></div></article>`).join(""):"<p>No matching tours. Clear filters or request a custom trip.</p>"}
 function resetAll(){$("q").value=$("region").value=$("category").value=$("duration").value="";document.querySelectorAll("#checks input").forEach(x=>x.checked=false);draw()}
 function enquire(n){selected=n;$("selected").textContent="Selected: "+n;$("modal").classList.add("show")}function closeModal(){$("modal").classList.remove("show")}
-function send(e){e.preventDefault();let m=`Hello Shree Shyam Tours. Tour: ${selected}\nName: ${$("name").value}\nMobile: ${$("phone").value}\nMonth: ${$("month").value||"Flexible"}\nTravellers: ${$("people").value}\nStarting city / notes: ${$("note").value}`;window.open("https://wa.me/919834008850?text="+encodeURIComponent(m),"_blank","noopener")}draw();</script></body></html>
+function send(e){e.preventDefault();let m=`Hello Shree Shyam Tours. Tour: ${selected}\nName: ${$("name").value}\nMobile: ${$("phone").value}\nMonth: ${$("month").value||"Flexible"}\nTravellers: ${$("people").value}\nStarting city / notes: ${$("note").value}`;window.open("https://wa.me/919834008850?text="+encodeURIComponent(m),"_blank","noopener")}draw();
+autoLoadTourPhotos();
+</script></body></html>
