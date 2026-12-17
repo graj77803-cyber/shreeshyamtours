@@ -1,155 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Domestic Tours — Shree Shyam Tours</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .tc-hero { background: linear-gradient(rgba(16,35,63,0.72), rgba(16,35,63,0.88)), url('frontpage.jpg.jpg') center/cover no-repeat; padding: 55px 20px; text-align: center; color: #fff; border-bottom: 3px solid #e0a541; }
-    .tc-hero h1 { font-size: 2.1rem; margin: 0 0 8px; color: #e0a541; }
-    .tc-search-pill { max-width: 540px; margin: 18px auto 0; background: #fff; border-radius: 999px; padding: 6px 8px 6px 20px; display: flex; align-items: center; }
-    .tc-search-pill input { border: none; outline: none; flex: 1; font-size: 0.95rem; color: #10233f; }
-    .tc-search-pill button { background: #e2672b; color: #fff; border: none; padding: 9px 20px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    .sec-wrap { max-width: 1240px; margin: 36px auto; padding: 0 20px; }
-    .sec-title { font-size: 1.4rem; color: #e0a541; margin: 0 0 16px; border-left: 4px solid #e2672b; padding-left: 12px; }
-    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-    .filter-btn { background: #10233f; color: #fff; border: 1px solid #e0a541; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.86rem; }
-    .filter-btn.active, .filter-btn:hover { background: #e0a541; color: #10233f; }
-    .card img { width: 100%; height: 195px; object-fit: cover; display: block; }
-    .lock-btn { background: #e2672b; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .dom-modal { display: none; position: fixed; inset: 0; background: rgba(16,35,63,0.86); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
-    .dom-modal-box { background: #fff; color: #10233f; max-width: 420px; width: 100%; border-radius: 16px; padding: 24px; border-top: 5px solid #e0a541; max-height: 92vh; overflow-y: auto; }
-    .dom-modal-box input { width: 100%; padding: 10px 12px; margin: 4px 0 11px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 0.92rem; }
-    .cap-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; }
-    .cap-code { background: #10233f; color: #e0a541; font-family: monospace; font-size: 1.25rem; font-weight: 800; letter-spacing: 4px; padding: 8px 14px; border-radius: 8px; }
-    .cta-full { width: 100%; background: #e2672b; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
-  </style>
-</head>
-<body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domestic Tours | Shree Shyam Tours</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#172437;background:#f7f9fc}a{text-decoration:none;color:inherit}.top{background:#102746;color:white;padding:11px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px}.nav{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #10274612}.logo{font-size:22px;font-weight:900;color:#102746}.logo small{display:block;color:#1476b8;font-size:10px;letter-spacing:2px}.nav a:last-child,.btn{background:#1476b8;color:white;padding:12px 18px;border:0;border-radius:24px;font-weight:bold;cursor:pointer}.hero{padding:85px 6%;color:white;background:linear-gradient(90deg,#081d37dd,#081d3733),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85') center/cover}.hero small{color:#ffd27d;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(36px,5vw,60px);max-width:720px;margin:12px 0}.hero p{max-width:620px;line-height:1.7}.wrap{max-width:1300px;margin:48px auto;padding:0 22px}.head{display:flex;justify-content:space-between;align-items:end;gap:15px}.head h2{font-size:32px;color:#102746;margin:9px 0}.head p{color:#697789}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.filters input,.filters select{padding:12px;border:1px solid #dce4ed;border-radius:10px;background:white;min-width:170px}.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}.side{background:white;border:1px solid #e2e8f0;border-radius:15px;padding:18px;height:max-content}.side label{display:block;margin:13px 0;font-size:14px;color:#48576a}.side input{accent-color:#1476b8}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid #e4eaf1;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #1027460b}.card img{width:100%;height:160px;object-fit:cover}.body{padding:15px}.tag{background:#e8f4fc;color:#1266a1;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:bold}.body h3{color:#102746;font-size:18px;margin:12px 0 7px}.route{color:#697789;font-size:12px;line-height:1.5;min-height:36px}.meta{font-size:12px;color:#526174;margin:12px 0}.foot{border-top:1px solid #edf0f4;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#697789}.foot b{display:block;color:#102746;font-size:16px;margin-top:3px}.foot button{background:white;border:1px solid #1476b8;color:#1476b8;border-radius:20px;padding:9px 12px;font-weight:bold;cursor:pointer}.banner{margin:50px 0;background:#102746;color:white;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:15px}.banner button{background:#f2b544;color:#172437;border:0;padding:13px 18px;border-radius:22px;font-weight:bold;cursor:pointer}footer{background:#0b1b31;color:#d9e2ec;padding:35px 6%;font-size:13px;line-height:1.8}.modal{display:none;position:fixed;inset:0;background:#06172dcc;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.box{background:white;border-radius:16px;padding:24px;max-width:470px;width:100%;position:relative}.box input,.box textarea,.box select{width:100%;padding:12px;border:1px solid #dce4ed;border-radius:9px;margin:6px 0 12px}.box textarea{min-height:70px}.box button.send{width:100%;background:#13834b;color:white;border:0;padding:13px;border-radius:9px;font-weight:bold}.close{position:absolute;right:12px;top:10px;border:0;cursor:pointer}@media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.head{display:block}.banner{display:block}.banner button{margin-top:12px}.hero{padding:65px 22px}}
+</style></head><body>
+<div class="top">✈ Shree Shyam Tours <span>WhatsApp: +91 98340 08850 | +91 98501 58460</span></div>
+<nav class="nav"><a class="logo" href="index.html">✈ Shree Shyam Tours<small>TRAVEL • EXPLORE • EXPERIENCE</small></a><a href="#tours">Explore India</a></nav>
+<section class="hero"><small>DOMESTIC HOLIDAYS • PILGRIMAGE • ADVENTURE</small><h1>India has a journey for everyone.</h1><p>Vaishno Devi, Kedarnath, Char Dham, Jyotirlingas, Kashmir, Kerala, beaches, wildlife and royal heritage — discover India with Shree Shyam Tours.</p><a class="btn" href="#tours">Browse all tour ideas</a></section>
+<main class="wrap" id="tours"><div class="head"><div><small style="color:#1476b8;font-weight:bold;letter-spacing:2px">DISCOVER INDIA</small><h2>Domestic Tour Collection</h2><p>Search, filter and enquire about a customized itinerary.</p></div><b id="count"></b></div>
+<div class="filters"><input id="q" placeholder="Search temple, city or tour..." oninput="draw()"><select id="region" onchange="draw()"><option value="">All regions</option></select><select id="category" onchange="draw()"><option value="">All categories</option></select><select id="duration" onchange="draw()"><option value="">Any duration</option><option value="short">1–4 days</option><option value="mid">5–7 days</option><option value="long">8+ days</option></select></div>
+<div class="layout"><aside class="side"><h3>Tour types</h3><div id="checks"></div><hr><button onclick="resetAll()" style="border:0;background:none;color:#1476b8;font-weight:bold;cursor:pointer">Clear filters ↻</button><p style="font-size:12px;color:#697789">Prices are shared after checking travel dates, transport and hotel category.</p></aside><section class="cards" id="cards"></section></div>
+<div class="banner"><div><h2>Planning a family holiday or yatra?</h2><p>Tell us your travel dates, starting city and group size.</p></div><button onclick="enquire('Custom Domestic Tour')">Request a custom quote →</button></div></main>
+<footer><b>Shree Shyam Tours</b><p>Domestic holidays • Pilgrimage • Group tours • Customized travel</p><p>+91 98340 08850 / +91 98501 58460</p><small>Yatra registration, temple dates, permits, weather and seasonal operations are subject to official rules and availability. Durations are indicative.</small></footer>
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">✕</button><h2>Tour Enquiry</h2><p id="selected"></p><form onsubmit="send(event)">Name<input id="name" required>Mobile<input id="phone" required pattern="[0-9]{10}" maxlength="10">Travel month<input id="month" type="month">Travellers<select id="people"><option>1–2</option><option>3–5</option><option>6–10</option><option>11+</option></select>Starting city / requirements<textarea id="note"></textarea><button class="send">Send enquiry on WhatsApp</button></form></div></div>
+<script>
+  const UNSPLASH_ACCESS_KEY = "TLc2btrHpnw0d_ruAU3ndcgyBt9QAq72u0DHpK75Rrg";
 
-  <header class="navbar" style="flex-wrap: wrap; gap: 12px;">
-    <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
-    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-      <a href="index.html">Home</a>
-      <a href="domestic.html" style="color: #e0a541;">Domestic (32+)</a>
-      <a href="international.html">International</a>
-      <a href="services.html">Tickets & Passport</a>
-      <button type="button" id="domUserBtn" onclick="openDomGate('Custom India Holiday')" class="nav-btn" style="border:none; cursor:pointer;">👤 Login</button>
-    </nav>
-  </header>
+async function fetchUnsplashImages() {
+  // कैश चेक करें ताकि बार-बार रीलोड करने पर API लिमिट खत्म न हो
+  const cached = JSON.parse(localStorage.getItem("tour_images_cache") || "{}");
+  let updated = false;
 
-  <section class="tc-hero">
-    <h1>Incredible India, Handpicked for You</h1>
-    <p>Explore 32+ Domestic Tour Packages, Bhakti Yatras & Customized Family Holidays</p>
-    <div class="tc-search-pill">
-      <input type="text" id="domSearchInp" placeholder="Search Kashmir, Char Dham, Kerala, Rajasthan, Goa..." onkeyup="filterDom()">
-      <button type="button" onclick="filterDom()">Search</button>
-    </div>
-  </section>
+  for (let tour of TOUR_DATA) {
+    const key = tour.name;
+    
+    // अगर इमेज पहले से कैश में है, तो वही इस्तेमाल करें
+    if (cached[key]) {
+      tour.photo = cached[key];
+      continue;
+    }
 
-  <section class="sec-wrap" id="allPackages">
-    <h2 class="sec-title">All India Tour Packages (32 Tours)</h2>
-    <div class="filter-bar">
-      <button type="button" class="filter-btn active" onclick="setCat('all', this)">All India (32)</button>
-      <button type="button" class="filter-btn" onclick="setCat('bhakti', this)">🛕 Bhakti Special</button>
-      <button type="button" class="filter-btn" onclick="setCat('north', this)">🏔️ North India</button>
-      <button type="button" class="filter-btn" onclick="setCat('south', this)">🌴 South India</button>
-      <button type="button" class="filter-btn" onclick="setCat('west', this)">🏰 West & Central</button>
-      <button type="button" class="filter-btn" onclick="setCat('east', this)">🌄 East & North-East</button>
-    </div>
-    <div class="grid" id="domesticGrid"></div>
-  </section>
+    // नहीं तो Unsplash API से नई फोटो लाएं
+    const query = encodeURIComponent(`${tour.name} ${tour.region} India`);
+    try {
+      const response = await fetch(
+        `https://unsplash.com{query}&per_page=1&orientation=landscape&client_id=${UNSPLASH_ACCESS_KEY}`
+      );
+      const data = await response.json();
 
-  <div class="dom-modal" id="domModal">
-    <div class="dom-modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <h3 style="margin:0;" id="domModalTitle">🔐 Login Required to View Info</h3>
-        <span onclick="closeDomModal()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
-      </div>
-      <p style="font-size:0.84rem; color:#475569; margin:0 0 12px;">Selected Package: <strong id="domTourLabel"></strong></p>
+      if (data.results && data.results.length > 0) {
+        tour.photo = data.results[0].urls.regular;
+        cached[key] = tour.photo;
+        updated = true;
+      }
+    } catch (error) {
+      console.error("Unsplash error for", tour.name, error);
+    }
+  }
 
-      <form id="domStep1" onsubmit="domCheckCap(event)">
-        <label style="font-size:0.82rem; font-weight:600;">Full Name *</label>
-        <input type="text" id="domName" placeholder="Enter your full name" required>
-        <label style="font-size:0.82rem; font-weight:600;">Email ID or Mobile Number *</label>
-        <input type="text" id="domContact" placeholder="e.g., name@gmail.com or 9876543210" required>
-        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:10px;">
-          <div>
-            <label style="font-size:0.82rem; font-weight:600;">City Name *</label>
-            <input type="text" id="domCity" placeholder="e.g., Jalgaon" required>
-          </div>
-          <div>
-            <label style="font-size:0.82rem; font-weight:600;">Zip / PIN Code *</label>
-            <input type="text" id="domZip" placeholder="e.g., 425001" maxlength="6" required>
-          </div>
-        </div>
-        <label style="font-size:0.82rem; font-weight:600;">Enter Number Captcha *</label>
-        <div class="cap-row">
-          <div class="cap-code" id="domCapText">63819</div>
-          <button type="button" onclick="domNewCap()" style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer;">↻</button>
-          <input type="text" id="domCapInp" placeholder="Type numbers" maxlength="5" style="margin:0;" required>
-        </div>
-        <p id="domErr1" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
-        <button type="submit" class="cta-full">Verify Captcha & Get OTP →</button>
-      </form>
+  if (updated) {
+    localStorage.setItem("tour_images_cache", JSON.stringify(cached));
+  }
+  
+  draw(); // नई इमेज के साथ कार्ड्स अपडेट करें
+}
 
-      <form id="domStep2" onsubmit="domCheckOtp(event)" style="display:none;">
-        <div style="background:#fffbeb; border:1px solid #f59e0b; padding:10px; border-radius:8px; font-size:0.85rem; margin-bottom:12px;">
-          OTP sent to <strong id="domContactShow"></strong><br>
-          Your Verification OTP: <strong id="domOtpShow" style="color:#15803d;"></strong>
-        </div>
-        <label style="font-size:0.82rem; font-weight:600;">Enter 6-Digit OTP *</label>
-        <input type="text" id="domOtpInp" placeholder="Enter 6-digit OTP" maxlength="6" required>
-        <p id="domErr2" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
-        <button type="submit" class="cta-full">Verify OTP & Unlock Details ✓</button>
-      </form>
-
-      <div id="domStep3" style="display:none;">
-        <div style="border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; margin-bottom:14px; font-size:0.84rem;">
-          <div style="background:#10233f; color:#e0a541; padding:10px 14px; font-weight:700;">
-            📩 Account & Tour Inquiry Receipt (Shree Shyam Tours)
-          </div>
-          <div style="padding:12px 14px; background:#f8fafc; line-height:1.65;">
-            <div><strong>Account ID:</strong> <span id="dRecAcc" style="color:#e2672b; font-weight:700;"></span></div>
-            <div><strong>Full Name:</strong> <span id="dRecName"></span></div>
-            <div><strong>Email / Mobile:</strong> <span id="dRecContact"></span></div>
-            <div><strong>City & Zip Code:</strong> <span id="dRecLoc"></span></div>
-            <div><strong>Selected Package:</strong> <span id="dRecTour"></span></div>
-            <div style="margin-top:6px; color:#15803d; font-weight:600;">✔ Verified via OTP • Full Itinerary & Booking Unlocked</div>
-          </div>
-        </div>
-        <button type="button" class="cta-full" onclick="domProceedBooking()">Proceed to Complete Booking Details →</button>
-      </div>
-    </div>
-  </div>
-
-  <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian Heritage</footer>
-
-  <button type="button" class="ai-btn" onclick="toggleChat(event)">✦ AI Guide</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head">
-      <span>✦ Shree Shyam AI Guide</span>
-      <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
-    </div>
-    <div class="chat-msgs" id="chatMsgs">
-      <div class="msg-bot">Namaste! Click Login on any tour package to unlock full itinerary & booking!</div>
-    </div>
-    <div class="chat-input">
-      <input type="text" id="userInp" placeholder="Ask about India tours...">
-      <button type="button" onclick="sendMsg()">Send</button>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-  <script>
-    const UNSPLASH_DOM_KEY = "TLc2btrHpnw0d_ruAU3ndcgyBt9QAq72u0DHpK75Rrg";
-
-    async function getDomPhoto(placeTitle) {
-      const clean = placeTitle.replace(/yatra|darshan|tour|circuit|package/gi, "").trim();
-      const cacheKey = "sst_v4_" + clean.toLowerCase();
-      const saved = localStorage.getItem(cacheKey);
-      if (saved) return saved;
-
-      try {
-        const apiUrl = ["https:/", "https://unsplash.com", "search", "photos"].join("/") +
+// पेज लोड होते ही चलाएं
+fetchUnsplashImages();
+const TOUR_DATA = [{"name": "Vaishno Devi Yatra", "region": "Jammu & Kashmir", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Katra • Bhawan • Bhairon Temple", "photo": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=82"}, {"name": "Kedarnath Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Haridwar • Guptkashi • Gaurikund • Kedarnath", "photo": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=82"}, {"name": "Badrinath Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "4 Days / 3 Nights", "route": "Rishikesh • Joshimath • Badrinath • Mana", "photo": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=82"}, {"name": "Do Dham Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "6 Days / 5 Nights", "route": "Kedarnath • Badrinath", "photo": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=82"}, {"name": "Char Dham Yatra", "region": "Uttarakhand", "category": "Pilgrimage", "duration": "11 Days / 10 Nights", "route": "Yamunotri • Gangotri • Kedarnath • Badrinath", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Amarnath Yatra", "region": "Jammu & Kashmir", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Srinagar • Baltal / Pahalgam • Amarnath", "photo": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=82"}, {"name": "Shirdi Sai Baba Darshan", "region": "Maharashtra", "category": "Pilgrimage", "duration": "2 Days / 1 Night", "route": "Shirdi • Shani Shingnapur", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Trimbakeshwar & Nashik Darshan", "region": "Maharashtra", "category": "Pilgrimage", "duration": "2 Days / 1 Night", "route": "Trimbakeshwar • Panchavati • Sula area", "photo": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=82"}, {"name": "Maharashtra Jyotirlinga Circuit", "region": "Maharashtra", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Bhimashankar • Trimbakeshwar • Grishneshwar", "photo": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=82"}, {"name": "Ujjain Mahakaleshwar & Omkareshwar", "region": "Madhya Pradesh", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Ujjain • Maheshwar • Omkareshwar", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Somnath & Dwarka Yatra", "region": "Gujarat", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Dwarka • Bet Dwarka • Nageshwar • Somnath", "photo": "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=82"}, {"name": "Kashi Vishwanath & Ayodhya", "region": "Uttar Pradesh", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Varanasi • Sarnath • Ayodhya", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Jagannath Puri & Konark", "region": "Odisha", "category": "Pilgrimage", "duration": "4 Days / 3 Nights", "route": "Puri • Jagannath Temple • Konark • Chilika", "photo": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=900&q=82"}, {"name": "Tirupati Balaji Darshan", "region": "Andhra Pradesh", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Tirupati • Tirumala • Padmavathi Temple", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Rameswaram & Madurai", "region": "Tamil Nadu", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Madurai • Rameswaram • Dhanushkodi", "photo": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=82"}, {"name": "Ashtavinayak Yatra", "region": "Maharashtra", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Morgaon • Siddhatek • Pali • Mahad • Theur • Lenyadri • Ozar • Ranjangaon", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Golden Temple & Amritsar", "region": "Punjab", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Golden Temple • Jallianwala Bagh • Wagah Border", "photo": "https://images.unsplash.com/photo-1588096344356-9b6c2d4c2d4c?auto=format&fit=crop&w=900&q=82"}, {"name": "Shakti Peeth Himachal Circuit", "region": "Himachal Pradesh", "category": "Pilgrimage", "duration": "5 Days / 4 Nights", "route": "Naina Devi • Chintpurni • Jwalamukhi • Kangra • Chamunda", "photo": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=82"}, {"name": "Kashmir Valley Holiday", "region": "Jammu & Kashmir", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Srinagar • Gulmarg • Pahalgam • Sonamarg", "photo": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=82"}, {"name": "Shimla Manali Escape", "region": "Himachal Pradesh", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Shimla • Kufri • Manali • Solang Valley", "photo": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=82"}, {"name": "Dharamshala Dalhousie Khajjiar", "region": "Himachal Pradesh", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Dharamshala • McLeodganj • Dalhousie • Khajjiar", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Nainital & Jim Corbett", "region": "Uttarakhand", "category": "Nature", "duration": "5 Days / 4 Nights", "route": "Nainital • Bhimtal • Jim Corbett", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Rishikesh Haridwar Mussoorie", "region": "Uttarakhand", "category": "Nature", "duration": "5 Days / 4 Nights", "route": "Haridwar • Rishikesh • Mussoorie", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Leh Ladakh Adventure", "region": "Ladakh", "category": "Adventure", "duration": "7 Days / 6 Nights", "route": "Leh • Nubra • Pangong • Magnetic Hill", "photo": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=82"}, {"name": "Spiti Valley Road Trip", "region": "Himachal Pradesh", "category": "Adventure", "duration": "8 Days / 7 Nights", "route": "Shimla • Kalpa • Kaza • Key Monastery", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Goa Beach Holiday", "region": "Goa", "category": "Beach", "duration": "4 Days / 3 Nights", "route": "North Goa • South Goa • Beaches", "photo": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=82"}, {"name": "Andaman Island Escape", "region": "Andaman & Nicobar", "category": "Beach", "duration": "6 Days / 5 Nights", "route": "Port Blair • Havelock • Neil Island", "photo": "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=82"}, {"name": "Lakshadweep Island Holiday", "region": "Lakshadweep", "category": "Beach", "duration": "5 Days / 4 Nights", "route": "Agatti • Bangaram • Kavaratti (subject to permits)", "photo": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82"}, {"name": "Kerala Backwaters & Hills", "region": "Kerala", "category": "Nature", "duration": "6 Days / 5 Nights", "route": "Kochi • Munnar • Thekkady • Alleppey", "photo": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=82"}, {"name": "Ooty Kodaikanal & Coonoor", "region": "Tamil Nadu", "category": "Mountains", "duration": "6 Days / 5 Nights", "route": "Ooty • Coonoor • Kodaikanal", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Mysore Coorg & Wayanad", "region": "Karnataka", "category": "Nature", "duration": "6 Days / 5 Nights", "route": "Mysore • Coorg • Wayanad", "photo": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=82"}, {"name": "Hampi Badami & Heritage", "region": "Karnataka", "category": "Heritage", "duration": "5 Days / 4 Nights", "route": "Hampi • Aihole • Pattadakal • Badami", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Rajasthan Royal Circuit", "region": "Rajasthan", "category": "Heritage", "duration": "7 Days / 6 Nights", "route": "Jaipur • Jodhpur • Jaisalmer • Udaipur", "photo": "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=82"}, {"name": "Golden Triangle India", "region": "Delhi / Agra / Jaipur", "category": "Heritage", "duration": "6 Days / 5 Nights", "route": "Delhi • Agra • Fatehpur Sikri • Jaipur", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Rann of Kutch & Gujarat", "region": "Gujarat", "category": "Heritage", "duration": "6 Days / 5 Nights", "route": "Ahmedabad • Bhuj • White Rann • Mandvi", "photo": "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=82"}, {"name": "Sikkim Gangtok & Darjeeling", "region": "Sikkim / West Bengal", "category": "Mountains", "duration": "7 Days / 6 Nights", "route": "Gangtok • Tsomgo • Pelling • Darjeeling", "photo": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=82"}, {"name": "Meghalaya & Assam Explorer", "region": "North East India", "category": "Nature", "duration": "7 Days / 6 Nights", "route": "Guwahati • Shillong • Cherrapunji • Dawki", "photo": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=82"}, {"name": "Arunachal Tawang Explorer", "region": "Arunachal Pradesh", "category": "Adventure", "duration": "7 Days / 6 Nights", "route": "Tezpur • Dirang • Tawang • Bomdila", "photo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"}, {"name": "Puri Konark Chilika Holiday", "region": "Odisha", "category": "Beach", "duration": "4 Days / 3 Nights", "route": "Bhubaneswar • Puri • Konark • Chilika", "photo": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=900&q=82"}, {"name": "Kolkata & Sundarbans", "region": "West Bengal", "category": "Nature", "duration": "4 Days / 3 Nights", "route": "Kolkata • Sundarbans", "photo": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=82"}, {"name": "Mumbai Lonavala Mahabaleshwar", "region": "Maharashtra", "category": "Nature", "duration": "5 Days / 4 Nights", "route": "Mumbai • Lonavala • Khandala • Mahabaleshwar", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Ajanta Ellora & Chhatrapati Sambhajinagar", "region": "Maharashtra", "category": "Heritage", "duration": "3 Days / 2 Nights", "route": "Ellora • Grishneshwar • Ajanta • Bibi Ka Maqbara", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Tadoba Wildlife Safari", "region": "Maharashtra", "category": "Wildlife", "duration": "3 Days / 2 Nights", "route": "Chandrapur • Tadoba Tiger Reserve", "photo": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=82"}, {"name": "Statue of Unity & Kevadia", "region": "Gujarat", "category": "Family", "duration": "3 Days / 2 Nights", "route": "Kevadia • Statue of Unity • Valley of Flowers", "photo": "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=82"}, {"name": "Madhya Pradesh Heritage & Wildlife", "region": "Madhya Pradesh", "category": "Heritage", "duration": "6 Days / 5 Nights", "route": "Bhopal • Sanchi • Khajuraho • Orchha", "photo": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=82"}, {"name": "Hyderabad & Ramoji Film City", "region": "Telangana", "category": "Family", "duration": "3 Days / 2 Nights", "route": "Hyderabad • Charminar • Golconda • Ramoji", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Kanyakumari & South Coast", "region": "Tamil Nadu / Kerala", "category": "Beach", "duration": "5 Days / 4 Nights", "route": "Madurai • Kanyakumari • Kovalam • Trivandrum", "photo": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82"}, {"name": "Bodh Gaya Buddhist Circuit", "region": "Bihar / Uttar Pradesh", "category": "Pilgrimage", "duration": "6 Days / 5 Nights", "route": "Bodh Gaya • Rajgir • Nalanda • Varanasi", "photo": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=900&q=82"}, {"name": "Nashik Shirdi Shani Shingnapur", "region": "Maharashtra", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Nashik • Trimbakeshwar • Shirdi • Shani Shingnapur", "photo": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82"}, {"name": "Baidyanath Dham Deoghar Yatra", "region": "Jharkhand", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Deoghar • Baba Baidyanath Dham • Basukinath", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}, {"name": "Mallikarjuna Jyotirlinga Srisailam", "region": "Andhra Pradesh", "category": "Pilgrimage", "duration": "3 Days / 2 Nights", "route": "Hyderabad • Srisailam • Mallikarjuna Temple", "photo": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=82"}];
+const $=id=>document.getElementById(id), cats=[...new Set(TOUR_DATA.map(t=>t.category))],regs=[...new Set(TOUR_DATA.map(t=>t.region))];let selected="";
+$("region").innerHTML+=regs.sort().map(x=>`<option>${x}</option>`).join("");$("category").innerHTML+=cats.sort().map(x=>`<option>${x}</option>`).join("");$("checks").innerHTML=cats.map(x=>`<label><input type="checkbox" value="${x}" onchange="draw()"> ${x}</label>`).join("");
+function draw(){let q=$("q").value.toLowerCase(),r=$("region").value,c=$("category").value,d=$("duration").value,checks=[...document.querySelectorAll("#checks input:checked")].map(x=>x.value);let a=TOUR_DATA.filter(t=>(!q||(t.name+" "+t.route+" "+t.region).toLowerCase().includes(q))&&(!r||t.region===r)&&(!c||t.category===c)&&(!checks.length||checks.includes(t.category))&&(!d||(d==="short"&&parseInt(t.duration)<=4)||(d==="mid"&&parseInt(t.duration)>=5&&parseInt(t.duration)<=7)||(d==="long"&&parseInt(t.duration)>=8)));$("count").textContent=a.length+" tour ideas";$("cards").innerHTML=a.length?a.map(t=>`<article class="card"><img loading="lazy" src="${t.photo}" alt="${t.name}"><div class="body"><span class="tag">${t.category}</span><h3>${t.name}</h3><div class="route">📍 ${t.route}</div><div class="meta">🗓 ${t.duration} • Customizable</div><div class="foot"><span>Package price<b>On Request</b></span><button onclick="enquire('${t.name.replace(/'/g,"\\'")}')">Enquire</button></div></div></article>`).join(""):"<p>No matching tours. Clear filters or request a custom trip.</p>"}
+function resetAll(){$("q").value=$("region").value=$("category").value=$("duration").value="";document.querySelectorAll("#checks input").forEach(x=>x.checked=false);draw()}
+function enquire(n){selected=n;$("selected").textContent="Selected: "+n;$("modal").classList.add("show")}function closeModal(){$("modal").classList.remove("show")}
+function send(e){e.preventDefault();let m=`Hello Shree Shyam Tours. Tour: ${selected}\nName: ${$("name").value}\nMobile: ${$("phone").value}\nMonth: ${$("month").value||"Flexible"}\nTravellers: ${$("people").value}\nStarting city / notes: ${$("note").value}`;window.open("https://wa.me/919834008850?text="+encodeURIComponent(m),"_blank","noopener")}draw();</script></body></html>
