@@ -254,9 +254,11 @@
       card.onclick = () => openSpgGate(c[0]);
       card.innerHTML =
         '<div class="country-card">' +
-          '<img class="bg-pic" src="' + pics[i % pics.length] + '" alt="' + c[0] + '" loading="lazy">' +
+         '<img class="bg-pic" src="https://loremflickr.com' + encodeURIComponent(c[0]) + ',travel?lock=' + (i + 1) + '" alt="' + c[0] + '" loading="lazy">' +
+
           '<div class="card-overlay">' +
-            '<img class="flag-circle" src="https://flagcdn.com' + c[1] + '.png" alt="' + c[0] + '">' +
+           '<img class="flag-circle" src="https://flagcdn.com' + c[1] + '.png" alt="' + c[0] + '">' +
+
             '<h3 class="country-title">' + c[0] + '</h3>' +
             '<div class="meta-3col">' +
               '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
