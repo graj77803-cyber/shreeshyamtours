@@ -3,181 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shyam Global Holidays — International Tour Packages</title>
+  <title>SkyPort Global — 50+ International Destinations & Visas</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .global-nav { background: #091526; border-bottom: 2px solid #00c2cb; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .global-logo { font-size: 1.35rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: 0.5px; }
-    .global-logo span { color: #00c2cb; }
-    .global-logo small { display: block; font-size: 0.68rem; color: #a8b8d0; font-weight: 400; }
-    .global-hero { background: linear-gradient(135deg, #091526, #0f2942); color: #fff; text-align: center; padding: 52px 20px; border-bottom: 3px solid #00c2cb; }
-    .global-hero h1 { color: #00c2cb; margin-bottom: 8px; font-size: 2rem; }
-    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 25px auto; max-width: 900px; padding: 0 15px; }
-    .filter-btn { background: #091526; color: #fff; border: 1px solid #00c2cb; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.2s; }
-    .filter-btn.active, .filter-btn:hover { background: #00c2cb; color: #091526; }
-    .visa-tag { display: inline-block; background: #0d6efd; color: #fff; font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; margin-bottom: 6px; }
-    .card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    body { background: #ffffff !important; color: #111827 !important; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
+    .spg-header { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 100; }
+    .spg-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .spg-brand-text { font-size: 1.4rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+    .spg-brand-text span { color: #2563eb; }
+    .spg-tag { font-size: 0.65rem; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px; }
+    
+    .atlys-pill-bar { display: flex; align-items: center; background: #fff; border: 1px solid #d1d5db; border-radius: 999px; padding: 6px 8px 6px 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); gap: 14px; flex-wrap: wrap; }
+    .pill-item { display: flex; flex-direction: column; border-right: 1px solid #e5e7eb; padding-right: 14px; }
+    .pill-item:last-of-type { border-right: none; }
+    .pill-item label { font-size: 0.7rem; color: #6b7280; font-weight: 600; }
+    .pill-item input, .pill-item select { border: none; outline: none; font-size: 0.85rem; font-weight: 600; color: #111827; background: transparent; cursor: pointer; }
+    .pill-search-btn { width: 36px; height: 36px; border-radius: 50%; background: #111827; color: #fff; border: none; cursor: pointer; font-size: 0.95rem; }
+
+    .top-links { display: flex; align-items: center; gap: 16px; }
+    .top-links a { text-decoration: none; color: #374151; font-size: 0.88rem; font-weight: 600; }
+    .user-chip { background: #f3f4f6; border: 1px solid #d1d5db; padding: 6px 14px; border-radius: 20px; font-size: 0.84rem; font-weight: 600; cursor: pointer; color: #111827; }
+
+    .atlys-grid { max-width: 1320px; margin: 28px auto 60px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+    .country-wrap { cursor: pointer; transition: transform 0.2s ease; }
+    .country-wrap:hover { transform: translateY(-4px); }
+    .country-card { position: relative; height: 325px; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,0.12); background: linear-gradient(135deg, #1e3a8a, #0f172a); }
+    .country-card img.bg-pic { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .country-wrap:hover .country-card img.bg-pic { transform: scale(1.06); }
+    .card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,15,28,0.96) 18%, rgba(10,15,28,0.32) 55%, rgba(0,0,0,0.05) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 16px; color: #fff; text-align: center; }
+    .flag-circle { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin: 0 auto 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+    .country-title { font-family: Georgia, serif; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin: 0 0 12px; color: #fff; }
+    
+    .meta-3col { display: grid; grid-template-columns: 1fr 1fr 1.15fr; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 10px; font-size: 0.68rem; text-align: center; }
+    .meta-3col span { display: block; color: #9ca3af; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px; }
+    .meta-3col strong { color: #fff; font-weight: 700; font-size: 0.72rem; }
+    .login-lock-pill { background: rgba(37, 99, 235, 0.95); color: #fff !important; padding: 2px 7px; border-radius: 6px; display: inline-block; font-size: 0.66rem !important; }
+
+    .docs-drawer { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.3s ease; text-align: left; border-top: 1px solid rgba(255,255,255,0.15); }
+    .country-wrap:hover .docs-drawer { max-height: 65px; opacity: 1; margin-top: 10px; padding-top: 8px; }
+    .docs-drawer small { display: block; color: #9ca3af; font-size: 0.6rem; text-transform: uppercase; }
+    .docs-drawer div { color: #fff; font-size: 0.74rem; font-weight: 600; }
+
+    .below-card-info { padding: 10px 4px 0; font-size: 0.8rem; color: #4b5563; }
+    .below-card-info strong { display: block; color: #111827; font-size: 0.85rem; margin-top: 2px; }
+
+    .spg-modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .spg-modal-box { background: #fff; color: #111827; max-width: 410px; width: 100%; border-radius: 18px; padding: 26px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .spg-modal-box input { width: 100%; padding: 11px 12px; margin: 5px 0 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 0.94rem; box-sizing: border-box; }
+    .cap-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+    .cap-code { background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 1.3rem; font-weight: 800; letter-spacing: 4px; padding: 8px 14px; border-radius: 10px; user-select: none; }
+    .spg-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    .otp-box { background: #eff6ff; border: 1px solid #93c5fd; padding: 10px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 12px; color: #1e3a8a; }
+    .spg-footer { background: #f9fafb; border-top: 1px solid #e5e7eb; color: #4b5563; text-align: center; padding: 24px; font-size: 0.85rem; }
   </style>
 </head>
 <body>
 
-  <header class="global-nav">
-    <a href="international.html" class="global-logo">
-      ✈ Shyam <span>Global Holidays</span>
-      <small>International Division • Shree Shyam Tours</small>
+  <header class="spg-header">
+    <a href="international.html" class="spg-brand">
+      <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="21" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <ellipse cx="24" cy="24" rx="10" ry="21" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path d="M14 29L34 17L28 31L23 26L14 29Z" fill="#0f172a"/>
+      </svg>
+      <div>
+        <div class="spg-brand-text">SkyPort <span>Global</span></div>
+        <div class="spg-tag">50+ Destinations • Visas On Time</div>
+      </div>
     </a>
-    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-      <a href="index.html">🇮🇳 Domestic (Shree Shyam)</a>
-      <a href="international.html" style="color: #00c2cb;">International Trips</a>
-      <a href="services.html">Global Visa & Flights</a>
-      <a href="booking.html" class="nav-btn" style="background:#00c2cb; color:#091526;">Plan Foreign Trip</a>
-    </nav>
+
+    <div class="atlys-pill-bar">
+      <div class="pill-item">
+        <label>Destination (50 Countries)</label>
+        <input type="text" id="countrySearch" placeholder="Search UAE, Thailand, USA..." onkeyup="filterCountries()">
+      </div>
+      <div class="pill-item">
+        <label>Visa / Entry Type</label>
+        <select id="visaTypeFilter" onchange="filterCountries()">
+          <option value="all">All Visa Types</option>
+          <option value="VISA-FREE">No Visa Required</option>
+          <option value="E-VISA">E-Visa</option>
+          <option value="STICKER">Sticker Visa</option>
+        </select>
+      </div>
+      <div class="pill-item">
+        <label>Documents</label>
+        <select id="docFilter" onchange="filterCountries()">
+          <option value="all">Any Documents</option>
+          <option value="Passport">Passport</option>
+          <option value="Photo">Photo & Passport</option>
+          <option value="Bank">Bank Statement / ITR</option>
+        </select>
+      </div>
+      <button type="button" class="pill-search-btn" onclick="filterCountries()">🔍</button>
+    </div>
+
+    <div class="top-links">
+      <a href="index.html">🇮🇳 India Tours</a>
+      <button type="button" class="user-chip" id="headerAccountBtn" onclick="openSpgGate('International Holiday / Visa')">👤 Login</button>
+    </div>
   </header>
 
-  <section class="global-hero">
-    <h1>Curated International Escapes</h1>
-    <p>Luxury Resorts • Visa-Free Destinations • Flights, Transfers & Global Concierge</p>
-  </section>
+  <main class="atlys-grid" id="countriesGrid"></main>
 
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterIntl('all', this)">All World</button>
-    <button class="filter-btn" onclick="filterIntl('asia', this)">🌏 South East Asia</button>
-    <button class="filter-btn" onclick="filterIntl('island', this)">🏝️ Island Resorts</button>
-    <button class="filter-btn" onclick="filterIntl('middleeast', this)">🏙️ Middle East</button>
-    <button class="filter-btn" onclick="filterIntl('europe', this)">🏔️ Europe</button>
-  </div>
-
-  <section style="max-width: 1200px; margin: 0 auto 50px; padding: 0 20px;">
-    <div class="grid" id="intlGrid">
-
-      <div class="card" data-cat="asia" data-name="thailand bangkok pattaya phuket">
-        <img src="https://wikimedia.org" alt="Thailand">
-        <div class="card-body">
-          <span class="visa-tag">✓ Visa-Free Entry</span>
-          <span class="badge">4N / 5D</span>
-          <h3>Thailand: Bangkok & Pattaya</h3>
-          <div class="loc">Coral Island • Grand Palace • Safari World</div>
-          <p>Vibrant nightlife, golden temples, speedboat island tours, and luxury stays.</p>
-          <div class="card-footer">
-            <span>Visa Assistance</span>
-            <a href="details.html?place=Thailand">Explore Package</a>
-          </div>
-        </div>
+  <div class="spg-modal" id="spgModal">
+    <div class="spg-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0;">🔐 Login to View & Book</h3>
+        <span onclick="closeSpgModal()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
       </div>
+      <p style="font-size:0.85rem; color:#4b5563; margin-bottom:12px;">Destination: <strong id="spgDestLabel"></strong></p>
 
-      <div class="card" data-cat="middleeast" data-name="dubai abu dhabi uae">
-        <img src="https://wikimedia.org" alt="Dubai">
-        <div class="card-body">
-          <span class="visa-tag">✈ Express E-Visa</span>
-          <span class="badge">4N / 5D</span>
-          <h3>Dubai & Abu Dhabi Luxury</h3>
-          <div class="loc">Burj Khalifa • Desert Safari • Marina Cruise</div>
-          <p>Iconic skyscrapers, thrilling desert dune bashing, and Sheikh Zayed Grand Mosque.</p>
-          <div class="card-footer">
-            <span>Visa Included</span>
-            <a href="details.html?place=Dubai">Explore Package</a>
-          </div>
+      <form id="spgStep1" onsubmit="spgVerifyCaptcha(event)">
+        <label style="font-size:0.83rem; font-weight:600;">Full Name *</label>
+        <input type="text" id="spgName" placeholder="Enter your full name" required>
+        <label style="font-size:0.83rem; font-weight:600;">Mobile Number *</label>
+        <input type="tel" id="spgPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+        <label style="font-size:0.83rem; font-weight:600;">Enter Number Captcha *</label>
+        <div class="cap-row">
+          <div class="cap-code" id="spgCapDisplay">74920</div>
+          <button type="button" onclick="spgGenCap()" style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer;">↻</button>
+          <input type="text" id="spgCapInput" placeholder="Numbers" maxlength="5" style="margin:0;" required>
         </div>
-      </div>
+        <p id="spgErr1" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+        <button type="submit" class="spg-btn">Verify Captcha & Send OTP →</button>
+      </form>
 
-      <div class="card" data-cat="island asia" data-name="bali indonesia kuta ubud">
-        <img src="https://wikimedia.org" alt="Bali">
-        <div class="card-body">
-          <span class="visa-tag">✓ Visa on Arrival</span>
-          <span class="badge">5N / 6D</span>
-          <h3>Bali Tropical Island Escape</h3>
-          <div class="loc">Kuta • Ubud Rice Terraces • Nusa Penida</div>
-          <p>Private pool villas, scenic waterfalls, ocean temples, and romantic sunsets.</p>
-          <div class="card-footer">
-            <span>Honeymoon & Family</span>
-            <a href="details.html?place=Bali">Explore Package</a>
-          </div>
+      <form id="spgStep2" onsubmit="spgVerifyOtp(event)" style="display:none;">
+        <div class="otp-box">
+          OTP sent to <strong id="spgShowPhone"></strong><br>
+          Your Verification OTP: <strong id="spgDemoOtp"></strong>
         </div>
-      </div>
-
-      <div class="card" data-cat="island" data-name="maldives resort water villa">
-        <img src="https://wikimedia.org" alt="Maldives">
-        <div class="card-body">
-          <span class="visa-tag">✓ Free Visa on Arrival</span>
-          <span class="badge">3N / 4D</span>
-          <h3>Maldives Water Villa Bliss</h3>
-          <div class="loc">Male • Private Island Resort • Speedboat</div>
-          <p>Crystal-clear turquoise lagoons, overwater villas, snorkeling, and candlelit dining.</p>
-          <div class="card-footer">
-            <span>All-Inclusive Option</span>
-            <a href="details.html?place=Maldives">Explore Package</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" data-cat="asia" data-name="singapore malaysia sentosa">
-        <img src="https://wikimedia.org" alt="Singapore">
-        <div class="card-body">
-          <span class="visa-tag">✈ E-Visa Support</span>
-          <span class="badge">5N / 6D</span>
-          <h3>Singapore & Sentosa Explorer</h3>
-          <div class="loc">Marina Bay • Gardens by the Bay • Universal Studios</div>
-          <p>Futuristic skyline, night safari, and world-class theme parks for families.</p>
-          <div class="card-footer">
-            <span>Family Favorite</span>
-            <a href="details.html?place=Singapore">Explore Package</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" data-cat="europe" data-name="europe switzerland paris italy">
-        <img src="https://wikimedia.org" alt="Europe">
-        <div class="card-body">
-          <span class="visa-tag">🛂 Schengen Visa Help</span>
-          <span class="badge">8N / 9D</span>
-          <h3>Switzerland & Paris Grand Tour</h3>
-          <div class="loc">Paris • Eiffel Tower • Zurich • Mt. Titlis</div>
-          <p>Romantic European boulevards, snow-capped Swiss Alps, and scenic Eurostar trains.</p>
-          <div class="card-footer">
-            <span>Custom & Group</span>
-            <a href="details.html?place=Europe">Explore Package</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer>© 2026 Shyam Global Holidays • International Wing of Shree Shyam Tours</footer>
-
-  <button type="button" class="ai-btn" onclick="toggleChat(event)">✦ Global AI Guide</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head">
-      <span>✦ Shyam Global AI Concierge</span>
-      <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
-    </div>
-    <div class="chat-msgs" id="chatMsgs">
-      <div class="msg-bot">Welcome to Shyam Global Holidays! Ask me about Thailand, Dubai, Bali, Maldives, Europe, or Visas!</div>
-    </div>
-    <div class="chat-input">
-      <input type="text" id="userInp" placeholder="Ask about international trips...">
-      <button type="button" onclick="sendMsg()">Send</button>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-  <script>
-    function filterIntl(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.querySelectorAll('#intlGrid .card').forEach(card => {
-        const categories = card.getAttribute('data-cat');
-        card.style.display = (cat === 'all' || categories.includes(cat)) ? '' : 'none';
-      });
-    }
-    const params = new URLSearchParams(window.location.search);
-    const searchQ = params.get('search');
-    if (searchQ) {
-      document.querySelectorAll('#intlGrid .card').forEach(card => {
-        const name = card.getAttribute('data-name');
-        card.style.display = name.includes(searchQ) ? '' : 'none';
-      });
-    }
-  </script>
-</body>
-</html>
+        <label style="font-size:0.83rem; font-weight:600;">Enter 6-Digit OTP *</label>
+        <input type="text" id="spgOtpInput" placeholder="6-digit OTP" maxlength="6" required>
