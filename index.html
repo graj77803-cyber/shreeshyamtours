@@ -21,15 +21,38 @@
 
 <body>
 
-  <header class="navbar">
+  <header class="navbar" style="flex-wrap: wrap; gap: 12px;">
     <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
-    <nav class="nav-links">
+
+    <!-- Smart Destination Search Bar -->
+    <form onsubmit="handleHeaderSearch(event)" style="display: flex; align-items: center; background: rgba(255,255,255,0.12); border: 1px solid rgba(224,165,65,0.45); border-radius: 25px; padding: 4px 12px; flex: 1; max-width: 340px; min-width: 220px;">
+      <input type="text" id="globalSearchInput" placeholder="Search Manali, Bali, Dubai, Train..." style="background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 0.88rem; padding: 4px;">
+      <button type="submit" style="background: #e0a541; color: #10233f; border: none; border-radius: 18px; padding: 5px 12px; font-weight: 600; cursor: pointer; font-size: 0.82rem;">Search</button>
+    </form>
+
+    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
       <a href="index.html">Home</a>
-      <a href="explore.html">Explore</a>
-      <a href="details.html">Details</a>
+      <a href="domestic.html">Domestic</a>
+      <a href="international.html">International</a>
+      <a href="services.html">Tickets & Passport</a>
       <a href="booking.html" class="nav-btn">Book Tour</a>
     </nav>
   </header>
+
+  <script>
+    function handleHeaderSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('globalSearchInput').value.trim().toLowerCase();
+      if (!q) return;
+      if (q.includes('train') || q.includes('bus') || q.includes('flight') || q.includes('passport') || q.includes('visa') || q.includes('ticket')) {
+        window.location.href = 'services.html';
+      } else if (q.includes('thailand') || q.includes('bali') || q.includes('dubai') || q.includes('maldives') || q.includes('singapore') || q.includes('europe') || q.includes('vietnam')) {
+        window.location.href = 'international.html?search=' + encodeURIComponent(q);
+      } else {
+        window.location.href = 'domestic.html?search=' + encodeURIComponent(q);
+      }
+    }
+  </script>
 
   <section class="hero">
     <div class="eyebrow">PADHARO MHARE DESH • ROYAL EXPEDITIONS</div>
