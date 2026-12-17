@@ -134,3 +134,175 @@
         <div class="cap-row">
           <div class="cap-code" id="spgCapDisplay">74920</div>
           <button type="button" onclick="spgGenCap()" style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer;">↻</button>
+
+                    <input type="text" id="spgCapInput" placeholder="Type numbers" maxlength="5" style="margin:0;" required>
+        </div>
+
+        <p id="spgErr1" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+        <button type="submit" class="spg-btn">Verify Captcha & Send OTP →</button>
+      </form>
+
+      <form id="spgStep2" onsubmit="spgVerifyOtp(event)" style="display:none;">
+        <div class="otp-box">
+          OTP sent to <strong id="spgShowContact"></strong><br>
+          Your Verification OTP: <strong id="spgDemoOtp"></strong>
+        </div>
+        <label style="font-size:0.82rem; font-weight:600;">Enter 6-Digit OTP *</label>
+        <input type="text" id="spgOtpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
+        <p id="spgErr2" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+        <button type="submit" class="spg-btn">Verify OTP & Unlock Details ✓</button>
+      </form>
+
+      <div id="spgStep3" style="display:none;">
+        <div style="border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; margin-bottom:14px; font-size:0.84rem;">
+          <div style="background:#0f172a; color:#fff; padding:10px 14px; font-weight:700;">
+            📩 Account & Inquiry Receipt (SkyPort Global)
+          </div>
+          <div style="padding:12px 14px; background:#f8fafc; line-height:1.65;">
+            <div><strong>Account ID:</strong> <span id="recAccId" style="color:#2563eb; font-weight:700;"></span></div>
+            <div><strong>Full Name:</strong> <span id="recName"></span></div>
+            <div><strong>Email / Mobile:</strong> <span id="recContact"></span></div>
+            <div><strong>City & Zip Code:</strong> <span id="recLocation"></span></div>
+            <div><strong>Destination:</strong> <span id="recDest"></span></div>
+            <div style="margin-top:6px; color:#15803d; font-weight:600;">✔ Verified via OTP • Full Package & Visa Info Unlocked</div>
+          </div>
+        </div>
+        <button type="button" class="spg-btn" onclick="spgGoBooking()">Continue to Complete Booking Details →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="spg-footer">
+    © 2026 <strong>SkyPort Global</strong> • 50+ International Destinations & Visas (A Division of Shree Shyam Tours)
+  </footer>
+
+  <button type="button" class="ai-btn" onclick="toggleChat(event)" style="background:#0f172a; color:#38bdf8; border:1px solid #2563eb;">✦ Global AI</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head" style="background:#0f172a; color:#fff;">
+      <span>✦ SkyPort Global AI</span>
+      <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg-bot">Welcome to SkyPort Global! Click Login to unlock full package & visa details!</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="userInp" placeholder="Ask about visas or holidays...">
+      <button type="button" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+  const C50 = [
+    "United Arab Emirates|ae|E-VISA|60 DAYS|Photo, Passport|3-4 Days",
+    "Thailand|th|VISA-FREE|60 DAYS|Passport|Instant Pass",
+    "Vietnam|vn|E-VISA|90 DAYS|Photo, Passport|4-5 Days",
+    "United States|us|STICKER|10 YEARS|Photo, Passport, Bank|Priority Slot",
+    "Singapore|sg|E-VISA|30 DAYS|Photo, Passport|3-5 Days",
+    "Malaysia|my|VISA-FREE|30 DAYS|Passport, MDAC|No Visa",
+    "Indonesia (Bali)|id|E-VISA|30 DAYS|Photo, Passport|E-VOA",
+    "Maldives|mv|VISA-FREE|90 DAYS|Passport, IMUGA|Free VOA",
+    "Switzerland|ch|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "France|fr|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "United Kingdom|gb|STICKER|6 MONTHS|Bank, Passport, Photo|15 Days",
+    "Japan|jp|STICKER|90 DAYS|Photo, Passport, Bank|5-7 Days",
+    "Australia|au|E-VISA|1 YEAR|Bank, Passport, Photo|7-12 Days",
+    "Canada|ca|STICKER|5 YEARS|Bank, Passport, Photo|Biometric",
+    "Sri Lanka|lk|E-VISA|30 DAYS|Passport|24-48 Hrs",
+    "Nepal|np|VISA-FREE|UNLIMITED|Passport / Voter ID|No Visa",
+    "Bhutan|bt|VISA-FREE|PERMIT|Passport / Voter ID|Instant",
+    "Mauritius|mu|VISA-FREE|90 DAYS|Passport|Free VOA",
+    "Seychelles|sc|VISA-FREE|30 DAYS|Passport|Free Permit",
+    "Turkey|tr|E-VISA|30 DAYS|Passport, Photo|2-4 Days",
+    "Azerbaijan|az|E-VISA|30 DAYS|Passport|3 Days",
+    "Georgia|ge|E-VISA|30 DAYS|Photo, Passport|5 Days",
+    "Kazakhstan|kz|VISA-FREE|14 DAYS|Passport|No Visa",
+    "Uzbekistan|uz|E-VISA|30 DAYS|Photo, Passport|2-3 Days",
+    "South Korea|kr|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
+    "Hong Kong|hk|VISA-FREE|14 DAYS|Passport, PAR|Instant",
+    "Philippines|ph|E-VISA|30 DAYS|Photo, Passport, Bank|5-7 Days",
+    "Cambodia|kh|E-VISA|30 DAYS|Photo, Passport|3 Days",
+    "Laos|la|E-VISA|30 DAYS|Photo, Passport|3 Days",
+    "Qatar|qa|VISA-FREE|30 DAYS|Passport, Hotel|Free VOA",
+    "Oman|om|E-VISA|30 DAYS|Photo, Passport|2-4 Days",
+    "Bahrain|bh|E-VISA|30 DAYS|Passport, Bank|3-5 Days",
+    "Saudi Arabia|sa|E-VISA|90 DAYS|Photo, Passport|3-5 Days",
+    "Egypt|eg|E-VISA|30 DAYS|Passport|5 Days",
+    "South Africa|za|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days",
+    "Kenya|ke|E-VISA|90 DAYS|Photo, Passport|3 Days",
+    "Tanzania|tz|E-VISA|90 DAYS|Photo, Passport|5-7 Days",
+    "New Zealand|nz|E-VISA|6 MONTHS|Photo, Passport, Bank|10-15 Days",
+    "Italy|it|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "Germany|de|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "Spain|es|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "Greece|gr|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "Netherlands|nl|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "Austria|at|STICKER|90 DAYS|Bank, Passport, Photo|Schengen",
+    "Russia|ru|E-VISA|16 DAYS|Photo, Passport|4 Days",
+    "Jordan|jo|E-VISA|30 DAYS|Passport|VOA / E-Visa",
+    "Armenia|am|E-VISA|21 DAYS|Photo, Passport|3 Days",
+    "Fiji|fj|VISA-FREE|120 DAYS|Passport|Free VOA",
+    "Brazil|br|E-VISA|90 DAYS|Photo, Passport, Bank|5-7 Days",
+    "Argentina|ar|E-VISA|90 DAYS|Photo, Passport, Bank|7-10 Days"
+  ];
+
+
+const getCountryImage = (country, index) => {
+  return `https://loremflickr.com/600/400/${encodeURIComponent(country)},travel,landmark?lock=${index + 1}`;
+};
+
+  const grid = document.getElementById('countriesGrid');
+  C50.forEach((row, i) => {
+    const c = row.split('|');
+    const flagUrl = 'https://flagcdn.com' + c[1].toLowerCase() + '.png';
+    const picUrl = getCountryImage(c[0], i);
+
+    const d = document.createElement('div');
+    d.className = 'country-wrap';
+    d.dataset.name = c[0].toLowerCase();
+    d.dataset.type = c[2];
+    d.dataset.docs = c[4];
+    d.onclick = function() { openSpgGate(c[0]); };
+    d.innerHTML =
+      '<div class="country-card">' +
+        '<img class="bg-pic" src="' + picUrl + '" alt="' + c[0] + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+        '<div class="card-overlay">' +
+          '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '" onerror="this.style.display=\'none\'">' +
+          '<h3 class="country-title">' + c[0] + '</h3>' +
+          '<div class="meta-3col">' +
+            '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
+            '<div><span>VALID</span><strong>' + c[3] + '</strong></div>' +
+            '<div><span>PACKAGE</span><strong class="login-lock-pill">🔒 Login</strong></div>' +
+          '</div>' +
+          '<div class="docs-drawer"><small>Documents Needed:</small><div>' + c[4] + '</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="below-card-info">Processing / Entry<strong>' + c[5] + '</strong></div>';
+    grid.appendChild(d);
+  });
+
+  let spgDest = '', spgCap = '', spgOtp = '';
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('sst_logged_in') === 'true') {
+      const uName = localStorage.getItem('sst_user_name') || 'Account';
+      document.getElementById('headerAccountBtn').innerText = '👤 ' + uName + ' (Logout)';
+      document.querySelectorAll('.login-lock-pill').forEach(el => {
+        el.innerText = 'View →';
+        el.style.background = '#16a34a';
+      });
+    }
+    const q = new URLSearchParams(window.location.search).get('search');
+    if (q) { document.getElementById('countrySearch').value = q; filterCountries(); }
+  });
+
+  function filterCountries() {
+    const q = document.getElementById('countrySearch').value.trim().toLowerCase();
+    const type = document.getElementById('visaTypeFilter').value;
+    const doc = document.getElementById('docFilter').value;
+    document.querySelectorAll('#countriesGrid .country-wrap').forEach(card => {
+      card.style.display = ((!q || card.dataset.name.includes(q)) && (type === 'all' || card.dataset.type === type) && (doc === 'all' || card.dataset.docs.includes(doc))) ? '' : 'none';
+    });
+  }
+
+
