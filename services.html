@@ -3,34 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tickets, Passport & Visa Portal — Shree Shyam Tours</title>
+  <title>Visa, Passport & Tickets — Shree Shyam Tours</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .page-banner { background: linear-gradient(135deg, #10233f, #1c3b68); color: #fff; text-align: center; padding: 48px 20px; border-bottom: 3px solid #e0a541; }
-    .page-banner h1 { color: #e0a541; margin-bottom: 8px; }
-    .resume-bar { display: none; max-width: 1120px; margin: 20px auto 0; background: #fff8e6; border: 2px solid #e0a541; border-radius: 12px; padding: 14px 20px; color: #10233f; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; max-width: 1120px; margin: 25px auto; padding: 0 20px; }
-    .info-pill { background: #10233f; color: #fff; padding: 14px 16px; border-radius: 10px; border-left: 4px solid #e0a541; }
-    .info-pill span { display: block; font-size: 0.78rem; color: #e0a541; text-transform: uppercase; }
-    .info-pill strong { font-size: 1.05rem; }
-    .srv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; max-width: 1150px; margin: 25px auto 40px; padding: 0 20px; }
-    .srv-card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border-top: 4px solid #e2672b; color: #10233f; display: flex; flex-direction: column; justify-content: space-between; }
-    .srv-card h3 { margin-bottom: 10px; color: #10233f; font-size: 1.2rem; }
-    .srv-card ul { padding-left: 18px; margin-bottom: 18px; line-height: 1.65; color: #333; font-size: 0.92rem; }
-    .srv-btn { display: inline-block; background: #10233f; color: #e0a541; border: 1px solid #e0a541; padding: 11px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; text-align: center; transition: 0.2s; }
-    .srv-btn:hover { background: #e0a541; color: #10233f; }
-    .how-box { max-width: 1120px; margin: 0 auto 45px; padding: 24px; background: #fff; border-radius: 12px; color: #10233f; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
-    .steps-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
-    .step-item { background: #f7f9fc; padding: 16px; border-radius: 10px; border-top: 3px solid #10233f; }
-    /* Atlys-Style Login Gate Modal */
+    .atlys-hero { background: linear-gradient(135deg, #10233f, #183561); color: #fff; padding: 40px 20px; border-bottom: 3px solid #e0a541; }
+    .atlys-hero-inner { max-width: 1150px; margin: 0 auto; }
+    .trust-pill { display: inline-block; background: rgba(224,165,65,0.18); border: 1px solid #e0a541; color: #e0a541; padding: 5px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-bottom: 10px; }
+    .atlys-container { max-width: 1150px; margin: 30px auto 60px; padding: 0 20px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 850px) { .atlys-container { grid-template-columns: 1fr; } }
+    .section-card { background: #fff; color: #10233f; border-radius: 14px; padding: 24px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+    .section-card h2 { font-size: 1.25rem; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid #eee; color: #10233f; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+    .meta-box { background: #f5f7fb; padding: 14px; border-radius: 10px; border-left: 4px solid #e0a541; }
+    .meta-box small { display: block; color: #666; font-size: 0.78rem; }
+    .meta-box strong { font-size: 1rem; color: #10233f; }
+    .doc-list { list-style: none; padding: 0; margin: 0; }
+    .doc-list li { padding: 10px 12px; background: #f9fafc; border-radius: 8px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; font-size: 0.94rem; }
+    .timeline-step { display: flex; gap: 14px; margin-bottom: 16px; }
+    .step-num { width: 32px; height: 32px; background: #10233f; color: #e0a541; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+    .faq-item { border-bottom: 1px solid #eee; padding: 12px 0; cursor: pointer; }
+    .faq-q { font-weight: 600; display: flex; justify-content: space-between; }
+    .faq-a { display: none; font-size: 0.9rem; color: #444; margin-top: 8px; line-height: 1.5; }
+    .sticky-card { background: #fff; color: #10233f; border-radius: 14px; padding: 24px; box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-top: 5px solid #e0a541; position: sticky; top: 20px; }
+    .sticky-card select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; margin: 8px 0 16px; background: #f9fafc; font-weight: 600; color: #10233f; }
+    .resume-box { display: none; background: #fff8e6; border: 1px solid #e0a541; padding: 12px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem; }
+    .primary-cta { width: 100%; background: #e2672b; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .primary-cta:hover { background: #c9551d; }
+    .secondary-cta { width: 100%; background: #10233f; color: #e0a541; border: none; padding: 10px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
     .login-modal { display: none; position: fixed; inset: 0; background: rgba(16,35,63,0.86); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
-    .login-box { background: #fff; color: #10233f; max-width: 430px; width: 100%; border-radius: 14px; padding: 26px; border-top: 5px solid #e0a541; box-shadow: 0 12px 30px rgba(0,0,0,0.35); max-height: 92vh; overflow-y: auto; }
-    .login-box input, .login-box select { width: 100%; padding: 10px 12px; margin: 5px 0 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.94rem; box-sizing: border-box; }
+    .login-box { background: #fff; color: #10233f; max-width: 420px; width: 100%; border-radius: 14px; padding: 26px; border-top: 5px solid #e0a541; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .login-box input { width: 100%; padding: 10px 12px; margin: 5px 0 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.94rem; box-sizing: border-box; }
     .captcha-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
     .captcha-badge { background: #10233f; color: #e0a541; font-family: monospace; font-size: 1.3rem; font-weight: bold; letter-spacing: 4px; padding: 8px 14px; border-radius: 8px; user-select: none; border: 1px dashed #e0a541; }
-    .refresh-cap { background: #eee; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-    .step-btn { width: 100%; background: #e2672b; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; margin-top: 4px; }
-    .otp-hint { background: #fff8e6; border: 1px solid #e0a541; color: #10233f; padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; }
+    .otp-hint { background: #fff8e6; border: 1px solid #e0a541; color: #10233f; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -46,114 +51,86 @@
     </nav>
   </header>
 
-  <section class="page-banner">
-    <h1>Tickets, Passport & Global Visa Assistance</h1>
-    <p>Check required documents & process freely • Login with Captcha & OTP only when you start your application</p>
+  <section class="atlys-hero">
+    <div class="atlys-hero-inner">
+      <div class="trust-pill">🛡️ Verified Documentation • Zero Manual Errors</div>
+      <h1 style="margin:0 0 8px; color:#fff;">Passport, Global Visa & Express Ticket Desk</h1>
+      <p style="margin:0; color:#d8e2f1;">Check requirements freely • Login with Number Captcha & OTP only when you start your application.</p>
+    </div>
   </section>
 
-  <!-- Atlys-style Existing Account / Resume Banner -->
-  <div style="padding: 0 20px;">
-    <div class="resume-bar" id="existingAccountBar">
-      <div>
-        <strong>👋 Welcome back, <span id="savedUserName"></span>!</strong>
-        <div style="font-size:0.85rem; color:#444;">Account ID: <span id="savedAccountId"></span> • Ready to resume or start a new booking</div>
-      </div>
-      <div style="display:flex; gap:10px;">
-        <button onclick="goToBookingPage()" style="background:#10233f; color:#e0a541; border:none; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer;">Resume Application →</button>
-        <button onclick="logoutAccount()" style="background:#eee; color:#333; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:0.82rem;">Logout</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Atlys-style Quick Info Strip -->
-  <div class="info-strip">
-    <div class="info-pill"><span>Passport Processing</span><strong>Normal & Tatkaal</strong></div>
-    <div class="info-pill"><span>Tourist E-Visa</span><strong>3 – 5 Working Days</strong></div>
-    <div class="info-pill"><span>Train & Flight Quota</span><strong>Instant PNR Support</strong></div>
-    <div class="info-pill"><span>Document Check</span><strong>100% Expert Verified</strong></div>
-  </div>
-
-  <!-- Main Service Cards -->
-  <div class="srv-grid">
-    <div class="srv-card">
-      <div>
-        <h3>🛂 Passport & Visa Application</h3>
-        <ul>
-          <li><strong>Documents:</strong> Aadhaar, PAN, Birth/10th Certificate, Old Passport (if renewal)</li>
-          <li><strong>Visa Support:</strong> Dubai, Thailand, Singapore, Schengen & US Visa Appointment</li>
-          <li>Zero-error form filling & PSK/VAC slot booking</li>
-        </ul>
-      </div>
-      <button class="srv-btn" onclick="openBookingWithGate('Passport / Visa Application')">Start Application →</button>
-    </div>
-
-    <div class="srv-card">
-      <div>
-        <h3>🚆 Railway Ticket Booking (IRCTC)</h3>
-        <ul>
-          <li><strong>Options:</strong> General Quota, Tatkal, Premium Tatkal & Senior Citizen</li>
-          <li><strong>Required Info:</strong> Passenger Name, Age, Gender & Preferred Train/Date</li>
-          <li>Confirmed berth assistance & live PNR tracking</li>
-        </ul>
-      </div>
-      <button class="srv-btn" onclick="openBookingWithGate('Railway Ticket Booking')">Start Train Booking →</button>
-    </div>
-
-    <div class="srv-card">
-      <div>
-        <h3>✈️ Flight & Luxury Bus Tickets</h3>
-        <ul>
-          <li><strong>Coverage:</strong> All Domestic & International Airlines + AC Sleeper/Volvo Buses</li>
-          <li><strong>Perks:</strong> Best group fares, meal/seat selection & web check-in</li>
-          <li>Instant e-ticket delivery on WhatsApp & Email</li>
-        </ul>
-      </div>
-      <button class="srv-btn" onclick="openBookingWithGate('Flight / Bus Ticket')">Start Ticket Booking →</button>
-    </div>
-
-    <div class="srv-card">
-      <div>
-        <h3>🚗 Cab Rental & Hotel Stays</h3>
-        <ul>
-          <li><strong>Fleet:</strong> Dzire, Ertiga, Innova Crysta & 17-Seater Tempo Traveller</li>
-          <li><strong>Stays:</strong> Verified 3★/4★ Hotels, Resorts & Pilgrimage Dharamshalas</li>
-          <li>24/7 on-trip driver & ground coordinator support</li>
-        </ul>
-      </div>
-      <button class="srv-btn" onclick="openBookingWithGate('Cab & Hotel Booking')">Start Cab / Hotel Booking →</button>
-    </div>
-  </div>
-
-  <!-- Atlys-style How It Works Section -->
-  <div style="padding: 0 20px;">
-    <div class="how-box">
-      <h2 style="margin:0; color:#10233f;">How It Works (Simple 3-Step Process)</h2>
-      <div class="steps-row">
-        <div class="step-item">
-          <strong>1. Verify & Create Account</strong>
-          <p style="font-size:0.88rem; margin:6px 0 0;">Complete quick number captcha & mobile OTP to generate your Customer ID.</p>
+  <div class="atlys-container">
+    <div>
+      <div class="section-card">
+        <h2>📋 Service & Visa Information</h2>
+        <div class="meta-grid">
+          <div class="meta-box"><small>Passport Seva</small><strong>Normal & Tatkaal</strong></div>
+          <div class="meta-box"><small>Tourist E-Visa</small><strong>3 – 5 Working Days</strong></div>
+          <div class="meta-box"><small>Railway (IRCTC)</small><strong>General & Tatkal</strong></div>
+          <div class="meta-box"><small>Flight & Volvo</small><strong>Instant E-Ticket</strong></div>
         </div>
-        <div class="step-item">
-          <strong>2. Submit Travel / Doc Details</strong>
-          <p style="font-size:0.88rem; margin:6px 0 0;">Fill journey dates, passenger info, or passport/visa details on the booking page.</p>
+      </div>
+
+      <div class="section-card">
+        <h2>📁 Documents Required (Checklist)</h2>
+        <ul class="doc-list">
+          <li><span>🛂</span> <strong>Passport & Visa:</strong> Valid Passport (min. 6 months validity), Aadhaar Card, PAN Card, and recent passport photo.</li>
+          <li><span>🚆</span> <strong>Railway / Flight Tickets:</strong> Valid Govt. ID proof (Aadhaar / Voter ID / Passport), passenger full name, age, and travel dates.</li>
+          <li><span>🏦</span> <strong>International Tourist Visa:</strong> Last 6 months bank statement, confirmed return flight itinerary, and hotel voucher.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>⚡ How It Works (Step-by-Step)</h2>
+        <div class="timeline-step">
+          <div class="step-num">1</div>
+          <div><strong>Select Service & Verify Account</strong><br><small style="color:#555;">Complete quick Number Captcha & OTP verification to generate your Customer ID.</small></div>
         </div>
-        <div class="step-item">
-          <strong>3. Get Confirmed Ticket / Slot</strong>
-          <p style="font-size:0.88rem; margin:6px 0 0;">Our Shree Shyam Tours team processes your request and shares confirmation.</p>
+        <div class="timeline-step">
+          <div class="step-num">2</div>
+          <div><strong>Fill Travel / Document Details</strong><br><small style="color:#555;">Enter passenger or applicant details on the next screen for error-free filing.</small></div>
+        </div>
+        <div class="timeline-step" style="margin-bottom:0;">
+          <div class="step-num">3</div>
+          <div><strong>Appointment Slot / Confirmed Ticket</strong><br><small style="color:#555;">Receive your PSK/Visa appointment confirmation or confirmed train/flight ticket directly.</small></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>❓ Frequently Asked Questions</h2>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q"><span>1. Do I need to login just to check documents or details?</span><span>+</span></div>
+          <div class="faq-a">No! You can freely browse all tour packages, visa rules, and document checklists. Login is only required when you click "Start Application".</div>
+        </div>
+        <div class="faq-item" style="border-bottom:none;" onclick="toggleFaq(this)">
+          <div class="faq-q"><span>2. Can I resume my application later?</span><span>+</span></div>
+          <div class="faq-a">Yes, once your Customer Account ID (SST-XXXX) is created via OTP, your session stays saved so you can resume anytime.</div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Captcha + OTP + Account Creation Modal -->
-  <div class="login-modal" id="loginGateModal">
-    <div class="login-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h3 style="margin:0;" id="modalTitle">🔐 Login to Start Application</h3>
-        <span onclick="closeLoginGate()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
+    <aside class="sticky-card">
+      <div style="font-size:0.82rem; color:#1b6b3a; font-weight:700; margin-bottom:6px;">✓ 100% Expert Document Check Included</div>
+      <h3 style="margin:0 0 12px;">Start Your Application</h3>
+
+      <div class="resume-box" id="existingAccountBar">
+        <div><strong>We found an existing account!</strong></div>
+        <div style="margin:4px 0 8px;">User: <strong id="savedUserName"></strong> (<span id="savedAccountId"></span>)</div>
+        <button type="button" class="secondary-cta" onclick="goToBookingPage()">Resume Application →</button>
+        <div style="text-align:right; margin-top:6px;"><a href="#" onclick="logoutAccount(); return false;" style="font-size:0.78rem; color:#666;">Switch Account / Logout</a></div>
       </div>
-      <p style="font-size:0.85rem; color:#555; margin-bottom:12px;">Selected: <strong id="selectedServiceLabel">Service</strong></p>
 
-      <!-- STEP 1: Number Captcha -->
-      <form id="step1Form" onsubmit="verifyCaptchaAndSendOTP(event)">
-        <label style="font-size:0.84rem; font-weight:600;">Full Name (as per ID/Passport) *</label>
+      <label style="font-size:0.85rem; font-weight:600;">Choose Service Type:</label>
+      <select id="serviceSelector">
+        <option value="New / Renewal Passport">🛂 New / Renewal Passport</option>
+        <option value="International Tourist Visa">🌍 International Tourist Visa</option>
+        <option value="Railway Ticket Booking">🚆 Railway Ticket Booking (IRCTC)</option>
+        <option value="Flight / Luxury Bus Ticket">✈️ Flight / Luxury Bus Ticket</option>
+        <option value="Outstation Cab & Hotel">🚗 Outstation Cab & Hotel</option>
+      </select>
+
+      <div style="background:#f5f7fb; padding:12px; border-radius:8px; margin-bottom:14px; font-size:0.86rem;">
+        <div>🕒 <strong>Instant Processing</strong> after verification</div>
+        <div style="margin-top:4px;">🔒 <strong>Login Gate:</strong> Number Captcha + Mobile OTP</div>
+      </div>
+
