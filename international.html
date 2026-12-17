@@ -255,10 +255,12 @@
     if (saved) return saved;
 
     try {
-      const res = await fetch(
+          const res = await fetch(
         'https://unsplash.com' +
         encodeURIComponent(countryName + ' famous landmark') +
         '&per_page=1&orientation=portrait&client_id=' + UNSPLASH_KEY
+      );
+
       );
       const data = await res.json();
       if (data.results && data.results.length > 0) {
@@ -275,7 +277,8 @@
   const grid = document.getElementById('countriesGrid');
   C50.forEach(function(row) {
     const c = row.split('|');
-    const flagUrl = 'https://flagcdn.com' + c[1].toLowerCase() + '.png';
+       const flagUrl = 'https://flagcdn.com' + c[1].toLowerCase() + '.png';
+
 
     const d = document.createElement('div');
     d.className = 'country-wrap';
