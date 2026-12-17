@@ -247,24 +247,35 @@
   ];
 
 
-   const LANDMARKS = [
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org",
-    "https://wikimedia.org"
-  ];
+   const UNSPLASH_KEY = "YOUR_UNSPLASH_ACCESS_KEY";
+
+  async function getIntlPhoto(countryName) {
+    const cacheKey = "spg_intl_" + countryName.toLowerCase();
+    const saved = localStorage.getItem(cacheKey);
+    if (saved) return saved;
+
+    try {
+      const res = await fetch(
+        'https://unsplash.com' +
+        encodeURIComponent(countryName + ' famous landmark') +
+        '&per_page=1&orientation=portrait&client_id=' + UNSPLASH_KEY
+      );
+      const data = await res.json();
+      if (data.results && data.results.length > 0) {
+        const url = data.results[0].urls.regular;
+        localStorage.setItem(cacheKey, url);
+        return url;
+      }
+    } catch (e) {
+      console.error("Unsplash error:", e);
+    }
+    return "taj.jpg";
+  }
 
   const grid = document.getElementById('countriesGrid');
-  C50.forEach(function(row, i) {
+  C50.forEach(function(row) {
     const c = row.split('|');
-    const flagUrl = 'https://flagcdn.com' + c[1] + '.png';
-    const picUrl = LANDMARKS[i % LANDMARKS.length];
+    const flagUrl = 'https://flagcdn.com' + c[1].toLowerCase() + '.png';
 
     const d = document.createElement('div');
     d.className = 'country-wrap';
@@ -274,7 +285,7 @@
     d.onclick = function() { openSpgGate(c[0]); };
     d.innerHTML =
       '<div class="country-card">' +
-        '<img class="bg-pic" src="' + picUrl + '" alt="' + c[0] + '" loading="lazy">' +
+        '<img class="bg-pic" data-country="' + c[0] + '" src="taj.jpg" alt="' + c[0] + '" loading="lazy">' +
         '<div class="card-overlay">' +
           '<img class="flag-circle" src="' + flagUrl + '" alt="' + c[0] + '">' +
           '<h3 class="country-title">' + c[0] + '</h3>' +
@@ -289,6 +300,16 @@
       '<div class="below-card-info">Processing / Entry<strong>' + c[5] + '</strong></div>';
     grid.appendChild(d);
   });
+
+  (async function loadIntlImages() {
+    const imgs = document.querySelectorAll('#countriesGrid img.bg-pic');
+    for (const img of imgs) {
+      const country = img.getAttribute('data-country');
+      if (country) {
+        img.src = await getIntlPhoto(country);
+      }
+    }
+  })();
 
   let spgDest = '', spgCap = '', spgOtp = '';
 
