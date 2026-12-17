@@ -244,6 +244,18 @@
       ["Argentina","ar","E-VISA","90 DAYS","Photo, Passport, Bank","7-10 Days"]
     ];
 
+      <script>
+    function makeCardBg(i) {
+      const cols = [
+        ["#0f172a","#1d4ed8","🏙️"], ["#064e3b","#059669","🏝️"], ["#312e81","#4f46e5","🗼"],
+        ["#7c2d12","#ea580c","🕌"], ["#1e3a8a","#0284c7","🏔️"], ["#4c1d95","#7c3aed","✈️"],
+        ["#134e4a","#0d9488","🌴"], ["#831843","#db2777","🌆"]
+      ];
+      const t = cols[i % cols.length];
+      const svg = '<svg xmlns="http://w3.org" width="400" height="560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + t[0] + '"/><stop offset="100%" stop-color="' + t[1] + '"/></linearGradient></defs><rect width="400" height="560" fill="url(#g)"/><circle cx="310" cy="100" r="80" fill="rgba(255,255,255,0.08)"/><text x="200" y="210" text-anchor="middle" font-size="95">' + t[2] + '</text></svg>';
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     const grid = document.getElementById('countriesGrid');
     list.forEach((c, i) => {
       const card = document.createElement('div');
@@ -254,12 +266,9 @@
       card.onclick = () => openSpgGate(c[0]);
       card.innerHTML =
         '<div class="country-card">' +
-      '<img class="bg-pic" src="https://loremflickr.com' + encodeURIComponent(c[0]) + ',travel?lock=' + (i + 1) + '" alt="' + c[0] + '" loading="lazy">' +
-
+          '<img class="bg-pic" src="' + makeCardBg(i) + '" alt="' + c[0] + '">' +
           '<div class="card-overlay">' +
-         '<img class="flag-circle" src="https://flagcdn.com' + c[1] + '.png" alt="' + c[0] + '">' +
-
-
+            '<div style="width:32px;height:32px;border-radius:50%;background:#2563eb;color:#fff;font-size:0.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;border:2px solid #fff;text-transform:uppercase;">' + c[1] + '</div>' +
             '<h3 class="country-title">' + c[0] + '</h3>' +
             '<div class="meta-3col">' +
               '<div><span>TYPE</span><strong>' + c[2] + '</strong></div>' +
