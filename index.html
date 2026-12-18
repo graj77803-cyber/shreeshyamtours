@@ -3,252 +3,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shyam QuickTrip | A Shree Shyam Tours Venture</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
+<title>Shree Shyam Tours | Explore More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #0a192f;
-    --coastal: #0284c7;
-    --coastal-light: #38bdf8;
-    --gold: #b45309;
-    --bg: #f8fafc;
-    --white: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-  body { background: var(--bg); color: var(--text); line-height: 1.5; }
-
-  /* Thomas Cook Style Header Wrapper */
-  .site-header {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 12px rgba(10, 25, 47, 0.06);
-  }
-
-  /* Top Utility Row */
-  .header-top {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 8px 4% 4px;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 18px;
-    font-size: 12.5px;
-    color: #334155;
-    flex-wrap: wrap;
-  }
-  .header-top span, .header-top a {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: #334155;
-    text-decoration: none;
-    font-weight: 600;
-    padding-right: 16px;
-    border-right: 1px solid var(--border);
-  }
-  .header-top a:last-child { border-right: none; padding-right: 0; color: var(--coastal); }
-  .header-top a:hover { color: var(--coastal); }
-
-  /* Main Brand + 6 Services Navigation Row */
-  .header-main {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 8px 4% 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--navy), var(--coastal));
-    color: var(--white);
-    font-weight: 800;
-    font-size: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .brand-text h1 { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1.1; }
-  .brand-text h1 span { color: var(--coastal); }
-  .venture-tag {
-    font-family: 'Cinzel', serif;
-    font-size: 9.5px;
-    font-weight: 800;
-    color: var(--gold);
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    margin-top: 3px;
-    display: block;
-  }
-
-  /* 6 Services Horizontal Menu */
-  .services-nav {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
-  }
-  .services-nav a {
-    color: var(--navy);
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 700;
-    padding: 6px 2px;
-    border-bottom: 2px solid transparent;
-    transition: 0.2s;
-  }
-  .services-nav a:hover {
-    color: var(--coastal);
-    border-bottom-color: var(--coastal);
-  }
-
-  /* Hero Section */
-  .hero {
-    background: linear-gradient(135deg, rgba(10, 25, 47, 0.92), rgba(2, 132, 199, 0.86)),
-                url('https://unsplash.com') center/cover;
-    color: var(--white);
-    padding: 80px 6%;
-    text-align: center;
-  }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    color: #e0f2fe;
-    padding: 5px 15px;
-    border-radius: 99px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-  .hero h2 { font-size: 38px; font-weight: 800; max-width: 780px; margin: 0 auto 14px; line-height: 1.2; }
-  .hero h2 span { color: var(--coastal-light); }
-  .hero p { color: #e2e8f0; font-size: 16px; max-width: 620px; margin: 0 auto 28px; }
-  .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  .btn-main { background: var(--coastal); color: #fff; padding: 13px 26px; border-radius: 8px; font-weight: 700; font-size: 14.5px; text-decoration: none; }
-  .btn-main:hover { background: #0369a1; }
-  .btn-sec { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 13px 26px; border-radius: 8px; font-weight: 600; font-size: 14.5px; text-decoration: none; }
-  .btn-sec:hover { background: #fff; color: var(--navy); }
-
-  /* Sections */
-  .section { max-width: 1180px; margin: 60px auto; padding: 0 5%; }
-  .sec-head { text-align: center; margin-bottom: 36px; }
-  .sec-head span { font-size: 12px; font-weight: 700; color: var(--coastal); text-transform: uppercase; letter-spacing: 1.5px; }
-  .sec-head h3 { font-size: 28px; font-weight: 800; color: var(--navy); margin-top: 4px; }
-
-  /* 6 Services Cards */
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-  .card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 26px;
-    transition: 0.2s;
-  }
-  .card:hover { border-color: var(--coastal); box-shadow: 0 10px 25px rgba(10,25,47,0.07); transform: translateY(-3px); }
-  .ico { width: 44px; height: 44px; border-radius: 10px; background: #e0f2fe; color: var(--coastal); font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-  .card h4 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-  .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
-  .card a { color: var(--coastal); font-weight: 700; font-size: 13.5px; text-decoration: none; }
-
-  /* Domestic & International Portals */
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
-  .portal { background: var(--navy); color: #fff; border-radius: 14px; padding: 30px; }
-  .portal.blue { background: linear-gradient(135deg, var(--navy), #0369a1); }
-  .portal small { color: var(--coastal-light); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
-  .portal h4 { font-size: 22px; font-weight: 800; margin: 6px 0 10px; }
-  .portal p { color: #cbd5e1; font-size: 14px; margin-bottom: 20px; }
-  .btn-w { display: inline-block; background: #fff; color: var(--navy); padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none; }
-
-  /* Footer */
-  footer { background: var(--navy); color: #cbd5e1; padding: 48px 5% 22px; margin-top: 60px; }
-  .f-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px; padding-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-  .f-grid h4 { color: #fff; font-size: 16px; margin-bottom: 12px; }
-  .f-grid p, .f-grid a { font-size: 13.5px; color: #94a3b8; text-decoration: none; display: block; margin-bottom: 8px; }
-  .f-grid a:hover { color: var(--coastal-light); }
-  .f-copy { text-align: center; padding-top: 18px; font-size: 12.5px; color: #64748b; }
-
-  @media (max-width: 900px) {
-    .header-top { justify-content: center; }
-    .header-main { justify-content: center; text-align: center; }
-    .services-nav { justify-content: center; gap: 14px; }
-    .hero h2 { font-size: 28px; }
-  }
+:root{--navy:#09213d;--blue:#087fbd;--sky:#eaf7ff;--ink:#12243a;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#f5f9fc}
+a{text-decoration:none;color:inherit}
+.top{background:#06172b;color:#dbeafe;font-size:12px;padding:8px 5%;display:flex;justify-content:flex-end;gap:20px;flex-wrap:wrap}
+.top a:hover{color:#7dd3fc}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #09213d12}
+.nav{max-width:1200px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:45px;height:45px;border-radius:13px;background:linear-gradient(145deg,#13a4e5,#09213d);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;box-shadow:0 6px 15px #087fbd35}
+.brand strong{font-size:19px;letter-spacing:-.6px;color:var(--navy);display:block}
+.brand strong span{color:var(--blue)}
+.brand small{font-size:9px;color:#b7791f;font-weight:800;letter-spacing:1.4px}
+.links{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:700;color:#334155}
+.links a:hover{color:var(--blue)}
+.contact{background:var(--navy);color:#fff!important;padding:11px 17px;border-radius:9px}
+.hero{min-height:500px;background:linear-gradient(90deg,rgba(4,21,40,.88),rgba(4,21,40,.42)),url('https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center}
+.hero-inner{max-width:1200px;width:100%;margin:auto;padding:65px 5% 115px;color:#fff}
+.eyebrow{display:inline-flex;border:1px solid #ffffff65;background:#ffffff18;padding:7px 13px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;max-width:690px;margin:20px 0 14px;letter-spacing:-1.8px}
+.hero h1 span{color:#67d0ff}
+.hero p{max-width:590px;color:#e2e8f0;font-size:15px;line-height:1.8}
+.search-wrap{max-width:1100px;margin:-76px auto 0;padding:0 5%;position:relative;z-index:3}
+.search{background:#fff;border-radius:18px;box-shadow:0 18px 50px #09213d20;padding:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0;padding-bottom:16px}
+.tab{border:0;background:#f1f5f9;color:#334155;padding:10px 15px;border-radius:9px;font:700 12px inherit;cursor:pointer}
+.tab.active{background:var(--navy);color:#fff}
+.search-title{font-size:17px;font-weight:800;margin:18px 0 13px;color:var(--navy)}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.field{border:1px solid #dbe5ef;border-radius:10px;padding:10px 12px;min-width:0}
+.field label{display:block;font-size:10px;color:#64748b;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.field input,.field select{border:0;outline:0;width:100%;font:600 13px 'Plus Jakarta Sans';color:#10243a;background:transparent}
+.search-action{display:flex;justify-content:center;margin-top:16px}
+.search-btn{border:0;border-radius:10px;background:linear-gradient(135deg,#0b94d2,#07669f);color:#fff;padding:14px 45px;font:800 14px 'Plus Jakarta Sans';cursor:pointer;box-shadow:0 6px 15px #087fbd35}
+.section{max-width:1200px;margin:65px auto;padding:0 5%}
+.section-head{text-align:center;margin-bottom:28px}
+.kicker{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.section h2{font-size:30px;color:var(--navy);margin-top:6px;letter-spacing:-.8px}
+.sub{font-size:13px;color:var(--muted);margin-top:7px}
+.destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.destination{height:230px;border-radius:15px;overflow:hidden;position:relative;background:#cbd5e1}
+.destination img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.destination:hover img{transform:scale(1.06)}
+.destination:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#06172be8)}
+.destination div{position:absolute;z-index:1;bottom:17px;left:17px;color:white}
+.destination strong{font-size:18px;display:block}
+.destination small{font-size:11px;color:#dbeafe}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service{background:#fff;border:1px solid #e3edf5;border-radius:15px;padding:23px;box-shadow:0 8px 25px #09213d08;transition:.2s}
+.service:hover{transform:translateY(-5px);box-shadow:0 14px 28px #09213d12;border-color:#9bdafa}
+.icon{width:48px;height:48px;border-radius:13px;background:#e6f6ff;display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.service h3{font-size:16px;color:var(--navy);margin-bottom:7px}
+.service p{font-size:12px;color:#64748b;line-height:1.7;min-height:42px;margin-bottom:14px}
+.service a{font-size:12px;font-weight:800;color:var(--blue)}
+.portals{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.portal{min-height:220px;border-radius:17px;padding:30px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;background:linear-gradient(90deg,#06172be8,#06172b35),url('https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=80') center/cover}
+.portal.world{background:linear-gradient(90deg,#06172be8,#06172b35),url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80') center/cover}
+.portal small{font-size:11px;color:#9be0ff;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.portal h3{font-size:25px;margin:6px 0}
+.portal p{font-size:12px;color:#e2e8f0;margin-bottom:16px}
+.portal a{background:#fff;color:var(--navy);padding:10px 16px;border-radius:8px;font-size:12px;font-weight:800}
+footer{background:#06172b;color:#cbd5e1;padding:42px 5% 20px;margin-top:70px}
+.foot{max-width:1100px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;padding-bottom:25px;border-bottom:1px solid #ffffff20}
+.foot h3,.foot h4{color:#fff;margin-bottom:12px}
+.foot p,.foot a{font-size:12px;color:#9fb0c4;display:block;margin:7px 0;line-height:1.7}
+.copy{text-align:center;color:#71849a;font-size:11px;padding-top:18px}
+@media(max-width:800px){.links{gap:12px;flex-wrap:wrap;justify-content:center}.nav{flex-direction:column}.hero{min-height:440px}.fields{grid-template-columns:repeat(2,1fr)}.destinations{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.top{justify-content:center}.links{font-size:11px}.hero-inner{padding-top:45px}.search{padding:14px}.tab{padding:9px 10px;font-size:11px}.fields{grid-template-columns:1fr 1fr}.destinations{gap:10px}.destination{height:180px}.services{grid-template-columns:1fr}.portals{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.section{margin:48px auto}.section h2{font-size:25px}}
 </style>
 </head>
 <body>
-
-  <!-- 1. Thomas Cook Style Header -->
-  <header class="site-header">
-    <div class="header-top">
-      <span>📍 Jalgaon, Maharashtra</span>
-      <a href="mailto:explore.shreeshyamtours@gmail.com">✉️ explore.shreeshyamtours@gmail.com</a>
-      <a href="domestic.html">🇮🇳 Domestic Tours</a>
-      <a href="international.html">🌍 International</a>
-      <a href="booking.html">📞 Contact Desk</a>
+<div class="top">
+  <span>📍 Jalgaon, Maharashtra</span>
+  <a href="mailto:explore.shreeshyamtours@gmail.com">✉ explore.shreeshyamtours@gmail.com</a>
+  <a href="tel:+910000000000">☎ Contact Desk</a>
+</div>
+<header>
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <div class="logo">SS</div>
+      <div><strong>SHREE SHYAM <span>TOURS</span></strong><small>TRAVEL • EXPLORE • EXPERIENCE</small></div>
+    </a>
+    <div class="links">
+      <a href="index.html">Home</a><a href="#services">Services</a><a href="domestic.html">Domestic</a><a href="international.html">International</a><a class="contact" href="booking.html">Contact Us</a>
     </div>
-
-    <div class="header-main">
-      <a href="index.html" class="brand">
-        <div class="brand-mark">SQ</div>
-        <div class="brand-text">
-          <h1>Shyam <span>QuickTrip</span></h1>
-          <span class="venture-tag">✦ A Shree Shyam Tours Venture</span>
-        </div>
-      </a>
-
-      <!-- Exact 6 Services in Header -->
-      <nav class="services-nav">
-        <a href="booking.html?service=Flight%20Booking">Flight Booking</a>
-        <a href="booking.html?service=Travel%20Booking">Travel Booking</a>
-        <a href="booking.html?service=Group%20Booking">Group Booking</a>
-        <a href="booking.html?service=Cab%20Booking">Cab Booking</a>
-        <a href="booking.html?service=Passport%20Services">Passport Services</a>
-        <a href="booking.html?service=Railway%20Booking">Railway Booking</a>
-      </nav>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Your trusted travel desk • Jalgaon</span>
+    <h1>Your Journey Begins <span>With Us.</span></h1>
+    <p>From everyday ticket bookings to memorable holidays, plan your next journey with Shree Shyam Tours.</p>
+  </div>
+</section>
+<div class="search-wrap">
+  <div class="search">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-type="Flights">✈ Flights</button>
+      <button class="tab" data-type="Hotels">🏨 Hotels</button>
+      <button class="tab" data-type="Trains">🚆 Trains</button>
+      <button class="tab" data-type="Buses">🚌 Buses</button>
+      <button class="tab" data-type="Cabs">🚖 Cabs</button>
+      <button class="tab" data-type="Group Tours">👥 Group Tours</button>
     </div>
-  </header>
-
-  <!-- 2. Main Hero Section -->
-  <section class="hero">
-    <div class="hero-badge">Official Travel & Ticketing Desk • Jalgaon</div>
-    <h2>Seamless <span>Travel & Ticket Bookings</span> Across India & Worldwide</h2>
-    <p>Instant flight reservations, railway tickets, outstation cabs, passport assistance, and customized group tours—handled with complete transparency.</p>
-    <div class="hero-btns">
-      <a href="#services" class="btn-main">View All 6 Services</a>
-      <a href="booking.html" class="btn-sec">Contact / Request Quote</a>
-    </div>
-  </section>
-
-  <!-- 3. Our Travel Services (Exact 6 Services) -->
-  <section id="services" class="section">
-    <div class="sec-head">
-      <span>Complete Travel Desk</span>
-      <h3>Our Travel Services</h3>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <div class="ico">✈️</div>
-        <h4>Flight Booking</h4>
-        <p>Domestic & international air tickets with best agent fares and instant confirmation.</p>
-        <a href="booking.html?service=Flight%20Booking">Enquire Flight →</a>
+    <div class="search-title" id="searchTitle">Book your flight</div>
+    <form id="travelForm" action="booking.html" method="get">
+      <input type="hidden" name="service" id="serviceType" value="Flight Booking">
+      <div class="fields">
+        <div class="field"><label id="fromLabel">From</label><input id="from" name="from" placeholder="e.g. Mumbai" required></div>
+        <div class="field"><label id="toLabel">To</label><input id="to" name="to" placeholder="e.g. Delhi" required></div>
+        <div class="field"><label>Travel date</label><input type="date" name="date" required></div>
+        <div class="field"><label>Passengers</label><select name="passengers"><option>1 Passenger</option><option>2 Passengers</option><option>3 Passengers</option><option>4+ Passengers</option></select></div>
       </div>
-      <div class="card">
-        <div class="ico">🏨</div>
+      <div class="search-action"><button class="search-btn" type="submit">SEARCH JOURNEY</button></div>
+    </form>
+  </div>
+</div>
+<section class="section">
+  <div class="section-head"><div class="kicker">Find your next escape</div><h2>Popular Indian Destinations</h2><p class="sub">Get inspired for your next holiday across India.</p></div>
+  <div class="destinations">
+    <a class="destination" href="domestic.html"><img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=700&q=80" alt="Kashmir mountains"><div><strong>Kashmir</strong><small>Mountains & lakes</small></div></a>
+    <a class="destination" href="domestic.html"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80" alt="Goa beach"><div><strong>Goa</strong><small>Beaches & sunshine</small></div></a>
+    <a class="destination" href="domestic.html"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=700&q=80" alt="Manali mountains"><div><strong>Manali</strong><small>Hills & adventure</small></div></a>
+    <a class="destination" href="domestic.html"><img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=700&q=80" alt="Jaipur palace"><div><strong>Jaipur</strong><small>Heritage & culture</small></div></a>
+  </div>
+</section>
+<section class="section" id="services">
+  <div class="section-head"><div class="kicker">Travel made simple</div><h2>Our Travel Services</h2><p class="sub">Everything you need to plan a smooth journey.</p></div>
+  <div class="services">
+    <div class="service"><div class="icon">✈️</div><h3>Flight Booking</h3><p>Domestic and international flight booking assistance.</p><a href="booking.html?service=Flight%20Booking">Book a flight →</a></div>
+    <div class="service"><div class="icon">🏨</div><h3>Travel Booking</h3><p>Hotel stays and travel arrangements for your trip.</p><a href="booking.html?service=Travel%20Booking">Plan travel →</a></div>
+    <div class="service"><div class="icon">👥</div><h3>Group Booking</h3><p>Travel planning for families, pilgrimages and groups.</p><a href="booking.html?service=Group%20Booking">Request details →</a></div>
+    <div class="service"><div class="icon">🚖</div><h3>Cab Booking</h3><p>Local, airport and outstation cab booking assistance.</p><a href="booking.html?service=Cab%20Booking">Book a cab →</a></div>
+    <div class="service"><div class="icon">🛂</div><h3>Passport Services</h3><p>Guidance for passport applications, renewals and appointments.</p><a href="booking.html?service=Passport%20Services">Get assistance →</a></div>
+    <div class="service"><div class="icon">🚆</div><h3>Railway Booking</h3><p>Railway ticket booking assistance for your journey.</p><a href="booking.html?service=Railway%20Booking">Book a train →</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><div class="kicker">Explore beyond boundaries</div><h2>Discover Your Next Destination</h2></div>
+  <div class="portals">
+    <div class="portal"><small>Explore India</small><h3>Domestic Holidays</h3><p>Discover beautiful destinations across India.</p><a href="domestic.html">Explore Domestic →</a></div>
+    <div class="portal world"><small>Travel worldwide</small><h3>International Holidays</h3><p>Take your next journey beyond India.</p><a href="international.html">Explore International →</a></div>
+  </div>
+</section>
+<footer>
+  <div class="foot">
+    <div><h3>SHREE SHYAM TOURS</h3><p>Your travel assistance desk in Jalgaon, Maharashtra. Get in touch for flight, railway, cab, passport and group travel enquiries.</p></div>
+    <div><h4>Explore</h4><a href="index.html">Home</a><a href="#services">Our Services</a><a href="domestic.html">Domestic</a><a href="international.html">International</a></div>
+    <div><h4>Contact</h4><a href="mailto:explore.shreeshyamtours@gmail.com">explore.shreeshyamtours@gmail.com</a><p>Jalgaon, Maharashtra, India</p><a href="booking.html">Booking Enquiry</a></div>
+  </div>
+  <div class="copy">© 2026 Shree Shyam Tours. All rights reserved.</div>
+</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const title=document.getElementById('searchTitle');
+const service=document.getElementById('serviceType');
+const fromLabel=document.getElementById('fromLabel');
+const toLabel=document.getElementById('toLabel');
+const from=document.getElementById('from');
+const to=document.getElementById('to');
+const mapping={
+ 'Flights':['Book your flight','Flight Booking','From city / airport','To city / airport','e.g. Mumbai','e.g. Delhi'],
+ 'Hotels':['Find your stay','Travel Booking','Destination','Check-in location','e.g. Goa','Hotel / area (optional)'],
+ 'Trains':['Book your train journey','Railway Booking','From station','To station','e.g. Jalgaon','e.g. Mumbai'],
+ 'Buses':['Find your bus','Travel Booking','From city','To city','e.g. Pune','e.g. Indore'],
+ 'Cabs':['Book your cab','Cab Booking','Pickup location','Drop location','e.g. Jalgaon','e.g. Nashik'],
+ 'Group Tours':['Plan your group tour','Group Booking','Starting city','Destination','e.g. Jalgaon','e.g. Shirdi']
+};
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+ tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');
+ const d=mapping[tab.dataset.type];title.textContent=d[0];service.value=d[1];
+ fromLabel.textContent=d[2];toLabel.textContent=d[3];from.placeholder=d[4];to.placeholder=d[5];
+}));
+document.querySelector('input[type="date"]').min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
