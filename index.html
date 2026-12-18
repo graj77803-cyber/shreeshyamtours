@@ -1,442 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shyam QuickTrip | Flights, Hotels, Trains & Bus — By Shree Shyam Tours</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
-  
-  <style>
-    :root {
-      --navy: #10233f;
-      --navy-light: #1a355d;
-      --gold: #e0a541;
-      --saffron: #e2672b;
-      --cream: #fdfaf5;
-      --white: #ffffff;
-      --text-dark: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shyam QuickTrip | By Shree Shyam Tours</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #fdfaf5; color: #1e293b; }
+  .topbar { background: #091526; color: #cbd5e1; font-size: 13px; padding: 8px 5%; display: flex; justify-content: space-between; }
+  header { background: #10233f; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .logo h1 { font-size: 22px; color: #fff; }
+  .logo span { font-size: 12px; color: #e0a541; font-weight: bold; }
+  nav a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 14px; font-weight: bold; }
+  nav a:hover { color: #e0a541; }
+  .btn-nav { background: #e2672b; padding: 8px 15px; border-radius: 6px; }
+  .hero { background: #10233f; color: #fff; text-align: center; padding: 50px 5% 70px; }
+  .hero h2 { font-size: 32px; margin-bottom: 10px; }
+  .hero h2 span { color: #e0a541; }
+  .hero p { color: #cbd5e1; margin-bottom: 30px; }
+  .box { max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: left; color: #1e293b; }
+  .tabs { display: flex; background: #f1f5f9; border-bottom: 1px solid #cbd5e1; }
+  .tab { flex: 1; padding: 15px; border: none; background: none; font-size: 15px; font-weight: bold; cursor: pointer; color: #64748b; }
+  .tab.active { background: #fff; color: #10233f; border-bottom: 3px solid #e2672b; }
+  .panel { display: none; padding: 25px; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; align-items: end; }
+  label { display: block; font-size: 12px; font-weight: bold; color: #64748b; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+  .btn-search { width: 100%; padding: 12px; background: #e2672b; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+  .btn-search:hover { background: #c85219; }
+  .section { max-width: 1150px; margin: 45px auto; padding: 0 5%; }
+  .section h3 { text-align: center; font-size: 26px; color: #10233f; margin-bottom: 25px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .card { background: #fff; padding: 22px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .card h4 { color: #10233f; margin-bottom: 8px; font-size: 18px; }
+  .card p { font-size: 14px; color: #64748b; margin-bottom: 14px; }
+  .card a { color: #e2672b; font-weight: bold; text-decoration: none; font-size: 14px; }
+  .div-card { background: #10233f; color: #fff; padding: 25px; border-radius: 12px; }
+  .div-card h4 { color: #e0a541; font-size: 20px; margin-bottom: 10px; }
+  .div-card p { color: #cbd5e1; font-size: 14px; margin-bottom: 16px; }
+  .btn-gold { display: inline-block; background: #e0a541; color: #10233f; padding: 10px 18px; border-radius: 6px; font-weight: bold; text-decoration: none; }
+  footer { background: #10233f; color: #cbd5e1; text-align: center; padding: 25px 5%; margin-top: 50px; font-size: 13px; }
+</style>
+</head>
+<body>
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
+<div class="topbar">
+  <span>Official Booking Desk by Shree Shyam Tours | Jalgaon</span>
+  <span>Email: explore.shreeshyamtours@gmail.com</span>
+</div>
 
-    body {
-      background-color: var(--cream);
-      color: var(--text-dark);
-      line-height: 1.6;
-    }
+<header>
+  <div class="logo">
+    <h1>Shyam QuickTrip</h1>
+    <span>BY SHREE SHYAM TOURS</span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="domestic.html">Domestic</a>
+    <a href="international.html">International</a>
+    <a href="booking.html" class="btn-nav">Enquire Now</a>
+  </nav>
+</header>
 
-    .top-bar {
-      background: #091526;
-      color: #cbd5e1;
-      font-size: 0.82rem;
-      padding: 8px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .top-bar a {
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 500;
-    }
+<section class="hero">
+  <h2>Book <span>Flights, Hotels, Trains & Buses</span></h2>
+  <p>Fast ticket booking & lowest agent rates powered by Shree Shyam Tours</p>
 
-    header {
-      background: var(--navy);
-      padding: 14px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
+  <div class="box">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('flights', this)">✈️ Flights</button>
+      <button class="tab" onclick="showTab('hotels', this)">🏨 Hotels</button>
+      <button class="tab" onclick="showTab('trains', this)">🚆 Trains</button>
+      <button class="tab" onclick="showTab('bus', this)">🚌 Bus / Cab</button>
+    </div>
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-    .logo-icon {
-      background: linear-gradient(135deg, var(--gold), var(--saffron));
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 1.25rem;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .logo-text h1 {
-      color: var(--white);
-      font-size: 1.3rem;
-      line-height: 1.15;
-    }
-    .logo-text span {
-      color: var(--gold);
-      font-size: 0.72rem;
-      letter-spacing: 0.8px;
-      font-weight: 600;
-      display: block;
-    }
+    <div id="flights" class="panel active">
+      <form class="grid" onsubmit="goFlight(event)">
+        <div><label>From City</label><input type="text" id="fFrom" placeholder="Mumbai" required></div>
+        <div><label>To City</label><input type="text" id="fTo" placeholder="Delhi / Dubai" required></div>
+        <div><label>Date</label><input type="date" id="fDate" required></div>
+        <div><button type="submit" class="btn-search">Search Flights</button></div>
+      </form>
+    </div>
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-    nav a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: 0.2s;
-    }
-    nav a:hover, nav a.active {
-      color: var(--gold);
-    }
+    <div id="hotels" class="panel">
+      <form class="grid" onsubmit="goHotel(event)">
+        <div><label>City in India</label><input type="text" id="hCity" placeholder="Jaipur, Goa, Mumbai..." required></div>
+        <div><label>Check-In</label><input type="date" id="hIn" required></div>
+        <div><label>Check-Out</label><input type="date" id="hOut" required></div>
+        <div><button type="submit" class="btn-search">Find Hotels & Map</button></div>
+      </form>
+    </div>
 
-    .btn-header {
-      background: linear-gradient(135deg, var(--saffron), #c85219);
-      color: var(--white) !important;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
+    <div id="trains" class="panel">
+      <form class="grid" onsubmit="goTrain(event)">
+        <div><label>From Station</label><input type="text" id="tFrom" placeholder="Jalgaon (JL)" required></div>
+        <div><label>To Station</label><input type="text" id="tTo" placeholder="CSMT Mumbai" required></div>
+        <div><label>Date</label><input type="date" id="tDate" required></div>
+        <div><button type="submit" class="btn-search">Check Live Trains</button></div>
+      </form>
+    </div>
 
-    .hero {
-      background: linear-gradient(rgba(16, 35, 63, 0.86), rgba(16, 35, 63, 0.92)),
-                  url('https://unsplash.com') center/cover no-repeat;
-      padding: 55px 5% 85px;
-      text-align: center;
-      color: var(--white);
-    }
+    <div id="bus" class="panel">
+      <form class="grid" onsubmit="goBus(event)">
+        <div><label>From City</label><input type="text" id="bFrom" placeholder="Jalgaon" required></div>
+        <div><label>To City</label><input type="text" id="bTo" placeholder="Pune / Mumbai" required></div>
+        <div><label>Type</label>
+          <select id="bType">
+            <option value="bus">AC Sleeper / Volvo Bus</option>
+            <option value="cab">Private Cab / Tempo Traveller</option>
+          </select>
+        </div>
+        <div><button type="submit" class="btn-search">Search Bus / Cab</button></div>
+      </form>
+    </div>
+  </div>
+</section>
 
-    .hero-badge {
-      display: inline-block;
-      background: rgba(224, 165, 65, 0.2);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 5px 16px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      margin-bottom: 14px;
-    }
+<section class="section">
+  <h3>Our Booking Services</h3>
+  <div class="cards">
+    <div class="card">
+      <h4>✈️ Flight Tickets</h4>
+      <p>Domestic & International flights at lowest B2B agent fares.</p>
+      <a href="booking.html">Request Best Fare →</a>
+    </div>
+    <div class="card">
+      <h4>🏨 All-India Hotels</h4>
+      <p>Search any city in India for budget, business & luxury hotels with map location.</p>
+      <a href="booking.html">Book Hotel →</a>
+    </div>
+    <div class="card">
+      <h4>🚆 Railway & Tatkal</h4>
+      <p>Check live train routes, availability & get ticket booking support.</p>
+      <a href="booking.html">Enquire Rail Ticket →</a>
+    </div>
+    <div class="card">
+      <h4>🚌 Volvo Bus & Cabs</h4>
+      <p>Daily AC Sleeper buses & private Tempo Travellers for family/group tours.</p>
+      <a href="booking.html">Book Bus / Cab →</a>
+    </div>
+  </div>
+</section>
 
-    .hero h2 {
-      font-size: 2.3rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .hero h2 span {
-      color: var(--gold);
-    }
-    .hero p {
-      color: #e2e8f0;
-      max-width: 680px;
-      margin: 0 auto 35px;
-      font-size: 0.98rem;
-    }
+<section class="section">
+  <h3>Holiday Packages — Shree Shyam Tours</h3>
+  <div class="cards">
+    <div class="div-card">
+      <h4>🇮🇳 Shree Shyam Tours — Domestic</h4>
+      <p>Agra, Jaipur, Delhi, Ajanta-Ellora, Kerala, Himachal & religious yatras.</p>
+      <a href="domestic.html" class="btn-gold">Explore Domestic →</a>
+    </div>
+    <div class="div-card">
+      <h4>🌍 Shree Shyam Tours — International</h4>
+      <p>Dubai, Thailand, Bali, Singapore, Europe & Maldives with Visa support.</p>
+      <a href="international.html" class="btn-gold">Explore International →</a>
+    </div>
+  </div>
+</section>
 
-    .booking-container {
-      max-width: 1060px;
-      margin: 0 auto;
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
-      text-align: left;
-      color: var(--text-dark);
-    }
+<footer>
+  © 2026 Shyam QuickTrip — Official Booking Portal by Shree Shyam Tours, Jalgaon. All Rights Reserved.
+</footer>
 
-    .booking-tabs {
-      display: flex;
-      background: #f1f5f9;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function goFlight(e) {
+    e.preventDefault();
+    const q = encodeURIComponent('flights from ' + document.getElementById('fFrom').value + ' to ' + document.getElementById('fTo').value + ' on ' + document.getElementById('fDate').value);
+    window.open('https://google.com' + q, '_blank');
+  }
+  function goHotel(e) {
+    e.preventDefault();
+    const city = document.getElementById('hCity').value;
+    window.open('https://google.com' + encodeURIComponent(city), '_blank');
+  }
+  function goTrain(e) {
+    e.preventDefault();
+    window.open('https://confirmtkt.com', '_blank');
+  }
+  function goBus(e) {
+    e.preventDefault();
+    if (document.getElementById('bType').value === 'cab') {
+      window.location.href = 'booking.html';
+    } else {
+      window.open('https://redbus.in', '_blank');
     }
-
-    .tab-btn {
-      flex: 1;
-      min-width: 135px;
-      padding: 16px 20px;
-      border: none;
-      background: transparent;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border-bottom: 3px solid transparent;
-      transition: 0.2s;
-    }
-
-    .tab-btn:hover {
-      color: var(--navy);
-      background: #e2e8f0;
-    }
-
-    .tab-btn.active {
-      background: var(--white);
-      color: var(--navy);
-      border-bottom: 3px solid var(--saffron);
-    }
-
-    .tab-panel {
-      display: none;
-      padding: 28px;
-    }
-    .tab-panel.active {
-      display: block;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      align-items: end;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .input-group input, .input-group select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      color: var(--navy);
-      font-weight: 500;
-      outline: none;
-      transition: 0.2s;
-    }
-
-    .input-group input:focus, .input-group select:focus {
-      border-color: var(--saffron);
-    }
-
-    .search-btn {
-      width: 100%;
-      padding: 13px 20px;
-      background: linear-gradient(135deg, var(--saffron), #d35400);
-      color: var(--white);
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .search-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(226, 103, 43, 0.35);
-    }
-
-    .panel-footer {
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .whatsapp-direct {
-      color: #15803d;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .section {
-      padding: 55px 5%;
-      max-width: 1250px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-    .section-header h3 {
-      font-size: 1.85rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .offers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-    }
-
-    .offer-card {
-      background: var(--white);
-      border-radius: 14px;
-      padding: 24px;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 18px rgba(16, 35, 63, 0.05);
-      transition: 0.25s;
-    }
-    .offer-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-    .offer-tag {
-      display: inline-block;
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-    .offer-card h4 {
-      color: var(--navy);
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-    .offer-card p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-bottom: 16px;
-    }
-    .offer-link {
-      color: var(--saffron);
-      font-weight: 600;
-      font-size: 0.88rem;
-      text-decoration: none;
-    }
-
-    .divisions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 25px;
-    }
-
-    .division-card {
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--navy);
-      color: var(--white);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 10px 25px rgba(16, 35, 63, 0.15);
-    }
-
-    .division-img {
-      height: 210px;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .division-body {
-      padding: 24px;
-    }
-    .division-body h4 {
-      font-size: 1.35rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .division-body p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-    }
-    .btn-gold {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .feature-box {
-      background: var(--white);
-      padding: 22px;
-      border-radius: 12px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-    .feature-icon {
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
-    .feature-box h5 {
-      color: var(--navy);
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-    }
-    .feature-box p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .ai-float-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
-      color: var(--white);
-      border: 2px solid var(--gold);
-      padding: 12px 20px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-    }
-
-    footer {
-      background: var(--navy);
-      color: #cbd5e1;
-      padding: 45px 5% 20px;
-      margin-top: 40px;
-    }
-    .footer-grid {
-      max-width: 1250px;
-      margin: 0 auto;
-      display: grid;
+  }
+</script>
+</body>
+</html>
