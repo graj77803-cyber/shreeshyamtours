@@ -1,203 +1,435 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shree Shyam Tours - Royal Heritage</title>
-  <link rel="stylesheet" href="style.css">
-  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
-  (function () {
-      var script = document.createElement("script");
-      script.async = 1;
-      script.setAttribute("data-cmp-ab","2");
-      script.src = 'https://emrldtp.cc/NjIwMDM1.js?t=620035';
-      document.head.appendChild(script);
-  })();
-</script>
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Shyam Tours | Flights, Hotels, Trains, Bus & Holiday Packages</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <!-- Travelpayouts Verification Script (Yahan apna Travelpayouts Drive script paste kar sakta hai) -->
+
   <style>
-  section:first-of-type, .hero, .hero-section {
-    background: 
-      linear-gradient(
-        90deg, 
-        rgba(10, 22, 40, 0.94) 0%, 
-        rgba(10, 22, 40, 0.72) 50%, 
-        rgba(10, 22, 40, 0.42) 100%
-      ),
-      url("frontpage.jpg.jpg") center/cover no-repeat !important;
-  }
-</style>
-
-<body>
-
-  <header class="navbar" style="flex-wrap: wrap; gap: 12px;">
-    <a href="index.html" class="logo">✦ Shree Shyam <span>Tours</span></a>
-
-    <form onsubmit="handleHeaderSearch(event)" style="display: flex; align-items: center; background: rgba(255,255,255,0.12); border: 1px solid rgba(224,165,65,0.5); border-radius: 25px; padding: 4px 12px; flex: 1; max-width: 340px; min-width: 210px;">
-      <input type="text" id="globalSearchInput" placeholder="Search Manali, Bali, Dubai, Train..." style="background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 0.88rem; padding: 4px;">
-      <button type="submit" style="background: #e0a541; color: #10233f; border: none; border-radius: 18px; padding: 5px 12px; font-weight: 600; cursor: pointer; font-size: 0.82rem;">Search</button>
-    </form>
-
-    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-      <a href="index.html">Home</a>
-      <a href="domestic.html">Domestic</a>
-      <a href="international.html">International</a>
-      <a href="services.html">Tickets & Passport</a>
-      <a href="booking.html" class="nav-btn">Book Tour</a>
-    </nav>
-  </header>
-
-  <script>
-    function handleHeaderSearch(e) {
-      e.preventDefault();
-      const q = document.getElementById('globalSearchInput').value.trim().toLowerCase();
-      if (!q) return;
-      if (q.includes('train') || q.includes('bus') || q.includes('flight') || q.includes('passport') || q.includes('visa') || q.includes('ticket')) {
-        window.location.href = 'services.html';
-      } else if (q.includes('thailand') || q.includes('bali') || q.includes('dubai') || q.includes('maldives') || q.includes('singapore') || q.includes('europe') || q.includes('vietnam')) {
-        window.location.href = 'international.html?search=' + encodeURIComponent(q);
-      } else {
-        window.location.href = 'domestic.html?search=' + encodeURIComponent(q);
-      }
+    :root {
+      --navy: #10233f;
+      --navy-light: #1a355d;
+      --gold: #e0a541;
+      --saffron: #e2672b;
+      --cream: #fdfaf5;
+      --white: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
     }
-  </script>
 
-
-    <nav class="nav-links" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-      <a href="index.html">Home</a>
-      <a href="domestic.html">Domestic</a>
-      <a href="international.html">International</a>
-      <a href="services.html">Tickets & Passport</a>
-      <a href="booking.html" class="nav-btn">Book Tour</a>
-    </nav>
-  </header>
-
-  <script>
-    function handleHeaderSearch(e) {
-      e.preventDefault();
-      const q = document.getElementById('globalSearchInput').value.trim().toLowerCase();
-      if (!q) return;
-      if (q.includes('train') || q.includes('bus') || q.includes('flight') || q.includes('passport') || q.includes('visa') || q.includes('ticket')) {
-        window.location.href = 'services.html';
-      } else if (q.includes('thailand') || q.includes('bali') || q.includes('dubai') || q.includes('maldives') || q.includes('singapore') || q.includes('europe') || q.includes('vietnam')) {
-        window.location.href = 'international.html?search=' + encodeURIComponent(q);
-      } else {
-        window.location.href = 'domestic.html?search=' + encodeURIComponent(q);
-      }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
     }
-  </script>
 
-  <section class="hero">
-    <div class="eyebrow">PADHARO MHARE DESH • ROYAL EXPEDITIONS</div>
-    <h1>Apni <span>Virasat</span> Ko Kareeb Se Dekhein</h1>
-    <p>Discover India's timeless forts, royal palaces, and architectural wonders with curated heritage journeys by Shree Shyam Tours.</p>
-    <div class="hero-btns">
-      <a href="explore.html" class="btn-gold">Explore Destinations</a>
-      <a href="details.html" class="btn-outline">Tour Details</a>
-    </div>
-  </section>
+    body {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
 
-  <div class="strip">
-    <div><span>✦</span> Atithi Devo Bhava</div>
-    <div><span>✦</span> Curated Heritage Tours</div>
-    <div><span>✦</span> 24/7 AI Travel Assistant</div>
-  </div>
+    /* Top Bar */
+    .top-bar {
+      background: #091526;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .top-bar a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+    }
 
-  <section class="places">
-    <div class="places-sub">CURATED DESTINATIONS</div>
-    <h2>Iconic Heritage Landmarks</h2>
-    <p class="places-desc">Every monument tells a timeless story of royalty, art, and devotion.</p>
+    /* Header & Navbar */
+    header {
+      background: var(--navy);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
 
-    <div class="grid">
-      <div class="card">
-        <img src="taj.jpg" alt="Taj Mahal">
-        <div class="card-body">
-          <span class="badge">UNESCO Wonder</span>
-          <h3>Taj Mahal, Agra</h3>
-          <div class="loc">Agra • Uttar Pradesh</div>
-          <p>An eternal symbol of love crafted in ivory-white marble and one of the Seven Wonders of the World.</p>
-          <div class="card-footer">
-            <span> Best Season: Oct–Mar</span>
-           <a href="details.html?place=Agra">View Details</a>
-        
-          </div>
-        </div>
-      </div>
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-text h1 {
+      color: var(--white);
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+    .logo-text span {
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-      <div class="card">
-        <img src="hawa.jpg" alt="Hawa Mahal">
-        <div class="card-body">
-          <span class="badge">Royal Palace</span>
-          <h3>Hawa Mahal, Jaipur</h3>
-          <div class="loc">Jaipur • Rajasthan</div>
-          <p>The iconic Palace of Winds featuring 953 intricately carved sandstone jharokhas in the Pink City.</p>
-          <div class="card-footer">
-            <span>Royal Place</span>
-           <a href="details.html?place=Jaipur">View Details</a>
-          </div>
-        </div>
-      </div>
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--gold);
+    }
 
-      <div class="card">
-        <img src="gate.jpg" alt="India Gate">
-        <div class="card-body">
-          <span class="badge">National Monument</span>
-          <h3>India Gate, Delhi</h3>
-          <div class="loc">New Delhi • India</div>
-          <p>A majestic sandstone triumphal arch standing proudly in the heart of India's capital.</p>
-          <div class="card-footer">
-            <span>✦ Evening Light Show</span>
-           <a href="details.html?place=Delhi">View Details</a>
-         
-          </div>
-        </div>
-      </div>
-      
-      <div class="grid">
-  <div class="card">
-    <img src="ellora.jpg" alt="Ellora Caves">
-    <div class="card-body">
-      <span class="badge">UNESCO Heritage</span>
-      <h3>Ellora Caves, Aurangabad</h3>
-      <div class="loc">Chhatrapati Sambhajinagar • Maharashtra</div>
-      <p>Famous for its monumental rock-cut caves, including the magnificent Kailasa Temple carved from a single rock.</p>
-      <div class="card-footer">
-        <span>Best Season: Oct–Mar</span>
-        <a href="details.html?place=Ellora">View Details</a>
-      </div>
-    </div>
-  </div>
-</div>
-  </section>
+    .btn-header {
+      background: linear-gradient(135deg, var(--saffron), #c85219);
+      color: var(--white) !important;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
 
-  <footer>© 2026 Shree Shyam Tours • Preserving & Exploring Indian Heritage</footer>
-<button type="button" class="ai-btn" onclick="toggleChat(event)">
-  💬 AI Guide
-</button>
+    /* Hero Banner + Thomas Cook Style Booking Engine */
+    .hero {
+      background: linear-gradient(rgba(16, 35, 63, 0.85), rgba(16, 35, 63, 0.9)),
+                  url('https://unsplash.com') center/cover no-repeat;
+      padding: 60px 5% 90px;
+      text-align: center;
+      color: var(--white);
+    }
 
-<div class="chat-box" id="chatBox">
-  <div class="chat-head">
-    <span>🤖 Shree Shyam AI Guide</span>
-    <span onclick="toggleChat(event)" style="cursor:pointer;">✖</span>
-  </div>
+    .hero-badge {
+      display: inline-block;
+      background: rgba(224, 165, 65, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
 
-  <div class="chat-msgs" id="chatMsgs">
-    <div class="msg-bot">
-      Namaste! Ask me about Taj Mahal, Jaipur, Delhi, or Ajanta-Ellora!
-    </div>
-  </div>
+    .hero h2 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h2 span {
+      color: var(--gold);
+    }
+    .hero p {
+      color: #e2e8f0;
+      max-width: 680px;
+      margin: 0 auto 35px;
+      font-size: 0.98rem;
+    }
 
-  <div class="chat-in">
-    <input
-      type="text"
-      id="userInp"
-      placeholder="Type here..."
-      onkeydown="if(event.key==='Enter'){event.preventDefault();sendMsg();}"
-    >
-    <button type="button" onclick="sendMsg()">Send</button>
-  </div>
-</div>
+    /* Booking Widget Box */
+    .booking-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      text-align: left;
+      color: var(--text-dark);
+    }
 
-<script src="script.js?v=5"></script>
-</body>
-</html>
+    .booking-tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 16px 20px;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: #e2e8f0;
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--navy);
+      border-bottom: 3px solid var(--saffron);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 28px;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-weight: 500;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      border-color: var(--saffron);
+    }
+
+    .search-btn {
+      width: 100%;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, var(--saffron), #d35400);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(226, 103, 43, 0.35);
+    }
+
+    .panel-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .whatsapp-direct {
+      color: #15803d;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Section General */
+    .section {
+      padding: 60px 5%;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+    .section-header h3 {
+      font-size: 1.85rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Offers Grid (Thomas Cook Style) */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .offer-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(16, 35, 63, 0.05);
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .offer-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .offer-card h4 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    .offer-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .offer-link {
+      color: var(--saffron);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    /* Explore Divisions (Domestic & International Links) */
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .division-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(16, 35, 63, 0.15);
+    }
+
+    .division-img {
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .division-body {
+      padding: 24px;
+    }
+    .division-body h4 {
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .division-body p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* Why Choose Us */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .feature-box {
+      background: var(--white);
+      padding: 22px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .feature-box h5 {
+      color: var(--navy);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+    .feature-box p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 45px 5% 20px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
