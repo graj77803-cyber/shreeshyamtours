@@ -57,7 +57,98 @@
     .spg-btn:hover { background: #1d4ed8; }
     .otp-box { background: #eff6ff; border: 1px solid #93c5fd; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 12px; color: #1e3a8a; }
     .spg-footer { background: #f9fafb; border-top: 1px solid #e5e7eb; color: #4b5563; text-align: center; padding: 24px; font-size: 0.85rem; }
-  /* Mobile View: 2-Column Smooth Rounded Cards */
+/* Single Pill Search + Side Filter Button Design */
+.search-filter-wrapper {
+  max-width: 680px;
+  margin: 14px auto 10px;
+  padding: 0 14px;
+  position: relative;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.single-search-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 50px;
+  padding: 11px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.single-search-pill input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.92rem;
+  color: #111827;
+  background: transparent;
+}
+
+.single-search-pill input::placeholder {
+  color: #64748b;
+}
+
+.filter-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.filter-dropdown-box {
+  display: none;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-top: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  gap: 12px;
+  flex-direction: column;
+}
+
+.filter-dropdown-box.open {
+  display: flex;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.filter-field select {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.88rem;
+  color: #111827;
+  background: #f8fafc;
+}
+    
+    /* Mobile View: 2-Column Smooth Rounded Cards */
 @media (max-width: 768px) {
     /* Upar wale Search Bar (Pill Bar) ko mobile par clean aur line-by-line set karne ke liye */
   .atlys-pill-bar {
@@ -172,32 +263,49 @@
       </div>
     </a>
 
-
-    <div class="atlys-pill-bar">
-      <div class="pill-item">
-        <label>Destination (50 Countries)</label>
-        <input type="text" id="countrySearch" placeholder="Search UAE, Thailand, USA..." onkeyup="filterCountries()">
-      </div>
-      <div class="pill-item">
-        <label>Visa / Entry Type</label>
-        <select id="visaTypeFilter" onchange="filterCountries()">
-          <option value="all">All Visa Types</option>
-          <option value="VISA-FREE">No Visa Required</option>
-          <option value="E-VISA">E-Visa</option>
-          <option value="STICKER">Sticker Visa</option>
-        </select>
-      </div>
-      <div class="pill-item">
-        <label>Documents</label>
-        <select id="docFilter" onchange="filterCountries()">
-          <option value="all">Any Documents</option>
-          <option value="Passport">Passport</option>
-          <option value="Photo">Photo & Passport</option>
-          <option value="Bank">Bank Statement / ITR</option>
-        </select>
-      </div>
-      <button type="button" class="pill-search-btn" onclick="filterCountries()">🔍</button>
+<div class="search-filter-wrapper">
+  <div class="search-row">
+    <div class="single-search-pill">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="countrySearch" placeholder="Search UAE, Thailand, USA..." onkeyup="filterCountries()">
     </div>
+
+    <button type="button" class="filter-circle-btn" onclick="toggleFilterMenu()" aria-label="Filters">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="7" y1="12" x2="17" y2="12"></line>
+        <line x1="10" y1="17" x2="14" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="filter-dropdown-box" id="filterMenuBox">
+    <div class="filter-field">
+      <label>Visa / Entry Type</label>
+      <select id="visaTypeFilter" onchange="filterCountries()">
+        <option value="all">All Visa Types</option>
+        <option value="VISA-FREE">No Visa Required</option>
+        <option value="E-VISA">E-Visa</option>
+        <option value="STICKER">Sticker Visa</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label>Documents</label>
+      <select id="docFilter" onchange="filterCountries()">
+        <option value="all">Any Documents</option>
+        <option value="Passport">Passport</option>
+        <option value="Photo">Photo & Passport</option>
+        <option value="Bank">Bank Statement / ITR</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+    
 
     <div class="top-links">
       <a href="index.html">🇮🇳 India Tours</a>
@@ -533,6 +641,10 @@ async function getIntlPhoto(countryName) {
       '&city=' + encodeURIComponent(localStorage.getItem('sst_user_city') || '') +
       '&id=' + encodeURIComponent(localStorage.getItem('sst_account_id') || '');
   }
+  function toggleFilterMenu() {
+  document.getElementById('filterMenuBox').classList.toggle('open');
+  }
+    
   </script>
 </body>
 </html>
