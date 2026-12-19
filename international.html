@@ -57,6 +57,68 @@
     .spg-btn:hover { background: #1d4ed8; }
     .otp-box { background: #eff6ff; border: 1px solid #93c5fd; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 12px; color: #1e3a8a; }
     .spg-footer { background: #f9fafb; border-top: 1px solid #e5e7eb; color: #4b5563; text-align: center; padding: 24px; font-size: 0.85rem; }
+  /* Mobile View: 2-Column Smooth Rounded Cards */
+@media (max-width: 768px) {
+  .atlys-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    padding: 0 12px !important;
+    margin: 20px auto 40px !important;
+  }
+
+  .country-card {
+    height: 245px !important;
+    border-radius: 24px !important; /* Corners ko second image jaisa smooth gol karne ke liye */
+    overflow: hidden !important;
+  }
+
+  .card-overlay {
+    padding: 12px !important;
+  }
+
+  .flag-circle {
+    width: 24px !important;
+    height: 24px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .country-title {
+    font-size: 0.82rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .meta-3col {
+    gap: 2px !important;
+    padding-top: 6px !important;
+  }
+
+  .meta-3col span {
+    font-size: 0.48rem !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  .meta-3col strong {
+    font-size: 0.58rem !important;
+  }
+
+  .login-lock-pill {
+    padding: 2px 5px !important;
+    font-size: 0.52rem !important;
+    border-radius: 6px !important;
+  }
+
+  .below-card-info {
+    font-size: 0.7rem !important;
+    padding: 6px 2px 0 !important;
+  }
+
+  .below-card-info strong {
+    font-size: 0.75rem !important;
+  }
+}
+
+
   </style>
 </head>
 <body>
