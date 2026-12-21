@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile & Account - Shree Shyam Avenue</title>
+<style>
+  :root {
+    --navy: #10233f;
+    --gold: #e0a541;
+    --saffron: #e2672b;
+    --bg-color: #fdfbf7;
+    --text-color: #10233f;
+    --sub-text: #556275;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --hover-bg: rgba(224, 165, 65, 0.12);
+  }
+
+  body.dark-mode {
+    --bg-color: #0b1626;
+    --text-color: #f1f5f9;
+    --sub-text: #94a3b8;
+    --card-bg: #152842;
+    --border-color: #243b55;
+    --hover-bg: rgba(255, 255, 255, 0.08);
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding-bottom: 40px;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* Top Header */
+  .top-bar {
+    background-color: var(--navy);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .back-link {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 25px auto;
+    padding: 0 15px;
+  }
+
+  /* Auth Card (Shown if not logged in) */
+  .auth-card {
+    background: var(--card-bg);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    border-top: 5px solid var(--saffron);
+    max-width: 420px;
+    margin: 40px auto;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 8px;
+    background: none;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-color);
+    border-bottom: 3px solid transparent;
+  }
+
+  .tab-btn.active {
+    border-bottom: 3px solid var(--saffron);
+    color: var(--saffron);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 6px 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 14px;
+  }
+
+  .btn-primary {
+    background-color: var(--saffron);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .btn-primary:hover { background-color: #c9551e; }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--saffron);
+    color: var(--saffron);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* 1. My Account Banner */
+  .account-banner {
+    background: linear-gradient(135deg, var(--navy), #1c3a63);
+    color: white;
+    padding: 24px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(16, 35, 63, 0.2);
+  }
+
+  .account-banner img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    object-fit: cover;
+    background: white;
+  }
+
+  /* Main Profile List Container */
+  .profile-list {
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .menu-section {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .menu-header {
+    padding: 18px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background 0.2s;
+  }
+
+  .menu-header:hover { background: var(--hover-bg); }
+
+  .menu-icon {
+    font-size: 22px;
+    min-width: 28px;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .menu-text { flex: 1; }
+
+  .menu-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .menu-desc {
+    font-size: 13px;
+    color: var(--sub-text);
+    line-height: 1.4;
+  }
+
+  /* Semi-Options Panel */
+  .semi-panel {
+    display: none;
+    padding: 16px 20px 22px;
+    background: rgba(0,0,0,0.02);
+    border-top: 1px dashed var(--border-color);
+    font-size: 14px;
+  }
+
+  .semi-panel.active { display: block; }
+
+  .sub-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-orange { background: #ffedd5; color: #9a3412; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+
+  .pill-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .pill-btn {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pill-btn.active {
+    background: var(--saffron);
+    color: white;
+    border-color: var(--saffron);
+  }
+
+  .faq-item { margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+  .faq-q { font-weight: 700; color: var(--saffron); margin-bottom: 4px; }
+  .faq-a { font-size: 13px; color: var(--sub-text); }
+
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+  }
+
+  /* Red Logout Row */
+  .logout-row {
+    padding: 18px 20px;
+    color: #dc2626 !important;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logout-row:hover { background: #fee2e2; }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="top-bar">
+  <a href="index.html" class="back-link">← Back to Home</a>
+  <div style="font-weight: bold; font-size: 17px; color: var(--gold);">Shree Shyam Tours</div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION A: SIGN IN / SIGN UP (Visible when Logged Out) -->
+  <div id="authContainer" class="auth-card" style="display:none;">
+    <h3 style="margin-top:0; text-align:center; color:var(--saffron);">Account Access</h3>
+    <p style="font-size:13px; text-align:center; color:var(--sub-text);">Complete tour info aur bookings dekhne ke liye login karein.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabSignIn" onclick="switchAuthTab('signin')">Sign In (Existing)</button>
+      <button class="tab-btn" id="tabSignUp" onclick="switchAuthTab('signup')">New Sign Up</button>
+    </div>
+
+    <!-- 2-Way Sign In -->
+    <div id="signInSection">
+      <label style="font-size:12px; font-weight:bold;">Login Method:</label>
+      <select id="loginMethod" onchange="toggleLoginMethod()">
+        <option value="otp">Mobile Number + OTP</option>
+        <option value="password">Email / Mobile + Password</option>
+      </select>
+      <input type="text" id="loginIdentifier" placeholder="Enter Mobile Number">
+      <div id="loginPassField" style="display:none;">
+        <input type="password" id="loginPassword" placeholder="Enter Password">
+      </div>
+      <div id="loginOtpField" style="display:none;">
+        <input type="text" id="loginOtpInput" placeholder="Enter OTP (Demo: 1234)">
+      </div>
+      <button class="btn-primary" style="width:100%;" id="signInActionBtn" onclick="handleSignIn()">Send OTP</button>
+    </div>
+
+    <!-- Sign Up -->
+    <div id="signUpSection" style="display:none;">
+      <input type="text" id="regName" placeholder="Full Name">
+      <input type="text" id="regContact" placeholder="Email ID or Mobile Number">
+      <input type="password" id="regPassword" placeholder="Create Password">
+      <div id="regOtpBox" style="display:none;">
+        <input type="text" id="regOtpInput" placeholder="Enter OTP (Demo: 1234)">
+      </div>
+      <button class="btn-primary" style="width:100%;" id="signUpActionBtn" onclick="handleSignUp()">Send OTP & Verify</button>
+    </div>
+  </div>
+
+  <!-- SECTION B: COMPLETE PROFILE DASHBOARD (Visible when Logged In) -->
+  <div id="profileDashboard" style="display:none;">
+    
+    <!-- 1. My Account Header -->
+    <div class="account-banner">
+      <img id="bannerDp" src="https://flaticon.com" alt="DP">
+      <div>
+        <div style="font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:1px;">My Account</div>
+        <h2 id="bannerName" style="margin:3px 0; font-size:22px;">Traveler</h2>
+        <div id="bannerContact" style="font-size:13px; opacity:0.9;">user@example.com</div>
+      </div>
+    </div>
+
+    <div class="profile-list">
+
+      <!-- 2. My Profile -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiProfile')">
+          <div class="menu-icon">👤</div>
+          <div class="menu-text">
+            <div class="menu-title">My Profile <span>›</span></div>
+            <div class="menu-desc">Personal details, profile photo, name, email, mobile, date of birth, gender and address.</div>
+          </div>
+        </div>
+        <div id="semiProfile" class="semi-panel">
+          <label>Profile Photo URL (DP):</label>
+          <input type="text" id="profDp" placeholder="Paste image link">
+          <label>Full Name:</label>
+          <input type="text" id="profName">
+          <label>Email Address:</label>
+          <input type="email" id="profEmail" placeholder="explore.shreeshyamtours@gmail.com">
+          <label>Mobile Number:</label>
+          <input type="text" id="profMobile" placeholder="9850158460">
+          <label>Date of Birth:</label>
+          
