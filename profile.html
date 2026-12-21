@@ -337,6 +337,7 @@
     <!-- 1. My Account Header -->
     <div class="account-banner">
       <img id="bannerDp" src="https://flaticon.com" alt="DP">
+      
       <div>
         <div style="font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:1px;">My Account</div>
         <h2 id="bannerName" style="margin:3px 0; font-size:22px;">Traveler</h2>
@@ -365,4 +366,180 @@
           <label>Mobile Number:</label>
           <input type="text" id="profMobile" placeholder="9850158460">
           <label>Date of Birth:</label>
-          
+                    <input type="date" id="profDob">
+          <label>Gender:</label>
+          <select id="profGender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <label>Address:</label>
+          <textarea id="profAddress" rows="2" placeholder="Enter your city / full address"></textarea>
+          <button class="btn-primary" onclick="saveFullProfile()">Save Personal Details</button>
+        </div>
+      </div>
+
+      <!-- 3. My Transactions -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiTx')">
+          <div class="menu-icon">🧾</div>
+          <div class="menu-text">
+            <div class="menu-title">My Transactions <span>›</span></div>
+            <div class="menu-desc">All bookings, railway tickets, flight tickets, hotel bookings, payments, refunds, cancellations and booking status.</div>
+          </div>
+        </div>
+        <div id="semiTx" class="semi-panel">
+          <div class="pill-tabs">
+            <button class="pill-btn active" onclick="filterTx('all', this)">All</button>
+            <button class="pill-btn" onclick="filterTx('tour', this)">Tours</button>
+            <button class="pill-btn" onclick="filterTx('railway', this)">Railway</button>
+            <button class="pill-btn" onclick="filterTx('flight', this)">Flight</button>
+            <button class="pill-btn" onclick="filterTx('hotel', this)">Hotel</button>
+            <button class="pill-btn" onclick="filterTx('refund', this)">Refunds</button>
+          </div>
+          <div id="txList">
+            <div class="sub-card tx-item" data-cat="tour">
+              <div style="display:flex; justify-content:space-between;">
+                <strong>Jaipur Royal Heritage Package</strong>
+                <span class="badge badge-green">Confirmed</span>
+              </div>
+              <div style="font-size:12px; color:var(--sub-text); margin:4px 0;">Booking ID: <b>#SST9021</b> | Date: 12 Jan 2026</div>
+              <div>Amount Paid: <b>₹14,500</b> (UPI)</div>
+            </div>
+            <div class="sub-card tx-item" data-cat="railway">
+              <div style="display:flex; justify-content:space-between;">
+                <strong>Railway Ticket (CSMT → JL)</strong>
+                <span class="badge badge-green">Booked (CNF)</span>
+              </div>
+              <div style="font-size:12px; color:var(--sub-text); margin:4px 0;">PNR / ID: <b>#RLY4412</b> | Date: 05 Feb 2026</div>
+              <div>Amount: <b>₹1,850</b> | 3AC</div>
+            </div>
+            <div class="sub-card tx-item" data-cat="flight">
+              <div style="display:flex; justify-content:space-between;">
+                <strong>Flight Ticket (BOM → GOI)</strong>
+                <span class="badge badge-orange">Payment Pending</span>
+              </div>
+              <div style="font-size:12px; color:var(--sub-text); margin:4px 0;">Booking ID: <b>#FLT7730</b> | Date: 20 Mar 2026</div>
+              <div>Total Amount: <b>₹4,200</b></div>
+            </div>
+            <div class="sub-card tx-item" data-cat="hotel refund">
+              <div style="display:flex; justify-content:space-between;">
+                <strong>Hotel Royal Palace (Cancelled)</strong>
+                <span class="badge badge-red">Refund Credited</span>
+              </div>
+              <div style="font-size:12px; color:var(--sub-text); margin:4px 0;">Booking ID: <b>#HTL3310</b> | Cancelled</div>
+              <div>Refund Amount: <b>₹3,000</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Saved Items -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiSaved')">
+          <div class="menu-icon">♡</div>
+          <div class="menu-text">
+            <div class="menu-title">Saved Items <span>›</span></div>
+            <div class="menu-desc">Wishlist, saved destinations and favourite packages.</div>
+          </div>
+        </div>
+        <div id="semiSaved" class="semi-panel">
+          <div class="sub-card">
+            <strong>Agra & Taj Mahal Tour</strong>
+            <div style="font-size:12px; color:var(--sub-text);">Saved Destination • 2 Days / 1 Night</div>
+          </div>
+          <div class="sub-card">
+            <strong>Jaipur Heritage Package</strong>
+            <div style="font-size:12px; color:var(--sub-text);">Favourite Package • 3 Days / 2 Nights</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Notifications -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiNotif')">
+          <div class="menu-icon">🔔</div>
+          <div class="menu-text">
+            <div class="menu-title">Notifications <span>›</span></div>
+            <div class="menu-desc">Booking updates, payment alerts, offers and announcements.</div>
+          </div>
+        </div>
+        <div id="semiNotif" class="semi-panel">
+          <div class="sub-card"><strong>Booking Update</strong><div style="font-size:12px; color:var(--sub-text);">Aapke Jaipur tour ke liye driver aur AC cab assign kar di gayi hai.</div></div>
+          <div class="sub-card"><strong>Payment Alert</strong><div style="font-size:12px; color:var(--sub-text);">Booking #SST9021 ke liye ₹14,500 ka payment receive ho gaya hai.</div></div>
+          <div class="sub-card"><strong>Offer & Announcement</strong><div style="font-size:12px; color:var(--sub-text);">Group Tours aur International Visa Assistance par special seasonal discounts shuru!</div></div>
+        </div>
+      </div>
+
+      <!-- 6. FAQs -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiFaqs')">
+          <div class="menu-icon">❓</div>
+          <div class="menu-text">
+            <div class="menu-title">FAQs <span>›</span></div>
+            <div class="menu-desc">Booking, payment, cancellation, refund, passport, visa, railway and flight-related questions with answers.</div>
+          </div>
+        </div>
+        <div id="semiFaqs" class="semi-panel">
+          <div class="faq-item"><div class="faq-q">1. Booking & Payment: Package book kaise karein?</div><div class="faq-a">Destination select karke dates bharein aur UPI, Card ya Net Banking se booking confirm karein.</div></div>
+          <div class="faq-item"><div class="faq-q">2. Cancellation & Refund: Refund kitne din mein aata hai?</div><div class="faq-a">Departure se 48 ghante pehle cancel karne par 5–7 working days mein original payment mode mein refund credit hota hai.</div></div>
+          <div class="faq-item"><div class="faq-q">3. Passport & Visa: Kya international tour mein visa help milti hai?</div><div class="faq-a">Ji haan, Shree Shyam Tours tourist visa documentation aur passport appointment mein poori madad karta hai.</div></div>
+          <div class="faq-item"><div class="faq-q">4. Railway & Flight: Kya train aur flight tickets book hoti hain?</div><div class="faq-a">Haan, domestic/international flights aur IRCTC railway tickets dono ki booking facility available hai.</div></div>
+        </div>
+      </div>
+
+      <!-- 7. Help Center -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiHelp')">
+          <div class="menu-icon">🎧</div>
+          <div class="menu-text">
+            <div class="menu-title">Help Center <span>›</span></div>
+            <div class="menu-desc">Contact support, WhatsApp assistance, email support, call support, complaints and ticket tracking.</div>
+          </div>
+        </div>
+        <div id="semiHelp" class="semi-panel">
+          <div class="sub-card">
+            <div>📞 <b>Call Support:</b> <a href="tel:+919850158460">+91 98501 58460</a></div>
+            <div style="margin:6px 0;">💬 <b>WhatsApp Assistance:</b> <a href="https://wa.me" target="_blank">Chat on WhatsApp</a></div>
+            <div>✉️ <b>Email Support:</b> explore.shreeshyamtours@gmail.com</div>
+          </div>
+          <div class="sub-card">
+            <strong>Raise a Complaint / Query</strong>
+            <input type="text" id="compSubject" placeholder="Topic (e.g., Refund, Ticket Issue)">
+            <textarea id="compMsg" rows="2" placeholder="Apni samasya likhein..."></textarea>
+            <button class="btn-primary" onclick="raiseTicket()">Submit Complaint</button>
+          </div>
+          <div class="sub-card">
+            <strong>Ticket Tracking</strong>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input type="text" id="trackIdInput" placeholder="Enter Ticket ID (e.g., TKT104)" style="margin:0;">
+              <button class="btn-primary" onclick="trackTicket()">Track</button>
+            </div>
+            <div id="trackResult" style="font-size:12px; color:green; margin-top:6px; font-weight:bold;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Theme -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiTheme')">
+          <div class="menu-icon">🎨</div>
+          <div class="menu-text">
+            <div class="menu-title">Theme <span>›</span></div>
+            <div class="menu-desc">Light mode, dark mode and system default.</div>
+          </div>
+        </div>
+        <div id="semiTheme" class="semi-panel">
+          <button class="btn-outline" onclick="applyTheme('light')">☀️ Light Mode</button>
+          <button class="btn-outline" onclick="applyTheme('dark')">🌙 Dark Mode</button>
+          <button class="btn-outline" onclick="applyTheme('system')">⚙️ System Default</button>
+        </div>
+      </div>
+
+      <!-- 9. Settings -->
+      <div class="menu-section">
+        <div class="menu-header" onclick="toggleSemi('semiSettings')">
+          <div class="menu-icon">⚙️</div>
+          <div class="menu-text">
+            <div class="menu-title">Settings <span>›</span></div>
+            
