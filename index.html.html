@@ -81,6 +81,127 @@ footer{background:#06172b;color:#cbd5e1;padding:42px 5% 20px;margin-top:70px}
 @media(max-width:520px){.top{justify-content:center}.links{font-size:11px}.hero-inner{padding-top:45px}.search{padding:14px}.tab{padding:9px 10px;font-size:11px}.fields{grid-template-columns:1fr 1fr}.destinations{gap:10px}.destination{height:180px}.services{grid-template-columns:1fr}.portals{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.section{margin:48px auto}.section h2{font-size:25px}}
 </style>
 </head>
+  <style>
+  body.dark-theme { background-color: #0d1b30 !important; color: #f5f5f5 !important; }
+  .auth-btn { background: #e2672b; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+  .profile-wrapper { position: relative; display: inline-block; }
+  .profile-circle {
+    width: 40px; height: 40px; border-radius: 50%; background: #e0a541; color: #10233f;
+    font-weight: bold; font-size: 18px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: 2px solid #fff;
+  }
+  .profile-dropdown {
+    display: none; position: absolute; right: 0; top: 48px; width: 230px;
+    background: #172f54; border: 1px solid #e0a541; border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); z-index: 9999; overflow: hidden;
+  }
+  .profile-dropdown.show { display: block; }
+  .dropdown-header { padding: 10px 14px; background: #0d1d35; border-bottom: 1px solid #284675; color: #fff; }
+  .dropdown-header strong { display: block; color: #e0a541; font-size: 14px; }
+  .dropdown-header span { font-size: 12px; color: #ccc; }
+  .dropdown-item {
+    width: 100%; text-align: left; background: none; border: none; color: #fff;
+    padding: 10px 14px; font-size: 14px; cursor: pointer; display: flex;
+    justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .dropdown-item:hover { background: #224273; }
+  .dropdown-item.logout-item { color: #ff7b7b; font-weight: bold; border-bottom: none; }
+  .info-modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    align-items: center; justify-content: center; z-index: 10000;
+  }
+  .info-modal.open { display: flex; }
+  .modal-box { background: #172f54; color: #fff; border: 1px solid #e0a541; border-radius: 10px; width: 90%; max-width: 420px; padding: 20px; }
+  .modal-close { float: right; background: #e2672b; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+</style>
+
+<div class="info-modal" id="profileModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">X</button>
+    <h3 id="modalTitle" style="color:#e0a541; margin-top:0;"></h3>
+    <div id="modalBody" style="font-size:14px; line-height:1.6;"></div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (localStorage.getItem("siteTheme") === "dark") {
+      document.body.classList.add("dark-theme");
+    }
+    const rightArea = document.getElementById("rightAuthArea");
+    if (!rightArea) return;
+
+    const activeUser = JSON.parse(localStorage.getItem("activeUserSession"));
+    if (activeUser && activeUser.name) {
+      const initial = activeUser.name.charAt(0).toUpperCase();
+      rightArea.innerHTML = `
+        <div class="profile-wrapper">
+          <div class="profile-circle" onclick="toggleProfileMenu()">${initial}</div>
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="dropdown-header">
+              <strong>${activeUser.name}</strong>
+              <span>${activeUser.identifier}</span>
+            </div>
+            <button class="dropdown-item" onclick="openSection('transactions')">Transactions History</button>
+            <button class="dropdown-item" onclick="openSection('support')">Contact Support</button>
+            <button class="dropdown-item" onclick="openSection('faqs')">FAQs</button>
+            <button class="dropdown-item" onclick="toggleTheme()">
+              <span>Theme</span>
+              <span id="themeLabel" style="color:#e0a541;">${document.body.classList.contains("dark-theme") ? "Dark" : "Light"}</span>
+            </button>
+            <button class="dropdown-item logout-item" onclick="logoutUser()">Logout</button>
+          </div>
+        </div>
+      `;
+    } else {
+      rightArea.innerHTML = `<a href="login.html" class="auth-btn">Sign In / Sign Up</a>`;
+    }
+  });
+
+  function toggleProfileMenu() {
+    document.getElementById("profileDropdown").classList.toggle("show");
+  }
+  window.addEventListener("click", function (e) {
+    if (!e.target.closest(".profile-wrapper")) {
+      const d = document.getElementById("profileDropdown");
+      if (d) d.classList.remove("show");
+    }
+  });
+  function toggleTheme() {
+    document.body.classList.toggle("dark-theme");
+    const isDark = document.body.classList.contains("dark-theme");
+    localStorage.setItem("siteTheme", isDark ? "dark" : "light");
+    document.getElementById("themeLabel").textContent = isDark ? "Dark" : "Light";
+  }
+  function openSection(type) {
+    const title = document.getElementById("modalTitle");
+    const body = document.getElementById("modalBody");
+    const user = JSON.parse(localStorage.getItem("activeUserSession"));
+
+    if (type === "transactions") {
+      title.textContent = "Transactions History";
+      body.innerHTML = (user.transactions || []).map(t =>
+        `<div style="border-bottom:1px solid #284675; padding:8px 0;"><strong>${t.item}</strong> (${t.id})<br><small>Date: ${t.date} | Amount: ${t.amount}</small></div>`
+      ).join("") || "<p>No transactions yet.</p>";
+    } else if (type === "support") {
+      title.textContent = "Contact Support";
+      body.innerHTML = `<p><strong>Helpline:</strong> +91 98765 43210</p><p><strong>Email:</strong> support@shreeshyamtours.com</p>`;
+    } else if (type === "faqs") {
+      title.textContent = "FAQs";
+      body.innerHTML = `<p><strong>1. How to book?</strong><br>Select a package and pay token advance.</p><p><strong>2. Login options?</strong><br>Use Email or Mobile with Password or OTP.</p>`;
+    }
+    document.getElementById("profileDropdown").classList.remove("show");
+    document.getElementById("profileModal").classList.add("open");
+  }
+  function closeModal() {
+    document.getElementById("profileModal").classList.remove("open");
+  }
+  function logoutUser() {
+    localStorage.removeItem("activeUserSession");
+    window.location.reload();
+  }
+</script>
+  
 <body>
 <div class="top">
   <span>📍 Jalgaon, Maharashtra</span>
