@@ -1,289 +1,342 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign In / Sign Up - Shree Shyam Avenue</title>
-  <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #10233f;
-      color: #fff;
-      padding: 20px;
-    }
-    .auth-card {
-      background: #172f54;
-      border: 1px solid #e0a541;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 420px;
-      padding: 28px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    }
-    .tabs {
-      display: flex;
-      border-bottom: 2px solid #284675;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      background: none;
-      border: none;
-      color: #ccc;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      color: #e0a541;
-      border-bottom: 3px solid #e2672b;
-    }
-    .form-group { margin-bottom: 15px; }
-    label { display: block; font-size: 13px; margin-bottom: 5px; color: #e0a541; }
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid #35588c;
-      background: #0d1d35;
-      color: #fff;
-      font-size: 14px;
-    }
-    .mode-switch {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-    .mode-btn {
-      flex: 1;
-      padding: 7px;
-      font-size: 12px;
-      border-radius: 5px;
-      border: 1px solid #e0a541;
-      background: transparent;
-      color: #e0a541;
-      cursor: pointer;
-    }
-    .mode-btn.active {
-      background: #e0a541;
-      color: #10233f;
-      font-weight: bold;
-    }
-    .btn-primary {
-      width: 100%;
-      padding: 11px;
-      background: #e2672b;
-      border: none;
-      border-radius: 6px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 5px;
-    }
-    .btn-secondary {
-      background: #284675;
-      color: #fff;
-      border: 1px solid #e0a541;
-      padding: 8px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-      margin-top: 6px;
-    }
-    .hidden { display: none; }
-    .otp-banner {
-      background: #0d1d35;
-      border-left: 4px solid #e0a541;
-      padding: 8px 10px;
-      font-size: 12px;
-      margin-top: 8px;
-      color: #a8f0c6;
-    }
-  </style>
-</head>
-<body>
-
-<div class="auth-card">
-  <!-- Top Switch Tabs -->
-  <div class="tabs">
-    <button class="tab-btn active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
-    <button class="tab-btn" id="tabSignUp" onclick="switchTab('signup')">Sign Up</button>
-  </div>
-
-  <!-- SIGN IN FORM -->
-  <form id="signInForm" onsubmit="handleSignIn(event)">
-    <div class="form-group">
-      <label>Email Address or Mobile Number</label>
-      <input type="text" id="loginIdentifier" placeholder="Enter Email or 10-digit Mobile" required />
-    </div>
-
-    <div class="mode-switch">
-      <button type="button" class="mode-btn active" id="btnPassMode" onclick="setLoginMethod('password')">Login with Password</button>
-      <button type="button" class="mode-btn" id="btnOtpMode" onclick="setLoginMethod('otp')">Login with OTP</button>
-    </div>
-
-    <div class="form-group" id="loginPassBox">
-      <label>Password</label>
-      <input type="password" id="loginPassword" placeholder="Enter your password" />
-    </div>
-
-    <div class="form-group hidden" id="loginOtpBox">
-      <button type="button" class="btn-secondary" onclick="sendOTP('signin')">Send OTP</button>
-      <div id="signinOtpNotice" class="otp-banner hidden"></div>
-      <label style="margin-top:10px;">Enter 6-Digit OTP</label>
-      <input type="text" id="loginOtpInput" maxlength="6" placeholder="Enter OTP" />
-    </div>
-
-    <button type="submit" class="btn-primary">Sign In</button>
-  </form>
-
-  <!-- SIGN UP FORM -->
-  <form id="signUpForm" class="hidden" onsubmit="handleSignUp(event)">
-    <div class="form-group">
-      <label>Full Name</label>
-      <input type="text" id="regName" placeholder="Enter your full name" required />
-    </div>
-
-    <div class="form-group">
-      <label>Email Address or Mobile Number</label>
-      <input type="text" id="regIdentifier" placeholder="Enter Email or 10-digit Mobile" required />
-      <button type="button" class="btn-secondary" onclick="sendOTP('signup')">Verify via OTP</button>
-      <div id="signupOtpNotice" class="otp-banner hidden"></div>
-    </div>
-
-    <div class="form-group">
-      <label>Enter OTP</label>
-      <input type="text" id="regOtpInput" maxlength="6" placeholder="Enter 6-digit OTP" required />
-    </div>
-
-    <div class="form-group">
-      <label>Create Password</label>
-      <input type="password" id="regPassword" placeholder="Create a password" required />
-    </div>
-
-    <button type="submit" class="btn-primary">Create Account</button>
-  </form>
-</div>
-
-<script>
-  let generatedOTP = "";
-  let loginMethod = "password";
-
-  function switchTab(tab) {
-    document.getElementById("signInForm").classList.toggle("hidden", tab !== "signin");
-    document.getElementById("signUpForm").classList.toggle("hidden", tab !== "signup");
-    document.getElementById("tabSignIn").classList.toggle("active", tab === "signin");
-    document.getElementById("tabSignUp").classList.toggle("active", tab === "signup");
-    generatedOTP = "";
+// 1. Modern Ocean-Teal & Sunset-Coral Sleek UI (No Boxy Blocks)
+const style = document.createElement('style');
+style.innerHTML = `
+  :root {
+    --sst-primary: #0f4c5c;      /* Deep Ocean Teal */
+    --sst-primary-dark: #09323d;
+    --sst-accent: #e36414;       /* Warm Sunset Coral */
+    --sst-accent-hover: #c8520a;
+    --sst-sand: #fbf9f5;         /* Soft Champagne Surface */
+    --sst-gold-tint: #f4e8d1;
+    --sst-text-dark: #1e293b;
+    --sst-text-muted: #64748b;
   }
 
-  function setLoginMethod(method) {
-    loginMethod = method;
-    document.getElementById("loginPassBox").classList.toggle("hidden", method !== "password");
-    document.getElementById("loginOtpBox").classList.toggle("hidden", method !== "otp");
-    document.getElementById("btnPassMode").classList.toggle("active", method === "password");
-    document.getElementById("btnOtpMode").classList.toggle("active", method === "otp");
+  /* Floating Sleek Header */
+  .sst-top-auth {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15, 76, 92, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    gap: 10px;
   }
 
-  function isValidIdentifier(value) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phoneRegex = /^[6-9]\d{9}$/;
-    return emailRegex.test(value) || phoneRegex.test(value);
+  .sst-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
   }
 
-  function sendOTP(context) {
-    const identifier = context === "signup"
-      ? document.getElementById("regIdentifier").value.trim()
-      : document.getElementById("loginIdentifier").value.trim();
-
-    if (!isValidIdentifier(identifier)) {
-      alert("Please enter a valid Email Address or 10-digit Mobile Number.");
-      return;
-    }
-
-    // Generate 6-digit OTP (Connect SMS/Email API here for live production)
-    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
-    const noticeBox = document.getElementById(context === "signup" ? "signupOtpNotice" : "signinOtpNotice");
-    noticeBox.classList.remove("hidden");
-    noticeBox.textContent = `Demo OTP sent to ${identifier}: ${generatedOTP}`;
+  .sst-logo-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sst-primary), #1b6b80);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(15, 76, 92, 0.25);
+    flex-shrink: 0;
   }
 
-  function handleSignUp(event) {
-    event.preventDefault();
-    const name = document.getElementById("regName").value.trim();
-    const identifier = document.getElementById("regIdentifier").value.trim().toLowerCase();
-    const otp = document.getElementById("regOtpInput").value.trim();
-    const password = document.getElementById("regPassword").value.trim();
-
-    if (!isValidIdentifier(identifier)) {
-      alert("Please enter a valid Email or 10-digit Mobile Number.");
-      return;
-    }
-    if (!generatedOTP || otp !== generatedOTP) {
-      alert("Invalid or unverified OTP. Please click 'Verify via OTP' and enter the exact code.");
-      return;
-    }
-
-    const accounts = JSON.parse(localStorage.getItem("registeredAccounts") || "[]");
-    if (accounts.some(acc => acc.identifier === identifier)) {
-      alert("An account with this Email or Mobile Number already exists. Please Sign In.");
-      switchTab("signin");
-      return;
-    }
-
-    const newAccount = {
-      name,
-      identifier,
-      password,
-      transactions: [
-        { id: "TXN1001", item: "Welcome Account Created", date: new Date().toLocaleDateString(), amount: "₹0" }
-      ]
-    };
-
-    accounts.push(newAccount);
-    localStorage.setItem("registeredAccounts", JSON.stringify(accounts));
-    localStorage.setItem("activeUserSession", JSON.stringify(newAccount));
-
-    alert("Account created successfully!");
-    window.location.href = "index.html";
+  .sst-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
   }
 
-  function handleSignIn(event) {
-    event.preventDefault();
-    const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
-    const accounts = JSON.parse(localStorage.getItem("registeredAccounts") || "[]");
-    const matchedUser = accounts.find(acc => acc.identifier === identifier);
-
-    if (!matchedUser) {
-      alert("No account found with this Email or Mobile Number. Please Sign Up first.");
-      return;
-    }
-
-    if (loginMethod === "password") {
-      const password = document.getElementById("loginPassword").value.trim();
-      if (matchedUser.password !== password) {
-        alert("Incorrect password. Please try again or use OTP login.");
-        return;
-      }
-    } else {
-      const otp = document.getElementById("loginOtpInput").value.trim();
-      if (!generatedOTP || otp !== generatedOTP) {
-        alert("Invalid OTP. Please click 'Send OTP' and enter the correct code.");
-        return;
-      }
-    }
-
-    localStorage.setItem("activeUserSession", JSON.stringify(matchedUser));
-    window.location.href = "index.html";
+  .sst-brand-text strong {
+    font-size: 13.5px;
+    color: var(--sst-primary-dark);
+    letter-spacing: 0.2px;
   }
-</script>
-</body>
-</html>
 
+  .sst-brand-text span {
+    font-size: 8.5px;
+    color: var(--sst-accent);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* Sleek Pill-Shaped Sign In Button (Right Side) */
+  .sst-mini-signin {
+    background: linear-gradient(135deg, var(--sst-primary), #18667a);
+    color: #ffffff !important;
+    border: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 50px; /* Smooth Pill Shape */
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(15, 76, 92, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .sst-mini-signin:hover {
+    background: linear-gradient(135deg, var(--sst-accent), var(--sst-accent-hover));
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 16px rgba(227, 100, 20, 0.3);
+  }
+
+  /* Logged-In Sleek Profile Capsule */
+  .sst-mini-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sst-sand);
+    color: var(--sst-primary-dark) !important;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 13px 4px 5px;
+    border-radius: 50px;
+    border: 1px solid rgba(15, 76, 92, 0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    white-space: nowrap;
+    transition: all 0.25s ease;
+  }
+
+  .sst-mini-profile:hover {
+    background: var(--sst-gold-tint);
+    transform: translateY(-1px);
+  }
+
+  .sst-mini-profile img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  /* Full-Screen Frosted Glass Blur Overlay */
+  .sst-blur-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 30, 38, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    padding: 16px;
+  }
+
+  .sst-blur-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Modern Soft-Rounded Floating Card (No Sharp Corners) */
+  .sst-auth-card {
+    background: rgba(255, 255, 255, 0.96);
+    width: 100%;
+    max-width: 380px;
+    border-radius: 26px;
+    padding: 28px 24px;
+    box-shadow: 0 25px 60px rgba(9, 30, 38, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--sst-text-dark);
+  }
+
+  .sst-blur-overlay.active .sst-auth-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .sst-close-modal {
+    position: absolute;
+    right: 18px;
+    top: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--sst-text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .sst-close-modal:hover {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  /* Floating Pill Switcher */
+  .sst-auth-tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+  }
+
+  .sst-tab {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    color: var(--sst-text-muted);
+    transition: all 0.3s ease;
+  }
+
+  .sst-tab.active {
+    background: #ffffff;
+    color: var(--sst-primary);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Soft Pill-Styled Inputs (No Boxy Borders) */
+  .sst-input {
+    width: 100%;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    font-size: 13px;
+    background: #f1f5f9;
+    color: var(--sst-text-dark);
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.25s ease;
+  }
+
+  .sst-input:focus {
+    background: #ffffff;
+    border-color: var(--sst-primary);
+    box-shadow: 0 4px 14px rgba(15, 76, 92, 0.12);
+  }
+
+  /* Gradient Action Button */
+  .sst-submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--sst-accent), #f07b2d);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    margin-top: 6px;
+    box-shadow: 0 8px 20px rgba(227, 100, 20, 0.28);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .sst-submit-btn:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 24px rgba(227, 100, 20, 0.38);
+  }
+
+  .sst-fade-field {
+    animation: sstSlideFade 0.35s ease forwards;
+  }
+
+  @keyframes sstSlideFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+`;
+document.head.appendChild(style);
+
+// 2. Modal HTML Inject karein (Usi page par)
+let pendingTargetUrl = null;
+let pendingCallback = null;
+let sstOtpSent = false;
+
+function injectAuthModal() {
+  if (document.getElementById('sstBlurModal')) return;
+
+  const modalHTML = `
+    <div id="sstBlurModal" class="sst-blur-overlay">
+      <div class="sst-auth-card">
+        <span class="sst-close-modal" onclick="closeSstModal()">&times;</span>
+        
+        <div style="text-align:center; margin-bottom:18px;">
+          <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, #0f4c5c, #1b6b80); color:#fff; font-weight:800; font-size:15px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:8px; box-shadow:0 6px 15px rgba(15,76,92,0.25);">SS</div>
+          <h3 style="margin:0 0 4px; font-size:19px; color:#0f4c5c;">Explore With Us</h3>
+          <p style="margin:0; font-size:12px; color:#64748b;">Complete destination info aur bookings ke liye continue karein</p>
+        </div>
+
+        <div class="sst-auth-tabs">
+          <button class="sst-tab active" id="sstTabIn" onclick="switchSstTab('in')">Sign In</button>
+          <button class="sst-tab" id="sstTabUp" onclick="switchSstTab('up')">Create Account</button>
+        </div>
+
+        <!-- SIGN IN (2 Types: Mobile OTP or Password) -->
+        <div id="sstFormIn" class="sst-fade-field">
+          <select id="sstLoginType" class="sst-input" onchange="toggleSstLoginType()">
+            <option value="otp">📱 Login via Mobile OTP</option>
+            <option value="password">🔑 Login via Password</option>
+          </select>
+
+          <input type="text" id="sstInId" class="sst-input" placeholder="Enter Mobile Number">
+          
+          <div id="sstInPassBox" style="display:none;" class="sst-fade-field">
+            <input type="password" id="sstInPass" class="sst-input" placeholder="Enter Your Password">
+          </div>
+
+          <div id="sstInOtpBox" style="display:none;" class="sst-fade-field">
+            <input type="text" id="sstInOtp" class="sst-input" placeholder="Enter 4-Digit OTP (Demo: 1234)">
+          </div>
+
+          <button class="sst-submit-btn" id="sstInBtn" onclick="submitSstSignIn()">Send OTP</button>
+        </div>
+
+        <!-- SIGN UP (Email or Mobile -> Direct OTP) -->
+        <div id="sstFormUp" style="display:none;" class="sst-fade-field">
+          <input type="text" id="sstUpName" class="sst-input" placeholder="Your Full Name">
+          <input type="text" id="sstUpContact" class="sst-input" placeholder="Email ID or Mobile Number">
+          <input type="password" id="sstUpPass" class="sst-input" placeholder="Set a Password">
+          
+          <div id="sstUpOtpBox" style="display:none;" class="sst-fade-field">
+            <input type="text" id="sstUpOtp" class="sst-input" placeholder="Enter OTP sent to Email/Mobile (Demo: 1234)">
+          </div>
+
+          <button class="sst-submit-btn" id="sstUpBtn" onclick="submitSstSignUp()">Send OTP & Verify</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+  document.getElementById('sstBlurModal').addEventListener('click', function (e) {
+    if (e.target === this) closeSstModal();
+  });
+}
+
+// 3. Smooth Open & Close Functions
+window.openSstModal = function (redirectUrl = null, callback = null) {
+  injectAuthModal();
+  pendingTargetUrl = redirectUrl;
+  pendingCallback = callback;
+  sstOtpSent = false;
+  
