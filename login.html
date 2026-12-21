@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Sign Up - Shree Shyam Avenue</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #10233f;
+      color: #fff;
+      padding: 20px;
+    }
+    .auth-card {
+      background: #172f54;
+      border: 1px solid #e0a541;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #284675;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      color: #ccc;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #e0a541;
+      border-bottom: 3px solid #e2672b;
+    }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-size: 13px; margin-bottom: 5px; color: #e0a541; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #35588c;
+      background: #0d1d35;
+      color: #fff;
+      font-size: 14px;
+    }
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 7px;
+      font-size: 12px;
+      border-radius: 5px;
+      border: 1px solid #e0a541;
+      background: transparent;
+      color: #e0a541;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #e0a541;
+      color: #10233f;
+      font-weight: bold;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      background: #e2672b;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    .btn-secondary {
+      background: #284675;
+      color: #fff;
+      border: 1px solid #e0a541;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .hidden { display: none; }
+    .otp-banner {
+      background: #0d1d35;
+      border-left: 4px solid #e0a541;
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-top: 8px;
+      color: #a8f0c6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-card">
+  <!-- Top Switch Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+    <button class="tab-btn" id="tabSignUp" onclick="switchTab('signup')">Sign Up</button>
+  </div>
+
+  <!-- SIGN IN FORM -->
+  <form id="signInForm" onsubmit="handleSignIn(event)">
+    <div class="form-group">
+      <label>Email Address or Mobile Number</label>
+      <input type="text" id="loginIdentifier" placeholder="Enter Email or 10-digit Mobile" required />
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btnPassMode" onclick="setLoginMethod('password')">Login with Password</button>
+      <button type="button" class="mode-btn" id="btnOtpMode" onclick="setLoginMethod('otp')">Login with OTP</button>
+    </div>
+
+    <div class="form-group" id="loginPassBox">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" />
+    </div>
+
+    <div class="form-group hidden" id="loginOtpBox">
+      <button type="button" class="btn-secondary" onclick="sendOTP('signin')">Send OTP</button>
+      <div id="signinOtpNotice" class="otp-banner hidden"></div>
+      <label style="margin-top:10px;">Enter 6-Digit OTP</label>
+      <input type="text" id="loginOtpInput" maxlength="6" placeholder="Enter OTP" />
+    </div>
+
+    <button type="submit" class="btn-primary">Sign In</button>
+  </form>
+
+  <!-- SIGN UP FORM -->
+  <form id="signUpForm" class="hidden" onsubmit="handleSignUp(event)">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="Enter your full name" required />
+    </div>
+
+    <div class="form-group">
+      <label>Email Address or Mobile Number</label>
+      <input type="text" id="regIdentifier" placeholder="Enter Email or 10-digit Mobile" required />
+      <button type="button" class="btn-secondary" onclick="sendOTP('signup')">Verify via OTP</button>
+      <div id="signupOtpNotice" class="otp-banner hidden"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Enter OTP</label>
+      <input type="text" id="regOtpInput" maxlength="6" placeholder="Enter 6-digit OTP" required />
+    </div>
+
+    <div class="form-group">
+      <label>Create Password</label>
+      <input type="password" id="regPassword" placeholder="Create a password" required />
+    </div>
+
+    <button type="submit" class="btn-primary">Create Account</button>
+  </form>
+</div>
+
+<script>
+  let generatedOTP = "";
+  let loginMethod = "password";
+
+  function switchTab(tab) {
+    document.getElementById("signInForm").classList.toggle("hidden", tab !== "signin");
+    document.getElementById("signUpForm").classList.toggle("hidden", tab !== "signup");
+    document.getElementById("tabSignIn").classList.toggle("active", tab === "signin");
+    document.getElementById("tabSignUp").classList.toggle("active", tab === "signup");
+    generatedOTP = "";
+  }
+
+  function setLoginMethod(method) {
+    loginMethod = method;
+    document.getElementById("loginPassBox").classList.toggle("hidden", method !== "password");
+    document.getElementById("loginOtpBox").classList.toggle("hidden", method !== "otp");
+    document.getElementById("btnPassMode").classList.toggle("active", method === "password");
+    document.getElementById("btnOtpMode").classList.toggle("active", method === "otp");
+  }
+
+  function isValidIdentifier(value) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[6-9]\d{9}$/;
+    return emailRegex.test(value) || phoneRegex.test(value);
+  }
+
+  function sendOTP(context) {
+    const identifier = context === "signup"
+      ? document.getElementById("regIdentifier").value.trim()
+      : document.getElementById("loginIdentifier").value.trim();
+
+    if (!isValidIdentifier(identifier)) {
+      alert("Please enter a valid Email Address or 10-digit Mobile Number.");
+      return;
+    }
+
+    // Generate 6-digit OTP (Connect SMS/Email API here for live production)
+    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+    const noticeBox = document.getElementById(context === "signup" ? "signupOtpNotice" : "signinOtpNotice");
+    noticeBox.classList.remove("hidden");
+    noticeBox.textContent = `Demo OTP sent to ${identifier}: ${generatedOTP}`;
+  }
+
+  function handleSignUp(event) {
+    event.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const identifier = document.getElementById("regIdentifier").value.trim().toLowerCase();
+    const otp = document.getElementById("regOtpInput").value.trim();
+    const password = document.getElementById("regPassword").value.trim();
+
+    if (!isValidIdentifier(identifier)) {
+      alert("Please enter a valid Email or 10-digit Mobile Number.");
+      return;
+    }
+    if (!generatedOTP || otp !== generatedOTP) {
+      alert("Invalid or unverified OTP. Please click 'Verify via OTP' and enter the exact code.");
+      return;
+    }
+
+    const accounts = JSON.parse(localStorage.getItem("registeredAccounts") || "[]");
+    if (accounts.some(acc => acc.identifier === identifier)) {
+      alert("An account with this Email or Mobile Number already exists. Please Sign In.");
+      switchTab("signin");
+      return;
+    }
+
+    const newAccount = {
+      name,
+      identifier,
+      password,
+      transactions: [
+        { id: "TXN1001", item: "Welcome Account Created", date: new Date().toLocaleDateString(), amount: "₹0" }
+      ]
+    };
+
+    accounts.push(newAccount);
+    localStorage.setItem("registeredAccounts", JSON.stringify(accounts));
+    localStorage.setItem("activeUserSession", JSON.stringify(newAccount));
+
+    alert("Account created successfully!");
+    window.location.href = "index.html";
+  }
+
+  function handleSignIn(event) {
+    event.preventDefault();
+    const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+    const accounts = JSON.parse(localStorage.getItem("registeredAccounts") || "[]");
+    const matchedUser = accounts.find(acc => acc.identifier === identifier);
+
+    if (!matchedUser) {
+      alert("No account found with this Email or Mobile Number. Please Sign Up first.");
+      return;
+    }
+
+    if (loginMethod === "password") {
+      const password = document.getElementById("loginPassword").value.trim();
+      if (matchedUser.password !== password) {
+        alert("Incorrect password. Please try again or use OTP login.");
+        return;
+      }
+    } else {
+      const otp = document.getElementById("loginOtpInput").value.trim();
+      if (!generatedOTP || otp !== generatedOTP) {
+        alert("Invalid OTP. Please click 'Send OTP' and enter the correct code.");
+        return;
+      }
+    }
+
+    localStorage.setItem("activeUserSession", JSON.stringify(matchedUser));
+    window.location.href = "index.html";
+  }
+</script>
+</body>
+</html>
+
