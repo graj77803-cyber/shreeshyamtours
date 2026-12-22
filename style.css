@@ -166,3 +166,96 @@ footer { background: var(--navy); color: rgba(255, 255, 255, 0.75); text-align: 
     url("frontpage.jpg.jpg") center/cover no-repeat !important;
   position: relative;
 }
+/* =========================================
+   MOBILE RESPONSIVE DESIGN (SHREE SHYAM)
+   ========================================= */
+@media (max-width: 768px) {
+
+  /* 1. Navbar & Links */
+  .navbar {
+    flex-direction: column;
+    padding: 12px 4%;
+    gap: 10px;
+    position: relative;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 15px;
+    width: 100%;
+  }
+
+  .nav-links a {
+    font-size: 0.88rem;
+  }
+
+  /* 2. Top Info Bar (Agar alag div hai) */
+  header > div:first-child,
+  .top-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    padding: 8px 4%;
+  }
+
+  /* 3. Hero Section Text */
+  .hero, .hero-section {
+    padding: 40px 5% 70px !important;
+    text-align: center;
+  }
+
+  .hero h1, h1 {
+    font-size: 2rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero p {
+    font-size: 0.95rem !important;
+  }
+
+  /* 4. Booking Box & Tabs (Flights, Hotels, Trains...) */
+  .booking-box, .search-box, .booking-card, .tab-container {
+    width: 94% !important;
+    margin: -40px auto 25px !important;
+    padding: 15px !important;
+  }
+
+  .tabs, .booking-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .tabs button, .booking-tabs button {
+    flex: 1 1 30%;
+    font-size: 0.82rem;
+    padding: 8px 6px;
+  }
+
+  /* 5. Form Inputs (From, To, Date, Passengers) */
+  form, .form-grid, .input-group, .search-form {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  input, select, button[type="submit"] {
+    width: 100% !important;
+  }
+
+  /* 6. Cards / Tour Packages Grid (Domestic & International) */
+  .cards, .grid, .packages-grid, .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    padding: 0 4%;
+  }
+}
