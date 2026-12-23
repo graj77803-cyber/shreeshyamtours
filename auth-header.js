@@ -1,8 +1,12 @@
 (function () {
-  if (window.__sstGlobalInit) return;
-  window.__sstGlobalInit = true;
+  if (window.__sstConnectedAuth) return;
+  window.__sstConnectedAuth = true;
 
   var css = [
+    '.sst-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:50px;background:#fff;border:1.5px solid #0f4c5c;cursor:pointer;font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;font-weight:700;color:#09323d;text-decoration:none;box-shadow:0 4px 12px rgba(9,50,61,.08);transition:.2s;}',
+    '.sst-pill:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,76,92,.16);}',
+    '.sst-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0f4c5c,#1b6b80);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}',
+    '.sst-av.on{background:linear-gradient(135deg,#e36414,#f07b2d);}',
     '.sst-blur-bg{position:fixed;inset:0;z-index:9999999;background:rgba(9,50,61,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;font-family:"Segoe UI",system-ui,sans-serif;}',
     '.sst-blur-bg.open{display:flex;}',
     '.sst-card{background:#fff;width:100%;max-width:400px;max-height:92vh;overflow-y:auto;border-radius:24px;padding:26px 22px 22px;position:relative;box-shadow:0 24px 60px rgba(9,50,61,.38);color:#1e293b;box-sizing:border-box;}',
@@ -21,22 +25,17 @@
     '.sst-cap-box{background:#09323d;color:#ffd166;font-family:monospace;font-size:16px;font-weight:900;letter-spacing:3px;padding:7px 12px;border-radius:10px;text-decoration:line-through;user-select:none;}',
     '.sst-btn{width:100%;padding:12px;border:none;border-radius:50px;background:linear-gradient(135deg,#e36414,#f07b2d);color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:6px;box-shadow:0 8px 20px rgba(227,100,20,.25);}',
     '.sst-btn:hover{background:#c8520a;}',
-    '.sst-err{color:#dc2626;font-size:12px;margin-top:6px;text-align:center;font-weight:600;}',
-    '.sst-pill-btn{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:50px;background:#fff;border:1.5px solid #0f4c5c;cursor:pointer;font-size:13px;font-weight:700;color:#09323d;text-decoration:none;}',
-    '.sst-av-dot{width:26px;height:26px;border-radius:50%;background:#0f4c5c;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}',
-    '.sst-av-dot.on{background:#e36414;}'
+    '.sst-err{color:#dc2626;font-size:12px;margin-top:6px;text-align:center;font-weight:600;}'
   ].join('');
 
   var s = document.createElement('style');
   s.textContent = css;
   document.head.appendChild(s);
 
-  var _cap = '', _otp = '', _tmp = null, _afterCallback = null;
+  var _cap = '', _otp = '', _tmp = null, _cb = null;
 
   function buildModal() {
     if (document.getElementById('sstGlobalBg')) return;
-
-    // Hide any old duplicate spgModal if present
     var oldModal = document.getElementById('spgModal');
     if (oldModal) oldModal.style.display = 'none';
 
@@ -47,7 +46,7 @@
           '<button type="button" class="sst-close" id="sstCloseX">X</button>' +
           '<div class="sst-badge">SS</div>' +
           '<h3 id="sstTitle" style="text-align:center;margin:0;color:#09323d;font-size:19px;">Welcome Back</h3>' +
-          '<p id="sstSub" style="text-align:center;margin:4px 0 0;color:#64748b;font-size:12px;">Sign in once to unlock all Domestic &amp; International packages</p>' +
+          '<p id="sstSub" style="text-align:center;margin:4px 0 0;color:#64748b;font-size:12px;">Sign in once to access all packages &amp; profile</p>' +
           '<div class="sst-tabs" id="sstTabBar">' +
             '<button type="button" class="sst-tab act" id="sstTabIn">Sign In</button>' +
             '<button type="button" class="sst-tab" id="sstTabUp">Create Account</button>' +
@@ -74,7 +73,7 @@
             '<label class="sst-lbl">Security Captcha *</label>' +
             '<div class="sst-cap-row">' +
               '<span class="sst-cap-box" id="sstCapCode">74920</span>' +
-              '<button type="button" id="sstCapRefresh" style="padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;cursor:pointer;font-weight:700;">↻</button>' +
+              '<button type="button" id="sstCapRefresh" style="padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;cursor:pointer;font-weight:700;">Refresh</button>' +
               '<input id="sstCapInput" class="sst-in" style="margin:0;" placeholder="Enter code" required>' +
             '</div>' +
             '<button class="sst-btn" type="submit">Verify Captcha &amp; Send OTP</button>' +
@@ -114,7 +113,8 @@
         name: document.getElementById('sstUpName').value.trim(),
         contact: document.getElementById('sstUpContact').value.trim(),
         dob: document.getElementById('sstUpDob').value,
-        password: p1
+        password: p1,
+        joined: new Date().toLocaleDateString()
       };
       _otp = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById('sstFormUp').style.display = 'none';
@@ -127,22 +127,15 @@
     document.getElementById('sstFormOtp').addEventListener('submit', function (e) {
       e.preventDefault();
       if (document.getElementById('sstOtpInput').value.trim() !== _otp) {
-        document.getElementById('sstErrOtp').textContent = 'Invalid OTP! Please enter the 6-digit code shown above.';
+        document.getElementById('sstErrOtp').textContent = 'Invalid OTP! Enter the 6-digit code shown above.';
         return;
       }
-      completeLogin(_tmp);
+      finishLogin(_tmp);
     });
 
     document.getElementById('sstFormIn').addEventListener('submit', function (e) {
       e.preventDefault();
       var c = document.getElementById('sstInContact').value.trim();
+      var p = document.getElementById('sstInPass').value;
       var reg = JSON.parse(localStorage.getItem('sst_reg') || 'null');
-      var u = (reg && reg.contact === c) ? reg : { name: c.split('@')[0], contact: c };
-      completeLogin(u);
-    });
-  }
-
-  function completeLogin(userObj) {
-    localStorage.setItem('sst_user', JSON.stringify(userObj));
-    localStorage.setItem('sst_reg', JSON.stringify(userObj));
-    // Also sync with old spg keys so existing destination cards unlock automatically
+      if (reg && reg.contact === c && reg.password && reg.password !== p) {
