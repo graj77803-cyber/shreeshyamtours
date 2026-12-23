@@ -1,3 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Shree Shyam Avenue</title>
+</head>
+<body>
+<script>
 // 1. Modern Ocean-Teal & Sunset-Coral Sleek UI (No Boxy Blocks)
 const style = document.createElement('style');
 style.innerHTML = `
@@ -339,4 +348,11 @@ window.openSstModal = function (redirectUrl = null, callback = null) {
   pendingTargetUrl = redirectUrl;
   pendingCallback = callback;
   sstOtpSent = false;
-  
+    // पेज खुलते ही पॉपअप अपने आप दिखाने के लिए
+  window.addEventListener('DOMContentLoaded', () => {
+    if (typeof openSstModal === 'function') openSstModal('index.html');
+  });
+</script>
+</body>
+</html>
+
