@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - Shree Shyam Tours</title>
+  <style>
+    :root { --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --accent: #0d9488; }
+    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); transition: 0.3s; }
+    .topbar { background: #10233f; color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: #e0a541; text-decoration: none; font-weight: 600; }
+    .container { max-width: 960px; margin: 28px auto; padding: 0 16px; display: grid; grid-template-columns: 240px 1fr; gap: 20px; }
+    @media (max-width: 720px) { .container { grid-template-columns: 1fr; } }
+    .sidebar, .content { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .menu-btn { width: 100%; text-align: left; padding: 11px 14px; border: none; background: transparent; color: var(--text); border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; margin-bottom: 6px; display: block; }
+    .menu-btn.active { background: var(--accent); color: white; font-weight: 600; }
+    .logout-btn { width: 100%; padding: 11px; border: none; background: #ef4444; color: white; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .info-row { padding: 12px 0; border-bottom: 1px solid rgba(148,163,184,0.2); }
+    .badge { background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <strong>Shree Shyam Tours — Account</strong>
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+      <button class="menu-btn active" onclick="showTab('overview', this)">👤 My Profile</button>
+      <button class="menu-btn" onclick="showTab('bookings', this)">🧳 Bookings & Transactions</button>
+      <button class="menu-btn" onclick="showTab('settings', this)">⚙️ Theme & Settings</button>
+      <button class="menu-btn" onclick="showTab('privacy', this)">🔒 Privacy & Security</button>
+      <button class="menu-btn" onclick="showTab('help', this)">❓ FAQs & Help Center</button>
+      <button class="menu-btn" onclick="showTab('about', this)">ℹ️ About Us</button>
+      <button class="logout-btn" onclick="logoutUser()">🚪 Logout</button>
+    </div>
+
+    <div class="content">
+      <div id="overview" class="section active">
+        <h2 style="margin-top:0;">Profile Details</h2>
+        <div id="profileInfo"></div>
+      </div>
+
+      <div id="bookings" class="section">
+        <h2 style="margin-top:0;">Bookings & Transactions</h2>
+        <p style="color:var(--muted);">Abhi tak aapki koi active tour booking nahi hai. <a href="explore.html" style="color:var(--accent);">Explore Tours</a> par jaakar apna pehla trip book karein!</p>
+      </div>
+
+      <div id="settings" class="section">
+        <h2 style="margin-top:0;">Theme & Preferences</h2>
+        <p>Dashboard Theme badlein:</p>
+        <button onclick="toggleTheme()" style="background:var(--accent); color:white; border:none; padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600;">Switch Light / Dark Mode</button>
+      </div>
+
+      <div id="privacy" class="section">
+        <h2 style="margin-top:0;">Privacy & Security</h2>
+        <p style="color:var(--muted);">Aapka account data aapke browser session mein surakshit hai. Password update ya account delete karne ke liye neeche click karein:</p>
+        <button onclick="deleteAccount()" style="background:#dc2626; color:white; border:none; padding:9px 16px; border-radius:8px; cursor:pointer;">Delete My Account</button>
+      </div>
+
+      <div id="help" class="section">
+        <h2 style="margin-top:0;">FAQs & Help Center</h2>
+        <p><strong>Q1: Tour package kaise book karein?</strong><br><span style="color:var(--muted);">Explore ya Details page par apni pasandida destination chunein aur Booking form bharein.</span></p>
+        <p><strong>Q2: Support se kaise judein?</strong><br><span style="color:var(--muted);">Aap home page par AI Travel Assistant se turant madad le sakte hain.</span></p>
+      </div>
+
+      <div id="about" class="section">
+        <h2 style="margin-top:0;">About Shree Shyam Tours</h2>
+        <p style="color:var(--muted);">Shree Shyam Tours bharosemand domestic aur international tour packages, comfortable stays, aur complete travel guidance pradan karta hai.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("sst_user"));
+    if (!user || !user.isLoggedIn) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("profileInfo").innerHTML = `
+        <div class="info-row"><strong>Full Name:</strong> ${user.name}</div>
+        <div class="info-row"><strong>Email / Mobile:</strong> ${user.contact}</div>
+        <div class="info-row"><strong>Member Since:</strong> ${user.joinedDate}</div>
+        <div class="info-row"><strong>Status:</strong> <span class="badge">Verified Member ✓</span></div>
+      `;
+    }
+
+    function showTab(tabId, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+    }
+
+    function logoutUser() {
+      user.isLoggedIn = false;
+      localStorage.setItem("sst_user", JSON.stringify(user));
+      window.location.href = "index.html";
+    }
+
+    function deleteAccount() {
+      if (confirm("Kya aap sach mein apna account delete karna chahte hain?")) {
+        localStorage.removeItem("sst_user");
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+</body>
+</html>
+
