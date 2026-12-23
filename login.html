@@ -4,357 +4,156 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Shree Shyam Avenue</title>
+  <style>
+    :root {
+      --sst-primary: #0f4c5c;
+      --sst-primary-dark: #09323d;
+      --sst-accent: #e36414;
+      --sst-accent-hover: #c8520a;
+      --sst-text-dark: #1e293b;
+      --sst-text-muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #09323d, #0f4c5c);
+      padding: 16px;
+    }
+    .sst-auth-card {
+      background: rgba(255, 255, 255, 0.97);
+      width: 100%;
+      max-width: 380px;
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      text-align: center;
+    }
+    .sst-close-modal {
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--sst-text-muted);
+      font-size: 18px;
+    }
+    .sst-logo {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sst-primary), #1b6b80);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h2 { margin: 0 0 4px; color: var(--sst-primary-dark); font-size: 20px; }
+    p { margin: 0 0 20px; color: var(--sst-text-muted); font-size: 12.5px; }
+    .sst-tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+    .sst-tab {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 50px;
+      background: transparent;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--sst-text-muted);
+      cursor: pointer;
+    }
+    .sst-tab.active {
+      background: #fff;
+      color: var(--sst-primary);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .sst-input {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 13.5px;
+      background: #f8fafc;
+      outline: none;
+    }
+    .sst-input:focus {
+      background: #fff;
+      border-color: var(--sst-primary);
+    }
+    .sst-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--sst-accent), #f07b2d);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 8px 20px rgba(227, 100, 20, 0.25);
+    }
+    .sst-btn:hover { background: var(--sst-accent-hover); }
+  </style>
 </head>
 <body>
+
+<div class="sst-auth-card">
+  <a href="index.html" class="sst-close-modal" title="Back to Home">&times;</a>
+  <div class="sst-logo">SS</div>
+  <h2>Explore With Us</h2>
+  <p>Complete destination info aur bookings ke liye continue karein</p>
+
+  <div class="sst-tabs">
+    <button class="sst-tab active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+    <button class="sst-tab" id="tabSignUp" onclick="switchTab('signup')">Create Account</button>
+  </div>
+
+  <form onsubmit="handleAuth(event)">
+    <input type="text" id="userName" class="sst-input" placeholder="Full Name" style="display:none;">
+    <input type="text" id="userContact" class="sst-input" placeholder="Mobile Number or Email" required>
+    <input type="password" id="userPass" class="sst-input" placeholder="Password" required>
+    <button type="submit" class="sst-btn" id="submitBtn">Sign In</button>
+  </form>
+</div>
+
 <script>
-// 1. Modern Ocean-Teal & Sunset-Coral Sleek UI (No Boxy Blocks)
-const style = document.createElement('style');
-style.innerHTML = `
-  :root {
-    --sst-primary: #0f4c5c;      /* Deep Ocean Teal */
-    --sst-primary-dark: #09323d;
-    --sst-accent: #e36414;       /* Warm Sunset Coral */
-    --sst-accent-hover: #c8520a;
-    --sst-sand: #fbf9f5;         /* Soft Champagne Surface */
-    --sst-gold-tint: #f4e8d1;
-    --sst-text-dark: #1e293b;
-    --sst-text-muted: #64748b;
+  let mode = 'signin';
+  function switchTab(selected) {
+    mode = selected;
+    document.getElementById('tabSignIn').classList.toggle('active', mode === 'signin');
+    document.getElementById('tabSignUp').classList.toggle('active', mode === 'signup');
+    document.getElementById('userName').style.display = mode === 'signup' ? 'block' : 'none';
+    document.getElementById('submitBtn').innerText = mode === 'signup' ? 'Create Account' : 'Sign In';
   }
 
-  /* Floating Sleek Header */
-  .sst-top-auth {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 18px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(15, 76, 92, 0.08);
-    position: sticky;
-    top: 0;
-    z-index: 999;
-    gap: 10px;
+  function handleAuth(e) {
+    e.preventDefault();
+    const contact = document.getElementById('userContact').value;
+    const name = document.getElementById('userName').value || contact;
+    localStorage.setItem('sst_user', JSON.stringify({ name: name, contact: contact }));
+    window.location.href = 'index.html';
   }
-
-  .sst-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-  }
-
-  .sst-logo-circle {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--sst-primary), #1b6b80);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 10px rgba(15, 76, 92, 0.25);
-    flex-shrink: 0;
-  }
-
-  .sst-brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-  }
-
-  .sst-brand-text strong {
-    font-size: 13.5px;
-    color: var(--sst-primary-dark);
-    letter-spacing: 0.2px;
-  }
-
-  .sst-brand-text span {
-    font-size: 8.5px;
-    color: var(--sst-accent);
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  /* Sleek Pill-Shaped Sign In Button (Right Side) */
-  .sst-mini-signin {
-    background: linear-gradient(135deg, var(--sst-primary), #18667a);
-    color: #ffffff !important;
-    border: none;
-    cursor: pointer;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 7px 16px;
-    border-radius: 50px; /* Smooth Pill Shape */
-    white-space: nowrap;
-    letter-spacing: 0.3px;
-    box-shadow: 0 4px 12px rgba(15, 76, 92, 0.2);
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  }
-
-  .sst-mini-signin:hover {
-    background: linear-gradient(135deg, var(--sst-accent), var(--sst-accent-hover));
-    transform: translateY(-1.5px);
-    box-shadow: 0 6px 16px rgba(227, 100, 20, 0.3);
-  }
-
-  /* Logged-In Sleek Profile Capsule */
-  .sst-mini-profile {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--sst-sand);
-    color: var(--sst-primary-dark) !important;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 13px 4px 5px;
-    border-radius: 50px;
-    border: 1px solid rgba(15, 76, 92, 0.15);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    white-space: nowrap;
-    transition: all 0.25s ease;
-  }
-
-  .sst-mini-profile:hover {
-    background: var(--sst-gold-tint);
-    transform: translateY(-1px);
-  }
-
-  .sst-mini-profile img {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  /* Full-Screen Frosted Glass Blur Overlay */
-  .sst-blur-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(9, 30, 38, 0.55);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 99999;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.35s ease, visibility 0.35s ease;
-    padding: 16px;
-  }
-
-  .sst-blur-overlay.active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  /* Modern Soft-Rounded Floating Card (No Sharp Corners) */
-  .sst-auth-card {
-    background: rgba(255, 255, 255, 0.96);
-    width: 100%;
-    max-width: 380px;
-    border-radius: 26px;
-    padding: 28px 24px;
-    box-shadow: 0 25px 60px rgba(9, 30, 38, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    position: relative;
-    transform: translateY(30px) scale(0.95);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--sst-text-dark);
-  }
-
-  .sst-blur-overlay.active .sst-auth-card {
-    transform: translateY(0) scale(1);
-  }
-
-  .sst-close-modal {
-    position: absolute;
-    right: 18px;
-    top: 16px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #f1f5f9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    color: var(--sst-text-muted);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .sst-close-modal:hover {
-    background: #fee2e2;
-    color: #dc2626;
-  }
-
-  /* Floating Pill Switcher */
-  .sst-auth-tabs {
-    display: flex;
-    background: #f1f5f9;
-    padding: 4px;
-    border-radius: 50px;
-    margin-bottom: 20px;
-  }
-
-  .sst-tab {
-    flex: 1;
-    padding: 8px 12px;
-    background: transparent;
-    border: none;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 12.5px;
-    cursor: pointer;
-    color: var(--sst-text-muted);
-    transition: all 0.3s ease;
-  }
-
-  .sst-tab.active {
-    background: #ffffff;
-    color: var(--sst-primary);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-  }
-
-  /* Soft Pill-Styled Inputs (No Boxy Borders) */
-  .sst-input {
-    width: 100%;
-    padding: 11px 16px;
-    margin-bottom: 12px;
-    border: 1.5px solid transparent;
-    border-radius: 14px;
-    font-size: 13px;
-    background: #f1f5f9;
-    color: var(--sst-text-dark);
-    box-sizing: border-box;
-    outline: none;
-    transition: all 0.25s ease;
-  }
-
-  .sst-input:focus {
-    background: #ffffff;
-    border-color: var(--sst-primary);
-    box-shadow: 0 4px 14px rgba(15, 76, 92, 0.12);
-  }
-
-  /* Gradient Action Button */
-  .sst-submit-btn {
-    width: 100%;
-    background: linear-gradient(135deg, var(--sst-accent), #f07b2d);
-    color: #ffffff;
-    border: none;
-    padding: 12px;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 13.5px;
-    letter-spacing: 0.4px;
-    cursor: pointer;
-    margin-top: 6px;
-    box-shadow: 0 8px 20px rgba(227, 100, 20, 0.28);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .sst-submit-btn:hover {
-    transform: translateY(-1.5px);
-    box-shadow: 0 10px 24px rgba(227, 100, 20, 0.38);
-  }
-
-  .sst-fade-field {
-    animation: sstSlideFade 0.35s ease forwards;
-  }
-
-  @keyframes sstSlideFade {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-`;
-document.head.appendChild(style);
-
-// 2. Modal HTML Inject karein (Usi page par)
-let pendingTargetUrl = null;
-let pendingCallback = null;
-let sstOtpSent = false;
-
-function injectAuthModal() {
-  if (document.getElementById('sstBlurModal')) return;
-
-  const modalHTML = `
-    <div id="sstBlurModal" class="sst-blur-overlay">
-      <div class="sst-auth-card">
-        <span class="sst-close-modal" onclick="closeSstModal()">&times;</span>
-        
-        <div style="text-align:center; margin-bottom:18px;">
-          <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, #0f4c5c, #1b6b80); color:#fff; font-weight:800; font-size:15px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:8px; box-shadow:0 6px 15px rgba(15,76,92,0.25);">SS</div>
-          <h3 style="margin:0 0 4px; font-size:19px; color:#0f4c5c;">Explore With Us</h3>
-          <p style="margin:0; font-size:12px; color:#64748b;">Complete destination info aur bookings ke liye continue karein</p>
-        </div>
-
-        <div class="sst-auth-tabs">
-          <button class="sst-tab active" id="sstTabIn" onclick="switchSstTab('in')">Sign In</button>
-          <button class="sst-tab" id="sstTabUp" onclick="switchSstTab('up')">Create Account</button>
-        </div>
-
-        <!-- SIGN IN (2 Types: Mobile OTP or Password) -->
-        <div id="sstFormIn" class="sst-fade-field">
-          <select id="sstLoginType" class="sst-input" onchange="toggleSstLoginType()">
-            <option value="otp">📱 Login via Mobile OTP</option>
-            <option value="password">🔑 Login via Password</option>
-          </select>
-
-          <input type="text" id="sstInId" class="sst-input" placeholder="Enter Mobile Number">
-          
-          <div id="sstInPassBox" style="display:none;" class="sst-fade-field">
-            <input type="password" id="sstInPass" class="sst-input" placeholder="Enter Your Password">
-          </div>
-
-          <div id="sstInOtpBox" style="display:none;" class="sst-fade-field">
-            <input type="text" id="sstInOtp" class="sst-input" placeholder="Enter 4-Digit OTP (Demo: 1234)">
-          </div>
-
-          <button class="sst-submit-btn" id="sstInBtn" onclick="submitSstSignIn()">Send OTP</button>
-        </div>
-
-        <!-- SIGN UP (Email or Mobile -> Direct OTP) -->
-        <div id="sstFormUp" style="display:none;" class="sst-fade-field">
-          <input type="text" id="sstUpName" class="sst-input" placeholder="Your Full Name">
-          <input type="text" id="sstUpContact" class="sst-input" placeholder="Email ID or Mobile Number">
-          <input type="password" id="sstUpPass" class="sst-input" placeholder="Set a Password">
-          
-          <div id="sstUpOtpBox" style="display:none;" class="sst-fade-field">
-            <input type="text" id="sstUpOtp" class="sst-input" placeholder="Enter OTP sent to Email/Mobile (Demo: 1234)">
-          </div>
-
-          <button class="sst-submit-btn" id="sstUpBtn" onclick="submitSstSignUp()">Send OTP & Verify</button>
-        </div>
-      </div>
-    </div>
-  `;
-  document.body.insertAdjacentHTML('beforeend', modalHTML);
-
-  document.getElementById('sstBlurModal').addEventListener('click', function (e) {
-    if (e.target === this) closeSstModal();
-  });
-}
-
-// 3. Smooth Open & Close Functions
-window.openSstModal = function (redirectUrl = null, callback = null) {
-  injectAuthModal();
-  pendingTargetUrl = redirectUrl;
-  pendingCallback = callback;
-  sstOtpSent = false;
-    // Automatically open the login popup when login.html loads
-  window.onload = function() {
-    if (typeof openSstModal === 'function') {
-      openSstModal('index.html');
-    }
-  };
 </script>
+
 </body>
 </html>
-
