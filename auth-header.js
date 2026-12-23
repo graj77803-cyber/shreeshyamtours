@@ -80,3 +80,9 @@ function openAuthModal() {
 function closeAuthModal() {
   document.getElementById("sstAuthModal").style.display = "none";
 }
+// Line 83 se paste karein:
+if (window.location.search.includes("auth=open")) {
+  window.addEventListener("load", function () {
+    openAuthModal();
+  });
+}
