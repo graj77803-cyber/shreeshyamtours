@@ -3,116 +3,292 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile - Shree Shyam Tours</title>
+  <title>My Profile — Shree Shyam Tours</title>
   <style>
-    :root { --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --accent: #0d9488; }
-    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
-    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); transition: 0.3s; }
-    .topbar { background: #10233f; color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .topbar a { color: #e0a541; text-decoration: none; font-weight: 600; }
-    .container { max-width: 960px; margin: 28px auto; padding: 0 16px; display: grid; grid-template-columns: 240px 1fr; gap: 20px; }
-    @media (max-width: 720px) { .container { grid-template-columns: 1fr; } }
-    .sidebar, .content { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
-    .menu-btn { width: 100%; text-align: left; padding: 11px 14px; border: none; background: transparent; color: var(--text); border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; margin-bottom: 6px; display: block; }
-    .menu-btn.active { background: var(--accent); color: white; font-weight: 600; }
-    .logout-btn { width: 100%; padding: 11px; border: none; background: #ef4444; color: white; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 14px; }
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f4c5c;
+      --accent: #e36414;
+    }
+    body.dark {
+      --bg: #0b1320;
+      --card: #152238;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #24344d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s;
+    }
+    .topbar {
+      background: #10233f;
+      color: #ffffff;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.4px; }
+    .brand-title span { color: #e0a541; }
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 16px;
+      border-radius: 50px;
+      transition: 0.2s;
+    }
+    .back-link:hover { background: rgba(255,255,255,0.22); }
+
+    .container {
+      max-width: 1020px;
+      margin: 32px auto;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .sidebar, .content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .user-brief {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #197288);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .user-brief h4 { margin: 0; font-size: 15px; }
+    .user-brief p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .menu-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .menu-btn:hover { background: rgba(15, 76, 92, 0.08); }
+    .menu-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .logout-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      background: #fee2e2;
+      color: #dc2626;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: 0.2s;
+    }
+    .logout-btn:hover { background: #dc2626; color: #ffffff; }
+
     .section { display: none; }
     .section.active { display: block; }
-    .info-row { padding: 12px 0; border-bottom: 1px solid rgba(148,163,184,0.2); }
-    .badge { background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .section h2 { margin: 0 0 6px; font-size: 20px; }
+    .section-sub { margin: 0 0 20px; font-size: 13.5px; color: var(--muted); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-box {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(148, 163, 184, 0.04);
+    }
+    .info-box label {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .info-box span { font-size: 15px; font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item h4 { margin: 0 0 6px; font-size: 15px; }
+    .faq-item p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <strong>Shree Shyam Tours — Account</strong>
-    <a href="index.html">← Back to Home</a>
+    <div class="brand-title">SHREE SHYAM <span>AVENUE</span></div>
+    <a href="index.html" class="back-link">← Back to Home</a>
   </div>
 
   <div class="container">
     <div class="sidebar">
+      <div class="user-brief">
+        <div class="avatar-circle" id="sideAvatar">U</div>
+        <div>
+          <h4 id="sideName">Traveler</h4>
+          <p id="sideContact">Member</p>
+        </div>
+      </div>
+
       <button class="menu-btn active" onclick="showTab('overview', this)">👤 My Profile</button>
       <button class="menu-btn" onclick="showTab('bookings', this)">🧳 Bookings & Transactions</button>
       <button class="menu-btn" onclick="showTab('settings', this)">⚙️ Theme & Settings</button>
       <button class="menu-btn" onclick="showTab('privacy', this)">🔒 Privacy & Security</button>
       <button class="menu-btn" onclick="showTab('help', this)">❓ FAQs & Help Center</button>
       <button class="menu-btn" onclick="showTab('about', this)">ℹ️ About Us</button>
-      <button class="logout-btn" onclick="logoutUser()">🚪 Logout</button>
+      <button class="logout-btn" onclick="logoutUser()">Sign Out</button>
     </div>
 
     <div class="content">
+      <!-- 1. My Profile -->
       <div id="overview" class="section active">
-        <h2 style="margin-top:0;">Profile Details</h2>
-        <div id="profileInfo"></div>
+        <h2>Personal Information</h2>
+        <p class="section-sub">Manage your account details and traveler profile.</p>
+        <div class="info-grid" id="profileInfo"></div>
       </div>
 
+      <!-- 2. Bookings & Transactions -->
       <div id="bookings" class="section">
-        <h2 style="margin-top:0;">Bookings & Transactions</h2>
-        <p style="color:var(--muted);">Abhi tak aapki koi active tour booking nahi hai. <a href="explore.html" style="color:var(--accent);">Explore Tours</a> par jaakar apna pehla trip book karein!</p>
+        <h2>Bookings & Transactions</h2>
+        <p class="section-sub">View your upcoming trips, booking history, and payment receipts.</p>
+        <div class="info-box" style="text-align:center; padding:32px 16px;">
+          <p style="margin:0 0 14px; color:var(--muted);">You have no active bookings yet. Start planning your next journey today.</p>
+          <a href="explore.html" class="action-btn">Explore Packages</a>
+        </div>
       </div>
 
+      <!-- 3. Theme & Settings -->
       <div id="settings" class="section">
-        <h2 style="margin-top:0;">Theme & Preferences</h2>
-        <p>Dashboard Theme badlein:</p>
-        <button onclick="toggleTheme()" style="background:var(--accent); color:white; border:none; padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600;">Switch Light / Dark Mode</button>
+        <h2>Theme & Preferences</h2>
+        <p class="section-sub">Customize your dashboard appearance and notification preferences.</p>
+        <div class="info-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <strong>Appearance Mode</strong>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Switch between Light and Dark dashboard themes.</p>
+          </div>
+          <button class="action-btn" onclick="toggleTheme()">Toggle Theme</button>
+        </div>
       </div>
 
+      <!-- 4. Privacy & Security -->
       <div id="privacy" class="section">
-        <h2 style="margin-top:0;">Privacy & Security</h2>
-        <p style="color:var(--muted);">Aapka account data aapke browser session mein surakshit hai. Password update ya account delete karne ke liye neeche click karein:</p>
-        <button onclick="deleteAccount()" style="background:#dc2626; color:white; border:none; padding:9px 16px; border-radius:8px; cursor:pointer;">Delete My Account</button>
+        <h2>Privacy & Security</h2>
+        <p class="section-sub">Control your session security and account data.</p>
+        <div class="info-box">
+          <strong>Account Data & Deletion</strong>
+          <p style="margin:6px 0 14px; font-size:13.5px; color:var(--muted);">Your profile session is stored securely in your browser. Deleting your account will permanently remove your saved details from this device.</p>
+          <button onclick="deleteAccount()" style="background:#dc2626; color:white; border:none; padding:9px 16px; border-radius:10px; font-weight:600; cursor:pointer;">Delete Account</button>
+        </div>
       </div>
 
+      <!-- 5. FAQs & Help Center -->
       <div id="help" class="section">
-        <h2 style="margin-top:0;">FAQs & Help Center</h2>
-        <p><strong>Q1: Tour package kaise book karein?</strong><br><span style="color:var(--muted);">Explore ya Details page par apni pasandida destination chunein aur Booking form bharein.</span></p>
-        <p><strong>Q2: Support se kaise judein?</strong><br><span style="color:var(--muted);">Aap home page par AI Travel Assistant se turant madad le sakte hain.</span></p>
+        <h2>FAQs & Help Center</h2>
+        <p class="section-sub">Quick answers to common questions about bookings and travel support.</p>
+        <div class="faq-item">
+          <h4>How do I book a domestic or international tour package?</h4>
+          <p>Browse destinations under the Domestic or International sections, select your preferred package, and submit your inquiry via the Book Now form.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I customize my travel itinerary?</h4>
+          <p>Yes, our travel specialists offer fully customizable itineraries for families, couples, and corporate groups.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How can I reach customer support?</h4>
+          <p>You can contact our desk directly via email at explore.shreeshyamtours@gmail.com or call +91 98501 58460.</p>
+        </div>
       </div>
 
+      <!-- 6. About Us -->
       <div id="about" class="section">
-        <h2 style="margin-top:0;">About Shree Shyam Tours</h2>
-        <p style="color:var(--muted);">Shree Shyam Tours bharosemand domestic aur international tour packages, comfortable stays, aur complete travel guidance pradan karta hai.</p>
+        <h2>About Shree Shyam Avenue</h2>
+        <p class="section-sub">Trusted Travel, Flight, Hotel & Holiday Desk</p>
+        <p style="font-size:14.5px; line-height:1.7; color:var(--muted);">
+          Based in Jalgaon, Maharashtra, Shree Shyam Avenue delivers end-to-end travel solutions including domestic & international holiday packages, visa assistance, flight & train ticketing, and curated hotel stays with dedicated customer support.
+        </p>
       </div>
     </div>
   </div>
 
   <script>
-  const user = JSON.parse(localStorage.getItem("sst_user"));
-if (!user || !user.name) {
-  window.location.href = "index.html";
-} else {
-  document.getElementById("profileInfo").innerHTML = `
-    <div class="info-row"><strong>Full Name:</strong> ${user.name}</div>
-    <div class="info-row"><strong>Email / Mobile:</strong> ${user.contact}</div>
-    <div class="info-row"><strong>Date of Birth:</strong> ${user.dob || 'Not Provided'}</div>
-    <div class="info-row"><strong>Status:</strong> <span class="badge">Verified Member ✓</span></div>
-  `;
-}
+    const user = JSON.parse(localStorage.getItem("sst_user"));
 
-
-    function showTab(tabId, btn) {
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      btn.classList.add("active");
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle("dark");
-    }
-
-   function logoutUser() {
-  localStorage.removeItem("sst_user");
-  window.location.href = "index.html";
-}
-
-    function deleteAccount() {
-      if (confirm("Kya aap sach mein apna account delete karna chahte hain?")) {
-        localStorage.removeItem("sst_user");
-        window.location.href = "index.html";
-      }
-    }
-  </script>
-</body>
-</html>
-
+    if (!user || !user.name) {
