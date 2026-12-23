@@ -54,7 +54,7 @@
     }
     if (kids) {
       for (var i = 0; i < kids.length; i++) {
-        var c = kids[i];
+        var c = kids.slice(i, i + 1).pop();
         if (typeof c === 'string') node.appendChild(document.createTextNode(c));
         else if (c) node.appendChild(c);
       }
@@ -104,7 +104,7 @@
     var suConfirm = createEl('input', { type: 'password', id: 'suConfirmPass', className: 'sst-input', placeholder: 'Re-enter password', minlength: '6', required: 'true' });
 
     var captchaText = createEl('span', { id: 'sstCaptchaText', className: 'sst-captcha-code', text: 'A7X9K' });
-    var refreshBtn = createEl('button', { type: 'button', className: 'sst-refresh-btn', text: '↻', onClick: function () { window.refreshSstCaptcha(); } });
+    var refreshBtn = createEl('button', { type: 'button', className: 'sst-refresh-btn', text: 'R', onClick: function () { window.refreshSstCaptcha(); } });
     var captchaInput = createEl('input', { type: 'text', id: 'suCaptchaInput', className: 'sst-input', placeholder: 'Enter code', required: 'true' });
     var captchaBox = createEl('div', { className: 'sst-captcha-box' }, [captchaText, refreshBtn, captchaInput]);
     var suMsg = createEl('div', { id: 'suMsg', className: 'sst-msg' });
