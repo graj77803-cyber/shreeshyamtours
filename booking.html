@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Trip - Shree Shyam Avenue</title>
+  <style>
+    :root {
+      --sst-primary: #0f4c5c;
+      --sst-primary-dark: #09323d;
+      --sst-accent: #e36414;
+      --sst-accent-hover: #c8520a;
+      --sst-sand: #fbf9f5;
+      --sst-text-dark: #1e293b;
+      --sst-text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--sst-sand);
+      color: var(--sst-text-dark);
+    }
+
+    /* Header */
+    .sst-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(15, 76, 92, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .sst-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .sst-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sst-primary), #1b6b80);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sst-brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--sst-primary-dark);
+      line-height: 1.1;
+    }
+
+    .sst-brand-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--sst-accent);
+      letter-spacing: 1px;
+    }
+
+    .sst-back-btn {
+      text-decoration: none;
+      background: #f1f5f9;
+      color: var(--sst-primary-dark);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .sst-back-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Main Container */
+    .booking-wrapper {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .booking-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 15px 40px rgba(9, 50, 61, 0.07);
+      border: 1px solid rgba(15, 76, 92, 0.06);
+    }
+
+    .card h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--sst-primary-dark);
+    }
+
+    .card p.subtitle {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      color: var(--sst-text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sst-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--sst-text-dark);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      background: #ffffff;
+      border-color: var(--sst-primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--sst-accent), #f07b2d);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 10px 25px rgba(227, 100, 20, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--sst-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Info Sidebar */
+    .info-card {
+      background: linear-gradient(155deg, var(--sst-primary-dark), var(--sst-primary));
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .perks-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+    }
+
+    .perks-list li {
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .desk-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .desk-box strong {
+      color: #ffd166;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Success Screen */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 24px 10px;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+    }
+
+    .wa-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 24px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="sst-header">
+    <a href="index.html" class="sst-brand">
+      <div class="sst-logo">SS</div>
+      <div>
+        <div class="sst-brand-title">SHREE SHYAM AVENUE</div>
+        <div class="sst-brand-sub">TRAVEL • EXPLORE • EXPERIENCE</div>
+      </div>
+    </a>
+    <a href="index.html" class="sst-back-btn">← Back to Home</a>
+  </header>
+
+  <!-- Main Booking Section -->
+  <main class="booking-wrapper">
+    <!-- Left Form Card -->
+    <div class="card">
+      <div id="formContainer">
+        <h1>Plan & Book Your Journey</h1>
+        <p class="subtitle">Fill in your travel details below and our travel desk will send you the customized itinerary and confirmation.</p>
+
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Mobile / WhatsApp Number *</label>
+              <input type="tel" id="phone" placeholder="e.g. 9850158460" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+              <label for="destination">Select Destination *</label>
+              <select id="destination" required>
+                <option value="">-- Choose Destination --</option>
+                <option value="Manali & Kullu">Manali & Kullu</option>
+                <option value="Shimla & Spiti">Shimla & Spiti</option>
+                <option value="Jaipur & Udaipur">Jaipur & Udaipur</option>
+                <option value="Agra & Delhi">Agra & Delhi</option>
+                <option value="Kashmir Valley">Kashmir Valley</option>
+                <option value="Goa Beach Tour">Goa Beach Tour</option>
+                <option value="Kerala Backwaters">Kerala Backwaters</option>
+                <option value="Char Dham / Spiritual Tour">Char Dham / Spiritual Tour</option>
+                <option value="International Package">International Package</option>
+                <option value="Custom Package">Other / Custom Package</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="travelDate">Preferred Travel Date *</label>
+              <input type="date" id="travelDate" required>
+            </div>
+
+            <div class="form-group">
+              <label for="duration">Tour Duration</label>
+              <select id="duration">
+                <option value="3 Days / 2 Nights">3 Days / 2 Nights</option>
+                <option value="4 Days / 3 Nights">4 Days / 3 Nights</option>
+                <option value="5 Days / 4 Nights" selected>5 Days / 4 Nights</option>
+                <option value="7 Days / 6 Nights">7 Days / 6 Nights</option>
+                <option value="Custom Days">Custom Days</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="adults">Adults (12+ yrs) *</label>
+              <input type="number" id="adults" min="1" value="2" required>
+            </div>
+
+            <div class="form-group">
+              <label for="children">Children (Below 12 yrs)</label>
+              <input type="number" id="children" min="0" value="0">
+            </div>
+
+            <div class="form-group full">
+              <label for="notes">Special Requirements (Hotel category, Cab, Pickup city, etc.)</label>
+              <textarea id="notes" placeholder="e.g. Pickup from Jalgaon / Mumbai, 3-Star Hotel, Private AC Cab..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Confirm Booking Request</button>
+        </form>
+      </div>
+
+      <!-- Success Confirmation -->
+      <div id="successBox" class="success-box">
+        <div class="success-icon">✓</div>
+        <h2>Booking Request Received!</h2>
