@@ -136,3 +136,4 @@ function enquire(n){selected=n;$("selected").textContent="Selected: "+n;$("modal
 function send(e){e.preventDefault();let m=`Hello Shree Shyam Tours. Tour: ${selected}\nName: ${$("name").value}\nMobile: ${$("phone").value}\nMonth: ${$("month").value||"Flexible"}\nTravellers: ${$("people").value}\nStarting city / notes: ${$("note").value}`;window.open("https://wa.me/919834008850?text="+encodeURIComponent(m),"_blank","noopener")}draw();
 autoLoadTourPhotos();
 </script></body></html>
+<script src="auth-header.js?v=40"></script>
