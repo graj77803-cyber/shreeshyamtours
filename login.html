@@ -348,10 +348,12 @@ window.openSstModal = function (redirectUrl = null, callback = null) {
   pendingTargetUrl = redirectUrl;
   pendingCallback = callback;
   sstOtpSent = false;
-    // पेज खुलते ही पॉपअप अपने आप दिखाने के लिए
-  window.addEventListener('DOMContentLoaded', () => {
-    if (typeof openSstModal === 'function') openSstModal('index.html');
-  });
+    // Automatically open the login popup when login.html loads
+  window.onload = function() {
+    if (typeof openSstModal === 'function') {
+      openSstModal('index.html');
+    }
+  };
 </script>
 </body>
 </html>
