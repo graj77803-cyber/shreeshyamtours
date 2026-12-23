@@ -190,29 +190,7 @@ footer{background:#06172b;color:#cbd5e1;padding:42px 5% 20px;margin-top:70px}
     const activeUser = JSON.parse(localStorage.getItem("activeUserSession"));
     if (activeUser && activeUser.name) {
       const initial = activeUser.name.charAt(0).toUpperCase();
-      rightArea.innerHTML = `
-        <div class="profile-wrapper">
-          <div class="profile-circle" onclick="toggleProfileMenu()">${initial}</div>
-          <div class="profile-dropdown" id="profileDropdown">
-            <div class="dropdown-header">
-              <strong>${activeUser.name}</strong>
-              <span>${activeUser.identifier}</span>
-            </div>
-            <button class="dropdown-item" onclick="openSection('transactions')">Transactions History</button>
-            <button class="dropdown-item" onclick="openSection('support')">Contact Support</button>
-            <button class="dropdown-item" onclick="openSection('faqs')">FAQs</button>
-            <button class="dropdown-item" onclick="toggleTheme()">
-              <span>Theme</span>
-              <span id="themeLabel" style="color:#e0a541;">${document.body.classList.contains("dark-theme") ? "Dark" : "Light"}</span>
-            </button>
-            <button class="dropdown-item logout-item" onclick="logoutUser()">Logout</button>
-          </div>
-        </div>
-      `;
-    } else {
-      rightArea.innerHTML = `<a href="login.html" class="auth-btn">Sign In / Sign Up</a>`;
-    }
-  });
+      });
 
   function toggleProfileMenu() {
     document.getElementById("profileDropdown").classList.toggle("show");
