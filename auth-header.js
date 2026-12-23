@@ -1,123 +1,161 @@
 (function () {
-  var css = ':root{--sst-primary:#0f4c5c;--sst-primary-dark:#09323d;--sst-accent:#e36414;--sst-accent-hover:#c8520a;--sst-text:#1e293b;--sst-muted:#64748b;}' +
-    '.sst-profile-pill{display:inline-flex;align-items:center;gap:9px;padding:6px 15px 6px 6px;border-radius:50px;background:#fff;border:1.5px solid rgba(15,76,92,.18);box-shadow:0 4px 14px rgba(9,50,61,.08);cursor:pointer;transition:.25s;text-decoration:none;color:var(--sst-primary-dark);font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;font-weight:700;}' +
-    '.sst-profile-pill:hover{transform:translateY(-1px);border-color:var(--sst-primary);box-shadow:0 8px 20px rgba(15,76,92,.15);}' +
-    '.sst-avatar-circle{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sst-primary),#1b6b80);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;}' +
-    '.sst-avatar-circle.logged-in{background:linear-gradient(135deg,var(--sst-accent),#f07b2d);}' +
-    '.sst-modal-backdrop{position:fixed;inset:0;z-index:999999;background:rgba(9,50,61,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;font-family:"Segoe UI",system-ui,sans-serif;}' +
-    '.sst-modal-backdrop.active{opacity:1;visibility:visible;}' +
-    '.sst-modal-card{background:#fff;width:100%;max-width:410px;max-height:92vh;overflow-y:auto;border-radius:26px;padding:28px 24px 24px;box-shadow:0 28px 70px rgba(9,50,61,.35);position:relative;transform:translateY(20px) scale(.96);transition:transform .35s cubic-bezier(.16,1,.3,1);color:var(--sst-text);box-sizing:border-box;}' +
-    '.sst-modal-backdrop.active .sst-modal-card{transform:translateY(0) scale(1);}' +
-    '.sst-modal-card *{box-sizing:border-box;}' +
-    '.sst-modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:#f1f5f9;color:var(--sst-muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}' +
-    '.sst-modal-close:hover{background:#fee2e2;color:#dc2626;}' +
-    '.sst-brand-badge{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--sst-primary),#1b6b80);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;}' +
-    '.sst-modal-title{text-align:center;margin:0 0 4px;font-size:20px;font-weight:800;color:var(--sst-primary-dark);}' +
-    '.sst-modal-sub{text-align:center;margin:0 0 18px;font-size:12.5px;color:var(--sst-muted);}' +
-    '.sst-auth-tabs{display:flex;background:#f1f5f9;padding:4px;border-radius:50px;margin-bottom:18px;}' +
-    '.sst-auth-tab{flex:1;padding:9px 12px;border:none;border-radius:50px;background:transparent;font-size:13px;font-weight:700;color:var(--sst-muted);cursor:pointer;transition:.25s;}' +
-    '.sst-auth-tab.active{background:#fff;color:var(--sst-primary);box-shadow:0 3px 10px rgba(0,0,0,.08);}' +
-    '.sst-field{margin-bottom:11px;text-align:left;}' +
-    '.sst-field label{display:block;font-size:11.5px;font-weight:700;color:var(--sst-primary-dark);margin-bottom:4px;padding-left:4px;}' +
-    '.sst-input{width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:14px;font-size:13.5px;background:#f8fafc;color:var(--sst-text);outline:none;transition:.2s;}' +
-    '.sst-input:focus{background:#fff;border-color:var(--sst-primary);box-shadow:0 0 0 3px rgba(15,76,92,.1);}' +
-    '.sst-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}' +
-    '.sst-captcha-box{display:flex;align-items:center;gap:8px;background:#f1f5f9;padding:8px 10px;border-radius:14px;}' +
-    '.sst-captcha-code{font-family:monospace;font-size:17px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,#09323d,#0f4c5c);color:#ffd166;padding:6px 12px;border-radius:10px;user-select:none;text-decoration:line-through;}' +
-    '.sst-refresh-btn{border:none;background:#fff;color:var(--sst-primary);width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.08);flex-shrink:0;}' +
-    '.sst-primary-btn{width:100%;padding:12px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--sst-accent),#f07b2d);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;box-shadow:0 8px 20px rgba(227,100,20,.26);}' +
-    '.sst-primary-btn:hover{background:var(--sst-accent-hover);}' +
-    '.sst-msg{font-size:12px;margin-top:8px;text-align:center;font-weight:600;}' +
-    '.sst-msg.err{color:#dc2626;}' +
-    '.sst-otp-badge{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:10px;border-radius:12px;font-size:12.5px;margin-bottom:12px;text-align:center;}';
+  var css = ':root{--sst-p:#0f4c5c;--sst-pd:#09323d;--sst-a:#e36414;--sst-ah:#c8520a;--sst-t:#1e293b;--sst-m:#64748b;}' +
+    '.sst-pill{display:inline-flex;align-items:center;gap:9px;padding:6px 15px 6px 6px;border-radius:50px;background:#fff;border:1.5px solid rgba(15,76,92,.18);box-shadow:0 4px 14px rgba(9,50,61,.08);cursor:pointer;transition:.25s;text-decoration:none;color:var(--sst-pd);font-family:sans-serif;font-size:13px;font-weight:700;}' +
+    '.sst-pill:hover{transform:translateY(-1px);border-color:var(--sst-p);}' +
+    '.sst-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sst-p),#1b6b80);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;}' +
+    '.sst-av.on{background:linear-gradient(135deg,var(--sst-a),#f07b2d);}' +
+    '.sst-bg{position:fixed;inset:0;z-index:999999;background:rgba(9,50,61,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;}' +
+    '.sst-bg.open{display:flex;}' +
+    '.sst-box{background:#fff;width:100%;max-width:400px;max-height:92vh;overflow-y:auto;border-radius:26px;padding:26px 22px 22px;box-shadow:0 28px 70px rgba(9,50,61,.35);position:relative;color:var(--sst-t);box-sizing:border-box;}' +
+    '.sst-box *{box-sizing:border-box;}' +
+    '.sst-x{position:absolute;top:15px;right:15px;width:32px;height:32px;border-radius:50%;border:none;background:#f1f5f9;color:var(--sst-m);font-size:16px;font-weight:bold;cursor:pointer;}' +
+    '.sst-x:hover{background:#fee2e2;color:#dc2626;}' +
+    '.sst-logo{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,var(--sst-p),#1b6b80);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;}' +
+    '.sst-h{text-align:center;margin:0 0 4px;font-size:20px;font-weight:800;color:var(--sst-pd);}' +
+    '.sst-s{text-align:center;margin:0 0 16px;font-size:12.5px;color:var(--sst-m);}' +
+    '.sst-tabs{display:flex;background:#f1f5f9;padding:4px;border-radius:50px;margin-bottom:16px;}' +
+    '.sst-tab{flex:1;padding:9px;border:none;border-radius:50px;background:transparent;font-size:13px;font-weight:700;color:var(--sst-m);cursor:pointer;}' +
+    '.sst-tab.act{background:#fff;color:var(--sst-p);box-shadow:0 3px 10px rgba(0,0,0,.08);}' +
+    '.sst-f{margin-bottom:10px;text-align:left;}' +
+    '.sst-f label{display:block;font-size:11.5px;font-weight:700;color:var(--sst-pd);margin-bottom:4px;padding-left:4px;}' +
+    '.sst-in{width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:13px;font-size:13.5px;background:#f8fafc;color:var(--sst-t);outline:none;}' +
+    '.sst-in:focus{background:#fff;border-color:var(--sst-p);}' +
+    '.sst-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}' +
+    '.sst-cap{display:flex;align-items:center;gap:8px;background:#f1f5f9;padding:7px 10px;border-radius:13px;}' +
+    '.sst-cap-c{font-family:monospace;font-size:16px;font-weight:900;letter-spacing:3px;background:#09323d;color:#ffd166;padding:6px 11px;border-radius:9px;user-select:none;text-decoration:line-through;}' +
+    '.sst-rf{border:none;background:#fff;color:var(--sst-p);width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold;}' +
+    '.sst-btn{width:100%;padding:12px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--sst-a),#f07b2d);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;}' +
+    '.sst-btn:hover{background:var(--sst-ah);}' +
+    '.sst-msg{font-size:12px;margin-top:8px;text-align:center;font-weight:600;color:#dc2626;}' +
+    '.sst-otp{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:10px;border-radius:12px;font-size:12.5px;margin-bottom:12px;text-align:center;}';
 
-  var styleEl = document.createElement('style');
-  styleEl.textContent = css;
-  document.head.appendChild(styleEl);
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
 
-  var currentCaptcha = '';
-  var generatedOtp = '';
-  var pendingSignupData = null;
+  var cap = '', otp = '', tmpUser = null;
 
-  function createEl(tag, props, kids) {
-    var node = document.createElement(tag);
-    if (props) {
-      for (var k in props) {
-        if (k === 'className') node.className = props[k];
-        else if (k === 'text') node.textContent = props[k];
-        else if (k.indexOf('on') === 0) node.addEventListener(k.slice(2).toLowerCase(), props[k]);
-        else node.setAttribute(k, props[k]);
+  function mk(t, p, ch) {
+    var n = document.createElement(t);
+    if (p) {
+      for (var k in p) {
+        if (k === 'cls') n.className = p[k];
+        else if (k === 'txt') n.textContent = p[k];
+        else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2).toLowerCase(), p[k]);
+        else n.setAttribute(k, p[k]);
       }
     }
-    if (kids) {
-      for (var i = 0; i < kids.length; i++) {
-        var c = kids[i];
-        if (typeof c === 'string') node.appendChild(document.createTextNode(c));
-        else if (c) node.appendChild(c);
+    if (ch) {
+      for (var i = 0; i < ch.length; i++) {
+        n.appendChild(typeof ch[i] === 'string' ? document.createTextNode(ch[i]) : ch[i]);
       }
     }
-    return node;
+    return n;
   }
 
-  function fieldWrap(labelTxt, inputNode) {
-    return createEl('div', { className: 'sst-field' }, [
-      createEl('label', { text: labelTxt }),
-      inputNode
-    ]);
+  function fw(lbl, inp) {
+    return mk('div', { cls: 'sst-f' }, [mk('label', { txt: lbl }), inp]);
   }
 
-  function buildModal() {
-    if (document.getElementById('sstAuthBackdrop')) return;
-    var backdrop = createEl('div', { id: 'sstAuthBackdrop', className: 'sst-modal-backdrop' });
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) window.closeSstAuth();
-    });
+  function build() {
+    if (document.getElementById('sstBg')) return;
+    var bg = mk('div', { id: 'sstBg', cls: 'sst-bg', onClick: function (e) { if (e.target === bg) closeM(); } });
+    var box = mk('div', { cls: 'sst-box' });
 
-    var card = createEl('div', { className: 'sst-modal-card' });
-    var closeBtn = createEl('button', { type: 'button', className: 'sst-modal-close', text: 'X', onClick: function () { window.closeSstAuth(); } });
-    var badge = createEl('div', { className: 'sst-brand-badge', text: 'SS' });
-    var title = createEl('h3', { id: 'sstModalHeading', className: 'sst-modal-title', text: 'Welcome Back' });
-    var sub = createEl('p', { id: 'sstModalSub', className: 'sst-modal-sub', text: 'Sign in to access full destination guides & bookings' });
+    var t1 = mk('button', { type: 'button', id: 'sstT1', cls: 'sst-tab act', txt: 'Sign In', onClick: function () { tab('in'); } });
+    var t2 = mk('button', { type: 'button', id: 'sstT2', cls: 'sst-tab', txt: 'Create Account', onClick: function () { tab('up'); } });
+    var tabs = mk('div', { id: 'sstTabs', cls: 'sst-tabs' }, [t1, t2]);
 
-    var tabSignIn = createEl('button', { type: 'button', id: 'btnTabSignIn', className: 'sst-auth-tab active', text: 'Sign In', onClick: function () { window.switchSstTab('signin'); } });
-    var tabSignUp = createEl('button', { type: 'button', id: 'btnTabSignUp', className: 'sst-auth-tab', text: 'Create Account', onClick: function () { window.switchSstTab('signup'); } });
-    var tabs = createEl('div', { id: 'sstTabSwitch', className: 'sst-auth-tabs' }, [tabSignIn, tabSignUp]);
-
-    var siContact = createEl('input', { type: 'text', id: 'siContact', className: 'sst-input', placeholder: 'Enter mobile or email', required: 'true' });
-    var siPass = createEl('input', { type: 'password', id: 'siPassword', className: 'sst-input', placeholder: 'Enter your password', required: 'true' });
-    var siMsg = createEl('div', { id: 'siMsg', className: 'sst-msg' });
-    var signInForm = createEl('form', { id: 'sstSignInForm', onSubmit: handleSignIn }, [
-      fieldWrap('Mobile Number or Email ID', siContact),
-      fieldWrap('Password', siPass),
-      createEl('button', { type: 'submit', className: 'sst-primary-btn', text: 'Sign In' }),
-      siMsg
+    var inC = mk('input', { type: 'text', id: 'inC', cls: 'sst-in', placeholder: 'Mobile number or Email', required: 'true' });
+    var inP = mk('input', { type: 'password', id: 'inP', cls: 'sst-in', placeholder: 'Password', required: 'true' });
+    var fIn = mk('form', { id: 'sstFIn', onSubmit: doSignIn }, [
+      fw('Mobile Number or Email ID', inC),
+      fw('Password', inP),
+      mk('button', { type: 'submit', cls: 'sst-btn', txt: 'Sign In' }),
+      mk('div', { id: 'mIn', cls: 'sst-msg' })
     ]);
 
-    var suName = createEl('input', { type: 'text', id: 'suName', className: 'sst-input', placeholder: 'Enter your full name', required: 'true' });
-    var suContact = createEl('input', { type: 'text', id: 'suContact', className: 'sst-input', placeholder: 'Mobile number or Email ID', required: 'true' });
-    var suDob = createEl('input', { type: 'date', id: 'suDob', className: 'sst-input', required: 'true' });
-    var suPass = createEl('input', { type: 'password', id: 'suPass', className: 'sst-input', placeholder: 'Min 6 chars', minlength: '6', required: 'true' });
-    var suConfirm = createEl('input', { type: 'password', id: 'suConfirmPass', className: 'sst-input', placeholder: 'Re-enter password', minlength: '6', required: 'true' });
-
-    var captchaText = createEl('span', { id: 'sstCaptchaText', className: 'sst-captcha-code', text: 'A7X9K' });
-    var refreshBtn = createEl('button', { type: 'button', className: 'sst-refresh-btn', text: 'R', onClick: function () { window.refreshSstCaptcha(); } });
-    var captchaInput = createEl('input', { type: 'text', id: 'suCaptchaInput', className: 'sst-input', placeholder: 'Enter code', required: 'true' });
-    var captchaBox = createEl('div', { className: 'sst-captcha-box' }, [captchaText, refreshBtn, captchaInput]);
-    var suMsg = createEl('div', { id: 'suMsg', className: 'sst-msg' });
-
-    var signUpForm = createEl('form', { id: 'sstSignUpForm', style: 'display:none;', onSubmit: handleSignUpStep1 }, [
-      fieldWrap('Full Name *', suName),
-      fieldWrap('Mobile Number or Email ID *', suContact),
-      fieldWrap('Date of Birth (Birthday) *', suDob),
-      createEl('div', { className: 'sst-row-2' }, [
-        fieldWrap('Create Password *', suPass),
-        fieldWrap('Confirm Password *', suConfirm)
-      ]),
-      createEl('div', { className: 'sst-field' }, [
-        createEl('label', { text: 'Security Captcha Verification *' }),
-        captchaBox
-      ]),
-      createEl('button', { type: 'submit', className: 'sst-primary-btn', text: 'Verify & Send OTP' }),
-      suMsg
+    var upN = mk('input', { type: 'text', id: 'upN', cls: 'sst-in', placeholder: 'Full Name', required: 'true' });
+    var upC = mk('input', { type: 'text', id: 'upC', cls: 'sst-in', placeholder: 'Mobile or Email ID', required: 'true' });
+    var upD = mk('input', { type: 'date', id: 'upD', cls: 'sst-in', required: 'true' });
+    var upP = mk('input', { type: 'password', id: 'upP', cls: 'sst-in', placeholder: 'Min 6 chars', minlength: '6', required: 'true' });
+    var upP2 = mk('input', { type: 'password', id: 'upP2', cls: 'sst-in', placeholder: 'Confirm password', minlength: '6', required: 'true' });
+    var capIn = mk('input', { type: 'text', id: 'capIn', cls: 'sst-in', placeholder: 'Enter code', required: 'true' });
+    var capRow = mk('div', { cls: 'sst-cap' }, [
+      mk('span', { id: 'capTxt', cls: 'sst-cap-c', txt: 'A7X9K' }),
+      mk('button', { type: 'button', cls: 'sst-rf', txt: 'R', onClick: newCap }),
+      capIn
+    ]);
+    var fUp = mk('form', { id: 'sstFUp', style: 'display:none;', onSubmit: doSignUp1 }, [
+      fw('Full Name *', upN),
+      fw('Mobile Number or Email ID *', upC),
+      fw('Date of Birth (Birthday) *', upD),
+      mk('div', { cls: 'sst-r2' }, [fw('Create Password *', upP), fw('Confirm Password *', upP2)]),
+      fw('Captcha Verification *', capRow),
+      mk('button', { type: 'submit', cls: 'sst-btn', txt: 'Verify & Send OTP' }),
+      mk('div', { id: 'mUp', cls: 'sst-msg' })
     ]);
 
+    var otpIn = mk('input', { type: 'text', id: 'otpIn', cls: 'sst-in', placeholder: 'Enter 6-digit OTP', maxlength: '6', required: 'true' });
+    var fOtp = mk('form', { id: 'sstFOtp', style: 'display:none;', onSubmit: doOtp }, [
+      mk('div', { cls: 'sst-otp' }, ['OTP Sent! Code: ', mk('strong', { id: 'otpShow', txt: '000000' })]),
+      fw('Enter 6-Digit OTP *', otpIn),
+      mk('button', { type: 'submit', cls: 'sst-btn', txt: 'Verify OTP & Complete Profile' }),
+      mk('div', { id: 'mOtp', cls: 'sst-msg' })
+    ]);
+
+    box.appendChild(mk('button', { type: 'button', cls: 'sst-x', txt: 'X', onClick: closeM }));
+    box.appendChild(mk('div', { cls: 'sst-logo', txt: 'SS' }));
+    box.appendChild(mk('h3', { id: 'sstH', cls: 'sst-h', txt: 'Welcome Back' }));
+    box.appendChild(mk('p', { id: 'sstS', cls: 'sst-s', txt: 'Sign in to access full destination guides & bookings' }));
+    box.appendChild(tabs);
+    box.appendChild(fIn);
+    box.appendChild(fUp);
+    box.appendChild(fOtp);
+    bg.appendChild(box);
+    document.body.appendChild(bg);
+  }
+
+  function newCap() {
+    var s = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
+    for (var i = 0; i < 5; i++) c += s.charAt(Math.floor(Math.random() * s.length));
+    cap = c;
+    var el = document.getElementById('capTxt');
+    if (el) el.textContent = c;
+  }
+
+  function tab(t) {
+    document.getElementById('sstFOtp').style.display = 'none';
+    document.getElementById('sstTabs').style.display = 'flex';
+    document.getElementById('mIn').textContent = '';
+    document.getElementById('mUp').textContent = '';
+    if (t === 'up') {
+      document.getElementById('sstT2').className = 'sst-tab act';
+      document.getElementById('sstT1').className = 'sst-tab';
+      document.getElementById('sstFIn').style.display = 'none';
+      document.getElementById('sstFUp').style.display = 'block';
+      document.getElementById('sstH').textContent = 'Create Your Account';
+      document.getElementById('sstS').textContent = 'Join Shree Shyam Avenue for personalized trips';
+      newCap();
+    } else {
+      document.getElementById('sstT1').className = 'sst-tab act';
+      document.getElementById('sstT2').className = 'sst-tab';
+      document.getElementById('sstFUp').style.display = 'none';
+      document.getElementById('sstFIn').style.display = 'block';
+      document.getElementById('sstH').textContent = 'Welcome Back';
+      document.getElementById('sstS').textContent = 'Sign in to access full destination guides & bookings';
+    }
+  }
+
+  window.openSstAuth = function (t) {
+    build();
+    tab(t === 'signup' || t === 'up' ? 'up' : 'in');
+    document.getElementById('sstBg').classList.add('open');
+  };
+
+  function closeM() {
+    var b = document.getElementById('sstBg');
+    if (b) b.classList.remove('open');
+  }
+
+  function doSignUp1(e) {
