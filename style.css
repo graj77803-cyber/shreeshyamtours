@@ -258,4 +258,12 @@ footer { background: var(--navy); color: rgba(255, 255, 255, 0.75); text-align: 
     gap: 18px !important;
     padding: 0 4%;
   }
+  login-lock-pill {
+  background: #2563eb;
+  color: #fff !important;
+  padding: 2px 7px;
+  border-radius: 6px;
+  display: inline-block;
+  font-size: 0.66rem !important;
+}
 }
