@@ -78,7 +78,7 @@
 
   <script>
     const user = JSON.parse(localStorage.getItem("sst_user"));
-    if (!user || !user.isLoggedIn) {
+    if (!user || !user.name) {
       window.location.href = "index.html";
     } else {
       document.getElementById("profileInfo").innerHTML = `
