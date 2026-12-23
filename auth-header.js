@@ -32,6 +32,7 @@
     '.sst-msg.err{color:#dc2626;}',
     '.sst-otp-badge{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:10px;border-radius:12px;font-size:12.5px;margin-bottom:12px;text-align:center;}'
   ].join('');
+
   var styleEl = document.createElement('style');
   styleEl.textContent = css;
   document.head.appendChild(styleEl);
@@ -41,106 +42,86 @@
   var pendingSignupData = null;
   var pendingRedirect = null;
 
-  function el(tag, attrs, children) {
+  function createEl(tag, props, kids) {
     var node = document.createElement(tag);
-    if (attrs) {
-      Object.keys(attrs).forEach(function (k) {
-        if (k === 'className') node.className = attrs[k];
-        else if (k === 'text') node.textContent = attrs[k];
-        else if (k.indexOf('on') === 0) node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
-        else node.setAttribute(k, attrs[k]);
-      });
+    if (props) {
+      for (var k in props) {
+        if (k === 'className') node.className = props[k];
+        else if (k === 'text') node.textContent = props[k];
+        else if (k.indexOf('on') === 0) node.addEventListener(k.slice(2).toLowerCase(), props[k]);
+        else node.setAttribute(k, props[k]);
+      }
     }
-    if (children) {
-      children.forEach(function (c) {
+    if (kids) {
+      for (var i = 0; i < kids.length; i++) {
+        var c = kids[i];
         if (typeof c === 'string') node.appendChild(document.createTextNode(c));
         else if (c) node.appendChild(c);
-      });
+      }
     }
     return node;
   }
 
-  function makeField(labelText, inputEl) {
-    return el('div', { className: 'sst-field' }, [
-      el('label', { text: labelText }),
-      inputEl
+  function fieldWrap(labelTxt, inputNode) {
+    return createEl('div', { className: 'sst-field' }, [
+      createEl('label', { text: labelTxt }),
+      inputNode
     ]);
   }
 
-  function ensureModal() {
+  function buildModal() {
     if (document.getElementById('sstAuthBackdrop')) return;
 
-    var backdrop = el('div', { id: 'sstAuthBackdrop', className: 'sst-modal-backdrop' });
+    var backdrop = createEl('div', { id: 'sstAuthBackdrop', className: 'sst-modal-backdrop' });
     backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) closeSstAuth();
+      if (e.target === backdrop) window.closeSstAuth();
     });
 
-    var card = el('div', { className: 'sst-modal-card' });
-    var closeBtn = el('button', { type: 'button', className: 'sst-modal-close', text: '×', onClick: closeSstAuth });
-    var badge = el('div', { className: 'sst-brand-badge', text: 'SS' });
-    var title = el('h3', { id: 'sstModalHeading', className: 'sst-modal-title', text: 'Welcome Back' });
-    var sub = el('p', { id: 'sstModalSub', className: 'sst-modal-sub', text: 'Sign in to access full destination guides & bookings' });
+    var card = createEl('div', { className: 'sst-modal-card' });
+    var closeBtn = createEl('button', { type: 'button', className: 'sst-modal-close', text: 'X', onClick: function () { window.closeSstAuth(); } });
+    var badge = createEl('div', { className: 'sst-brand-badge', text: 'SS' });
+    var title = createEl('h3', { id: 'sstModalHeading', className: 'sst-modal-title', text: 'Welcome Back' });
+    var sub = createEl('p', { id: 'sstModalSub', className: 'sst-modal-sub', text: 'Sign in to access full destination guides & bookings' });
 
-    var tabSignIn = el('button', { type: 'button', id: 'btnTabSignIn', className: 'sst-auth-tab active', text: 'Sign In', onClick: function () { switchSstTab('signin'); } });
-    var tabSignUp = el('button', { type: 'button', id: 'btnTabSignUp', className: 'sst-auth-tab', text: 'Create Account', onClick: function () { switchSstTab('signup'); } });
-    var tabs = el('div', { id: 'sstTabSwitch', className: 'sst-auth-tabs' }, [tabSignIn, tabSignUp]);
+    var tabSignIn = createEl('button', { type: 'button', id: 'btnTabSignIn', className: 'sst-auth-tab active', text: 'Sign In', onClick: function () { window.switchSstTab('signin'); } });
+    var tabSignUp = createEl('button', { type: 'button', id: 'btnTabSignUp', className: 'sst-auth-tab', text: 'Create Account', onClick: function () { window.switchSstTab('signup'); } });
+    var tabs = createEl('div', { id: 'sstTabSwitch', className: 'sst-auth-tabs' }, [tabSignIn, tabSignUp]);
 
-    // Sign In Form
-    var siContact = el('input', { type: 'text', id: 'siContact', className: 'sst-input', placeholder: 'Enter mobile or email', required: 'true' });
-    var siPass = el('input', { type: 'password', id: 'siPassword', className: 'sst-input', placeholder: 'Enter your password', required: 'true' });
-    var siMsg = el('div', { id: 'siMsg', className: 'sst-msg' });
-    var signInForm = el('form', { id: 'sstSignInForm', onSubmit: handleSstSignIn }, [
-      makeField('Mobile Number or Email ID', siContact),
-      makeField('Password', siPass),
-      el('button', { type: 'submit', className: 'sst-primary-btn', text: 'Sign In' }),
+    var siContact = createEl('input', { type: 'text', id: 'siContact', className: 'sst-input', placeholder: 'Enter mobile or email', required: 'true' });
+    var siPass = createEl('input', { type: 'password', id: 'siPassword', className: 'sst-input', placeholder: 'Enter your password', required: 'true' });
+    var siMsg = createEl('div', { id: 'siMsg', className: 'sst-msg' });
+    var signInForm = createEl('form', { id: 'sstSignInForm', onSubmit: handleSignIn }, [
+      fieldWrap('Mobile Number or Email ID', siContact),
+      fieldWrap('Password', siPass),
+      createEl('button', { type: 'submit', className: 'sst-primary-btn', text: 'Sign In' }),
       siMsg
     ]);
 
-    // Sign Up Step 1 Form
-    var suName = el('input', { type: 'text', id: 'suName', className: 'sst-input', placeholder: 'Enter your full name', required: 'true' });
-    var suContact = el('input', { type: 'text', id: 'suContact', className: 'sst-input', placeholder: 'Mobile number or Email ID', required: 'true' });
-    var suDob = el('input', { type: 'date', id: 'suDob', className: 'sst-input', required: 'true' });
-    var suPass = el('input', { type: 'password', id: 'suPass', className: 'sst-input', placeholder: 'Min 6 chars', minlength: '6', required: 'true' });
-    var suConfirm = el('input', { type: 'password', id: 'suConfirmPass', className: 'sst-input', placeholder: 'Re-enter password', minlength: '6', required: 'true' });
+    var suName = createEl('input', { type: 'text', id: 'suName', className: 'sst-input', placeholder: 'Enter your full name', required: 'true' });
+    var suContact = createEl('input', { type: 'text', id: 'suContact', className: 'sst-input', placeholder: 'Mobile number or Email ID', required: 'true' });
+    var suDob = createEl('input', { type: 'date', id: 'suDob', className: 'sst-input', required: 'true' });
+    var suPass = createEl('input', { type: 'password', id: 'suPass', className: 'sst-input', placeholder: 'Min 6 chars', minlength: '6', required: 'true' });
+    var suConfirm = createEl('input', { type: 'password', id: 'suConfirmPass', className: 'sst-input', placeholder: 'Re-enter password', minlength: '6', required: 'true' });
 
-    var captchaText = el('span', { id: 'sstCaptchaText', className: 'sst-captcha-code', text: 'A7X9K' });
-    var refreshBtn = el('button', { type: 'button', className: 'sst-refresh-btn', text: '↻', onClick: refreshSstCaptcha });
-    var captchaInput = el('input', { type: 'text', id: 'suCaptchaInput', className: 'sst-input', placeholder: 'Enter code', required: 'true' });
-    var captchaBox = el('div', { className: 'sst-captcha-box' }, [captchaText, refreshBtn, captchaInput]);
-    var suMsg = el('div', { id: 'suMsg', className: 'sst-msg' });
+    var captchaText = createEl('span', { id: 'sstCaptchaText', className: 'sst-captcha-code', text: 'A7X9K' });
+    var refreshBtn = createEl('button', { type: 'button', className: 'sst-refresh-btn', text: '↻', onClick: function () { window.refreshSstCaptcha(); } });
+    var captchaInput = createEl('input', { type: 'text', id: 'suCaptchaInput', className: 'sst-input', placeholder: 'Enter code', required: 'true' });
+    var captchaBox = createEl('div', { className: 'sst-captcha-box' }, [captchaText, refreshBtn, captchaInput]);
+    var suMsg = createEl('div', { id: 'suMsg', className: 'sst-msg' });
 
-    var signUpForm = el('form', { id: 'sstSignUpForm', style: 'display:none;', onSubmit: handleSstSignUpStep1 }, [
-      makeField('Full Name *', suName),
-      makeField('Mobile Number or Email ID *', suContact),
-      makeField('Date of Birth (Birthday) *', suDob),
-      el('div', { className: 'sst-row-2' }, [
-        makeField('Create Password *', suPass),
-        makeField('Confirm Password *', suConfirm)
+    var signUpForm = createEl('form', { id: 'sstSignUpForm', style: 'display:none;', onSubmit: handleSignUpStep1 }, [
+      fieldWrap('Full Name *', suName),
+      fieldWrap('Mobile Number or Email ID *', suContact),
+      fieldWrap('Date of Birth (Birthday) *', suDob),
+      createEl('div', { className: 'sst-row-2' }, [
+        fieldWrap('Create Password *', suPass),
+        fieldWrap('Confirm Password *', suConfirm)
       ]),
-      el('div', { className: 'sst-field' }, [
-        el('label', { text: 'Security Captcha Verification *' }),
+      createEl('div', { className: 'sst-field' }, [
+        createEl('label', { text: 'Security Captcha Verification *' }),
         captchaBox
       ]),
-      el('button', { type: 'submit', className: 'sst-primary-btn', text: 'Verify & Send OTP' }),
+      createEl('button', { type: 'submit', className: 'sst-primary-btn', text: 'Verify & Send OTP' }),
       suMsg
     ]);
-
-    // OTP Form
-    var otpCodeSpan = el('strong', { id: 'demoOtpDisplay', text: '000000' });
-    var otpBadge = el('div', { className: 'sst-otp-badge' }, ['OTP sent! Your verification code is ', otpCodeSpan]);
-      // अगर कोई login.html से रीडायरेक्ट होकर आया है, तो पॉपअप अपने आप खोलें
-  if (window.location.search.includes('auth=open')) {
-    openSstAuth('signin');
-    // URL को साफ कर दें ताकि रिफ्रेश करने पर बार-बार पॉपअप न खुले
-    window.history.replaceState({}, document.title, window.location.pathname);
-  }
-
-  document.querySelectorAll('a[href*="login.html"]').forEach(link => {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      openSstAuth('signin');
-    });
-  });
-});
-
 
