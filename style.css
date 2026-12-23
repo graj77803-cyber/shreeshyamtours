@@ -266,4 +266,13 @@ footer { background: var(--navy); color: rgba(255, 255, 255, 0.75); text-align: 
   display: inline-block;
   font-size: 0.66rem !important;
 }
+  /* Hide login popup until user clicks */
+.spg-modal {
+    display: none !important;
 }
+
+.spg-modal.active {
+    display: flex !important;
+}
+}
+
