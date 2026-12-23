@@ -77,17 +77,18 @@
   </div>
 
   <script>
-    const user = JSON.parse(localStorage.getItem("sst_user"));
-    if (!user || !user.name) {
-      window.location.href = "index.html";
-    } else {
-      document.getElementById("profileInfo").innerHTML = `
-        <div class="info-row"><strong>Full Name:</strong> ${user.name}</div>
-        <div class="info-row"><strong>Email / Mobile:</strong> ${user.contact}</div>
-        <div class="info-row"><strong>Member Since:</strong> ${user.joinedDate}</div>
-        <div class="info-row"><strong>Status:</strong> <span class="badge">Verified Member ✓</span></div>
-      `;
-    }
+  const user = JSON.parse(localStorage.getItem("sst_user"));
+if (!user || !user.name) {
+  window.location.href = "index.html";
+} else {
+  document.getElementById("profileInfo").innerHTML = `
+    <div class="info-row"><strong>Full Name:</strong> ${user.name}</div>
+    <div class="info-row"><strong>Email / Mobile:</strong> ${user.contact}</div>
+    <div class="info-row"><strong>Date of Birth:</strong> ${user.dob || 'Not Provided'}</div>
+    <div class="info-row"><strong>Status:</strong> <span class="badge">Verified Member ✓</span></div>
+  `;
+}
+
 
     function showTab(tabId, btn) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
@@ -100,11 +101,10 @@
       document.body.classList.toggle("dark");
     }
 
-    function logoutUser() {
-      user.isLoggedIn = false;
-      localStorage.setItem("sst_user", JSON.stringify(user));
-      window.location.href = "index.html";
-    }
+   function logoutUser() {
+  localStorage.removeItem("sst_user");
+  window.location.href = "index.html";
+}
 
     function deleteAccount() {
       if (confirm("Kya aap sach mein apna account delete karna chahte hain?")) {
