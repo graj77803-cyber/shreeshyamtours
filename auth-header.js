@@ -1,370 +1,134 @@
-// Shree Shyam Avenue - Modern Glassmorphic Auth Modal & Header Profile System
 (function () {
-  // 1. Inject Professional Styles
-  const style = document.createElement('style');
-  style.innerHTML = `
-    :root {
-      --sst-primary: #0f4c5c;
-      --sst-primary-dark: #09323d;
-      --sst-accent: #e36414;
-      --sst-accent-hover: #c8520a;
-      --sst-sand: #fbf9f5;
-      --sst-text: #1e293b;
-      --sst-muted: #64748b;
+  var css = [
+    ':root{--sst-primary:#0f4c5c;--sst-primary-dark:#09323d;--sst-accent:#e36414;--sst-accent-hover:#c8520a;--sst-text:#1e293b;--sst-muted:#64748b;}',
+    '.sst-profile-pill{display:inline-flex;align-items:center;gap:9px;padding:6px 15px 6px 6px;border-radius:50px;background:#fff;border:1.5px solid rgba(15,76,92,.18);box-shadow:0 4px 14px rgba(9,50,61,.08);cursor:pointer;transition:.25s;text-decoration:none;color:var(--sst-primary-dark);font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;font-weight:700;}',
+    '.sst-profile-pill:hover{transform:translateY(-1px);border-color:var(--sst-primary);box-shadow:0 8px 20px rgba(15,76,92,.15);}',
+    '.sst-avatar-circle{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sst-primary),#1b6b80);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;}',
+    '.sst-avatar-circle.logged-in{background:linear-gradient(135deg,var(--sst-accent),#f07b2d);}',
+    '.sst-modal-backdrop{position:fixed;inset:0;z-index:999999;background:rgba(9,50,61,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;font-family:"Segoe UI",system-ui,sans-serif;}',
+    '.sst-modal-backdrop.active{opacity:1;visibility:visible;}',
+    '.sst-modal-card{background:#fff;width:100%;max-width:410px;max-height:92vh;overflow-y:auto;border-radius:26px;padding:28px 24px 24px;box-shadow:0 28px 70px rgba(9,50,61,.35);position:relative;transform:translateY(20px) scale(.96);transition:transform .35s cubic-bezier(.16,1,.3,1);color:var(--sst-text);box-sizing:border-box;}',
+    '.sst-modal-backdrop.active .sst-modal-card{transform:translateY(0) scale(1);}',
+    '.sst-modal-card *{box-sizing:border-box;}',
+    '.sst-modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:#f1f5f9;color:var(--sst-muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}',
+    '.sst-modal-close:hover{background:#fee2e2;color:#dc2626;}',
+    '.sst-brand-badge{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--sst-primary),#1b6b80);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;}',
+    '.sst-modal-title{text-align:center;margin:0 0 4px;font-size:20px;font-weight:800;color:var(--sst-primary-dark);}',
+    '.sst-modal-sub{text-align:center;margin:0 0 18px;font-size:12.5px;color:var(--sst-muted);}',
+    '.sst-auth-tabs{display:flex;background:#f1f5f9;padding:4px;border-radius:50px;margin-bottom:18px;}',
+    '.sst-auth-tab{flex:1;padding:9px 12px;border:none;border-radius:50px;background:transparent;font-size:13px;font-weight:700;color:var(--sst-muted);cursor:pointer;transition:.25s;}',
+    '.sst-auth-tab.active{background:#fff;color:var(--sst-primary);box-shadow:0 3px 10px rgba(0,0,0,.08);}',
+    '.sst-field{margin-bottom:11px;text-align:left;}',
+    '.sst-field label{display:block;font-size:11.5px;font-weight:700;color:var(--sst-primary-dark);margin-bottom:4px;padding-left:4px;}',
+    '.sst-input{width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:14px;font-size:13.5px;background:#f8fafc;color:var(--sst-text);outline:none;transition:.2s;}',
+    '.sst-input:focus{background:#fff;border-color:var(--sst-primary);box-shadow:0 0 0 3px rgba(15,76,92,.1);}',
+    '.sst-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}',
+    '.sst-captcha-box{display:flex;align-items:center;gap:8px;background:#f1f5f9;padding:8px 10px;border-radius:14px;}',
+    '.sst-captcha-code{font-family:monospace;font-size:17px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,#09323d,#0f4c5c);color:#ffd166;padding:6px 12px;border-radius:10px;user-select:none;text-decoration:line-through;}',
+    '.sst-refresh-btn{border:none;background:#fff;color:var(--sst-primary);width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.08);flex-shrink:0;}',
+    '.sst-primary-btn{width:100%;padding:12px;border:none;border-radius:50px;background:linear-gradient(135deg,var(--sst-accent),#f07b2d);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;box-shadow:0 8px 20px rgba(227,100,20,.26);}',
+    '.sst-primary-btn:hover{background:var(--sst-accent-hover);}',
+    '.sst-msg{font-size:12px;margin-top:8px;text-align:center;font-weight:600;}',
+    '.sst-msg.err{color:#dc2626;}',
+    '.sst-otp-badge{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:10px;border-radius:12px;font-size:12.5px;margin-bottom:12px;text-align:center;}'
+  ].join('');
+  var styleEl = document.createElement('style');
+  styleEl.textContent = css;
+  document.head.appendChild(styleEl);
+
+  var currentCaptcha = '';
+  var generatedOtp = '';
+  var pendingSignupData = null;
+  var pendingRedirect = null;
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === 'className') node.className = attrs[k];
+        else if (k === 'text') node.textContent = attrs[k];
+        else if (k.indexOf('on') === 0) node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+        else node.setAttribute(k, attrs[k]);
+      });
     }
-
-    /* Top-Right Floating Profile / Auth Pill */
-    .sst-nav-auth-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    if (children) {
+      children.forEach(function (c) {
+        if (typeof c === 'string') node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
     }
+    return node;
+  }
 
-    .sst-profile-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 14px 6px 6px;
-      border-radius: 50px;
-      background: #ffffff;
-      border: 1.5px solid rgba(15, 76, 92, 0.15);
-      box-shadow: 0 4px 14px rgba(9, 50, 61, 0.08);
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
-      text-decoration: none;
-      color: var(--sst-primary-dark);
-      font-size: 13px;
-      font-weight: 700;
-    }
+  function makeField(labelText, inputEl) {
+    return el('div', { className: 'sst-field' }, [
+      el('label', { text: labelText }),
+      inputEl
+    ]);
+  }
 
-    .sst-profile-pill:hover {
-      transform: translateY(-1.5px);
-      border-color: var(--sst-primary);
-      box-shadow: 0 8px 20px rgba(15, 76, 92, 0.14);
-    }
-
-    .sst-avatar-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sst-primary), #1b6b80);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .sst-avatar-circle.logged-in {
-      background: linear-gradient(135deg, var(--sst-accent), #f07b2d);
-    }
-
-    /* Full-Screen Frosted Blur Overlay */
-    .sst-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: rgba(9, 50, 61, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.32s ease, visibility 0.32s ease;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    .sst-modal-backdrop.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    /* Smooth Floating Auth Card */
-    .sst-modal-card {
-      background: rgba(255, 255, 255, 0.98);
-      width: 100%;
-      max-width: 410px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 26px;
-      padding: 28px 24px 24px;
-      box-shadow: 0 28px 70px rgba(9, 50, 61, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      position: relative;
-      transform: translateY(24px) scale(0.96);
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-      color: var(--sst-text);
-    }
-
-    .sst-modal-backdrop.active .sst-modal-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .sst-modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: #f1f5f9;
-      color: var(--sst-muted);
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.2s;
-    }
-
-    .sst-modal-close:hover {
-      background: #fee2e2;
-      color: #dc2626;
-    }
-
-    .sst-brand-badge {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sst-primary), #1b6b80);
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(15, 76, 92, 0.22);
-    }
-
-    .sst-modal-title {
-      text-align: center;
-      margin: 0 0 4px;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--sst-primary-dark);
-    }
-
-    .sst-modal-sub {
-      text-align: center;
-      margin: 0 0 18px;
-      font-size: 12.5px;
-      color: var(--sst-muted);
-    }
-
-    /* Segmented Pill Switcher */
-    .sst-auth-tabs {
-      display: flex;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 50px;
-      margin-bottom: 18px;
-    }
-
-    .sst-auth-tab {
-      flex: 1;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 50px;
-      background: transparent;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--sst-muted);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .sst-auth-tab.active {
-      background: #ffffff;
-      color: var(--sst-primary);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Form Controls */
-    .sst-field {
-      margin-bottom: 11px;
-      text-align: left;
-    }
-
-    .sst-field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--sst-primary-dark);
-      margin-bottom: 4px;
-      padding-left: 4px;
-    }
-
-    .sst-input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      font-size: 13.5px;
-      background: #f8fafc;
-      color: var(--sst-text);
-      outline: none;
-      transition: all 0.2s ease;
-    }
-
-    .sst-input:focus {
-      background: #ffffff;
-      border-color: var(--sst-primary);
-      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.1);
-    }
-
-    .sst-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Captcha Box */
-    .sst-captcha-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 8px 10px;
-      border-radius: 14px;
-      margin-bottom: 11px;
-    }
-
-    .sst-captcha-code {
-      font-family: 'Courier New', monospace;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      background: linear-gradient(135deg, #09323d, #0f4c5c);
-      color: #ffd166;
-      padding: 6px 12px;
-      border-radius: 10px;
-      user-select: none;
-      text-decoration: line-through;
-    }
-
-    .sst-refresh-btn {
-      border: none;
-      background: #ffffff;
-      color: var(--sst-primary);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: bold;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    .sst-primary-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 50px;
-      background: linear-gradient(135deg, var(--sst-accent), #f07b2d);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-      box-shadow: 0 8px 20px rgba(227, 100, 20, 0.26);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .sst-primary-btn:hover {
-      background: var(--sst-accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .sst-msg {
-      font-size: 12px;
-      margin-top: 8px;
-      text-align: center;
-      font-weight: 600;
-    }
-    .sst-msg.err { color: #dc2626; }
-    .sst-msg.ok { color: #16a34a; }
-
-    .sst-otp-badge {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 10px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-  `;
-  document.head.appendChild(style);
-
-  // State variables
-  let currentCaptcha = '';
-  let generatedOtp = '';
-  let pendingSignupData = null;
-  let pendingRedirect = null;
-
-  // 2. Build Frosted Blur Modal HTML
   function ensureModal() {
     if (document.getElementById('sstAuthBackdrop')) return;
 
-    const modalHTML = `
-      <div class="sst-modal-backdrop" id="sstAuthBackdrop">
-        <div class="sst-modal-card">
-          <button class="sst-modal-close" onclick="closeSstAuth()" title="Close">&times;</button>
-          <div class="sst-brand-badge">SS</div>
-          <h3 class="sst-modal-title" id="sstModalHeading">Welcome Back</h3>
-          <p class="sst-modal-sub" id="sstModalSub">Sign in to access full destination guides & bookings</p>
+    var backdrop = el('div', { id: 'sstAuthBackdrop', className: 'sst-modal-backdrop' });
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeSstAuth();
+    });
 
-          <div class="sst-auth-tabs" id="sstTabSwitch">
-            <button type="button" class="sst-auth-tab active" id="btnTabSignIn" onclick="switchSstTab('signin')">Sign In</button>
-            <button type="button" class="sst-auth-tab" id="btnTabSignUp" onclick="switchSstTab('signup')">Create Account</button>
-          </div>
+    var card = el('div', { className: 'sst-modal-card' });
+    var closeBtn = el('button', { type: 'button', className: 'sst-modal-close', text: '×', onClick: closeSstAuth });
+    var badge = el('div', { className: 'sst-brand-badge', text: 'SS' });
+    var title = el('h3', { id: 'sstModalHeading', className: 'sst-modal-title', text: 'Welcome Back' });
+    var sub = el('p', { id: 'sstModalSub', className: 'sst-modal-sub', text: 'Sign in to access full destination guides & bookings' });
 
-          <!-- SIGN IN FORM -->
-          <form id="sstSignInForm" onsubmit="handleSstSignIn(event)">
-            <div class="sst-field">
-              <label>Mobile Number or Email ID</label>
-              <input type="text" id="siContact" class="sst-input" placeholder="Enter mobile or email" required>
-            </div>
-            <div class="sst-field">
-              <label>Password</label>
-              <input type="password" id="siPassword" class="sst-input" placeholder="Enter your password" required>
-            </div>
-            <button type="submit" class="sst-primary-btn">Sign In</button>
-            <div id="siMsg" class="sst-msg"></div>
-          </form>
+    var tabSignIn = el('button', { type: 'button', id: 'btnTabSignIn', className: 'sst-auth-tab active', text: 'Sign In', onClick: function () { switchSstTab('signin'); } });
+    var tabSignUp = el('button', { type: 'button', id: 'btnTabSignUp', className: 'sst-auth-tab', text: 'Create Account', onClick: function () { switchSstTab('signup'); } });
+    var tabs = el('div', { id: 'sstTabSwitch', className: 'sst-auth-tabs' }, [tabSignIn, tabSignUp]);
 
-          <!-- SIGN UP STEP 1: DETAILS + CAPTCHA -->
-          <form id="sstSignUpForm" style="display:none;" onsubmit="handleSstSignUpStep1(event)">
-            <div class="sst-field">
-              <label>Full Name *</label>
-              <input type="text" id="suName" class="sst-input" placeholder="Enter your full name" required>
-            </div>
+    // Sign In Form
+    var siContact = el('input', { type: 'text', id: 'siContact', className: 'sst-input', placeholder: 'Enter mobile or email', required: 'true' });
+    var siPass = el('input', { type: 'password', id: 'siPassword', className: 'sst-input', placeholder: 'Enter your password', required: 'true' });
+    var siMsg = el('div', { id: 'siMsg', className: 'sst-msg' });
+    var signInForm = el('form', { id: 'sstSignInForm', onSubmit: handleSstSignIn }, [
+      makeField('Mobile Number or Email ID', siContact),
+      makeField('Password', siPass),
+      el('button', { type: 'submit', className: 'sst-primary-btn', text: 'Sign In' }),
+      siMsg
+    ]);
 
-            <div class="sst-field">
-              <label>Mobile Number or Email ID *</label>
-              <input type="text" id="suContact" class="sst-input" placeholder="e.g. 9850158460 or email@domain.com" required>
-            </div>
+    // Sign Up Step 1 Form
+    var suName = el('input', { type: 'text', id: 'suName', className: 'sst-input', placeholder: 'Enter your full name', required: 'true' });
+    var suContact = el('input', { type: 'text', id: 'suContact', className: 'sst-input', placeholder: 'Mobile number or Email ID', required: 'true' });
+    var suDob = el('input', { type: 'date', id: 'suDob', className: 'sst-input', required: 'true' });
+    var suPass = el('input', { type: 'password', id: 'suPass', className: 'sst-input', placeholder: 'Min 6 chars', minlength: '6', required: 'true' });
+    var suConfirm = el('input', { type: 'password', id: 'suConfirmPass', className: 'sst-input', placeholder: 'Re-enter password', minlength: '6', required: 'true' });
 
-            <div class="sst-field">
-              <label>Date of Birth (Birthday) *</label>
-              <input type="date" id="suDob" class="sst-input" required>
-            </div>
+    var captchaText = el('span', { id: 'sstCaptchaText', className: 'sst-captcha-code', text: 'A7X9K' });
+    var refreshBtn = el('button', { type: 'button', className: 'sst-refresh-btn', text: '↻', onClick: refreshSstCaptcha });
+    var captchaInput = el('input', { type: 'text', id: 'suCaptchaInput', className: 'sst-input', placeholder: 'Enter code', required: 'true' });
+    var captchaBox = el('div', { className: 'sst-captcha-box' }, [captchaText, refreshBtn, captchaInput]);
+    var suMsg = el('div', { id: 'suMsg', className: 'sst-msg' });
 
-            <div class="sst-row-2">
-              <div class="sst-field">
-              window.addEventListener('DOMContentLoaded', function () {
-  ensureModal();
-  renderTopRightProfile();
+    var signUpForm = el('form', { id: 'sstSignUpForm', style: 'display:none;', onSubmit: handleSstSignUpStep1 }, [
+      makeField('Full Name *', suName),
+      makeField('Mobile Number or Email ID *', suContact),
+      makeField('Date of Birth (Birthday) *', suDob),
+      el('div', { className: 'sst-row-2' }, [
+        makeField('Create Password *', suPass),
+        makeField('Confirm Password *', suConfirm)
+      ]),
+      el('div', { className: 'sst-field' }, [
+        el('label', { text: 'Security Captcha Verification *' }),
+        captchaBox
+      ]),
+      el('button', { type: 'submit', className: 'sst-primary-btn', text: 'Verify & Send OTP' }),
+      suMsg
+    ]);
 
-  // अगर कोई login.html से रीडायरेक्ट होकर आया है, तो पॉपअप अपने आप खोलें
+    // OTP Form
+    var otpCodeSpan = el('strong', { id: 'demoOtpDisplay', text: '000000' });
+    var otpBadge = el('div', { className: 'sst-otp-badge' }, ['OTP sent! Your verification code is ', otpCodeSpan]);
+      // अगर कोई login.html से रीडायरेक्ट होकर आया है, तो पॉपअप अपने आप खोलें
   if (window.location.search.includes('auth=open')) {
     openSstAuth('signin');
     // URL को साफ कर दें ताकि रिफ्रेश करने पर बार-बार पॉपअप न खुले
@@ -378,4 +142,5 @@
     });
   });
 });
+
 
