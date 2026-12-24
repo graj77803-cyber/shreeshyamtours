@@ -1,187 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Account | Shree Shyam Avenue</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#f1f5f9;color:#1e293b}
-.topbar{background:#10233f;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
-.brand{color:white;text-decoration:none;font-weight:800;font-size:19px}
-.brand span{color:#e0a541}
-.back{color:white;text-decoration:none;background:#ffffff20;padding:9px 15px;border-radius:20px;font-size:13px}
-.container{max-width:1100px;margin:35px auto;padding:0 18px;display:grid;grid-template-columns:270px 1fr;gap:24px}
-.sidebar,.content{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 20px #00000008}
-.user{display:flex;align-items:center;gap:13px;padding-bottom:20px;border-bottom:1px solid #e2e8f0;margin-bottom:15px}
-.avatar{width:48px;height:48px;border-radius:50%;background:#134e5e;color:white;display:grid;place-items:center;font-weight:800;font-size:20px}
-.user h3{font-size:15px}.user p{font-size:12px;color:#64748b;margin-top:3px}
-.menu{display:block;width:100%;border:0;background:none;text-align:left;padding:13px;border-radius:9px;margin:5px 0;cursor:pointer;font-size:14px;font-weight:600;color:#334155}
-.menu.active,.menu:hover{background:#134e5e;color:white}
-.logout{width:100%;margin-top:18px;padding:12px;background:#fee2e2;color:#b91c1c;border:0;border-radius:9px;font-weight:700;cursor:pointer}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid #e2e8f0;margin-bottom:24px}
-.heading h2{font-size:21px;color:#10233f}.heading p{font-size:13px;color:#64748b;margin-top:5px}
-.primary{background:#134e5e;color:white;border:0;border-radius:8px;padding:10px 17px;font-weight:600;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field label{display:block;font-size:12px;font-weight:700;color:#64748b;margin-bottom:7px;text-transform:uppercase}
-.field input{width:100%;padding:12px;border:1px solid #dbe3ec;border-radius:9px;background:#f8fafc;font-size:14px;color:#1e293b}
-.field input:not([readonly]){background:white;border-color:#0d9488}
-.panel{display:none}.panel.active{display:block}
-.notice{display:none;margin-top:18px;padding:12px;background:#dcfce7;color:#166534;border-radius:8px;font-size:13px}
-.info{color:#475569;font-size:14px;line-height:1.9}
-.support a{color:#0d9488;text-decoration:none}
-@media(max-width:750px){.container{grid-template-columns:1fr;margin:18px auto}.grid{grid-template-columns:1fr}.topbar{padding:15px}.content{padding:20px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Profile | Shree Shyam Tours</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f8fafc; color: #10233f; }
+    .nav { background: #10233f; color: #fff; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #e0a541; }
+    .nav a { color: #fff; text-decoration: none; background: rgba(255,255,255,0.15); padding: 8px 15px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .box { max-width: 500px; margin: 45px auto; background: #fff; border-radius: 18px; box-shadow: 0 12px 30px rgba(16,35,63,0.12); overflow: hidden; border: 1px solid #e2e8f0; }
+    .head { background: linear-gradient(135deg, #10233f, #1e3a8a); color: #fff; padding: 28px 20px; text-align: center; }
+    .badge { background: #e0a541; color: #10233f; padding: 6px 18px; border-radius: 50px; font-weight: 800; display: inline-block; letter-spacing: 1px; }
+    .rows { padding: 22px; }
+    .row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
+    .row span { color: #64748b; font-weight: 600; }
+    .btns { display: flex; gap: 12px; padding: 0 22px 24px; }
+    .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; font-size: 0.92rem; }
+  </style>
 </head>
-
 <body>
-<header class="topbar">
-<a href="index.html" class="brand">SHREE SHYAM <span>AVENUE</span></a>
-<a href="index.html" class="back">← Back to Home</a>
-</header>
+  <div class="nav">
+    <strong>✈️ Shree Shyam Tours</strong>
+    <a href="index.html">← Back to Home</a>
+  </div>
 
-<div class="container">
-<aside class="sidebar">
-<div class="user">
-<div class="avatar" id="sideAvatar">U</div>
-<div>
-<h3 id="sideName">Valued Traveler</h3>
-<p>Shree Shyam Member</p>
-</div>
-</div>
+  <div class="box" id="profBox" style="display:none;">
+    <div class="head">
+      <div class="badge" id="pCode">SST-000000</div>
+      <h2 id="pName" style="margin:12px 0 4px;">Member</h2>
+      <p style="margin:0; font-size:0.85rem; opacity:0.85;">Verified Customer Profile</p>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Customer Code:</span><strong id="pCode2" style="color:#2563eb;">-</strong></div>
+      <div class="row"><span>Contact:</span><strong id="pContact">-</strong></div>
+      <div class="row"><span>City & PIN:</span><strong id="pCity">-</strong></div>
+      <div class="row" style="border:none;"><span>Member Since:</span><strong id="pDate">-</strong></div>
+    </div>
+    <div class="btns">
+      <a href="booking.html" class="btn" style="background:#10233f; color:#fff;">📅 My Bookings</a>
+      <button type="button" onclick="sstLogout()" class="btn" style="background:#dc2626; color:#fff;">🚪 Logout</button>
+    </div>
+  </div>
 
-<button class="menu active" onclick="switchTab('profile',this)">👤 My Profile</button>
-<button class="menu" onclick="switchTab('bookings',this)">🧳 Bookings & Transactions</button>
-<button class="menu" onclick="switchTab('help',this)">❓ Help & Support</button>
-<button class="menu" onclick="switchTab('about',this)">🏢 About Us</button>
-<button class="logout" onclick="logoutUser()">Sign Out</button>
-</aside>
+  <div class="box" id="loginMsg" style="display:none; padding:34px 24px; text-align:center;">
+    <h3 style="margin-top:0;">🔐 Login Required</h3>
+    <p style="color:#64748b; margin-bottom:20px;">Apna Customer Code aur Profile dekhne ke liye pehle Sign In karein.</p>
+    <button type="button" onclick="openSstLogin()" class="btn" style="background:#10233f; color:#fff; width:100%;">Sign In Now</button>
+  </div>
 
-<main class="content">
-
-<section id="profile" class="panel active">
-<div class="heading">
-<div><h2>Personal Information</h2><p>Manage your traveler account details.</p></div>
-<button class="primary" id="editBtn" onclick="toggleEdit()">Edit Profile</button>
-</div>
-
-<div class="grid">
-<div class="field"><label>Full Name</label><input id="profName" readonly></div>
-<div class="field"><label>Mobile Number</label><input id="profPhone" type="tel" readonly></div>
-<div class="field"><label>Email Address</label><input id="profEmail" type="email" readonly></div>
-<div class="field"><label>City / Location</label><input id="profCity" readonly></div>
-</div>
-<div class="notice" id="saveMsg">✓ Profile updated successfully!</div>
-</section>
-
-<section id="bookings" class="panel">
-<div class="heading"><div><h2>Bookings & Transactions</h2><p>Your travel booking information.</p></div></div>
-<div class="info">
-<h3>No bookings yet</h3>
-<p>Your booking enquiries and confirmed trips will appear here once connected to a booking system.</p>
-<p><a href="services.html">Explore our travel services →</a></p>
-</div>
-</section>
-
-<section id="help" class="panel">
-<div class="heading"><div><h2>Help & Support</h2><p>We are here to assist you.</p></div></div>
-<div class="info support">
-<p>📞 <strong>Contact Desk:</strong> <a href="tel:+919850158460">+91 9850158460</a></p>
-<p>✉️ <strong>Email:</strong> <a href="mailto:explore.shreeshyamtours@gmail.com">explore.shreeshyamtours@gmail.com</a></p>
-<p>📍 <strong>Office:</strong> Jalgaon, Maharashtra</p>
-</div>
-</section>
-
-<section id="about" class="panel">
-<div class="heading"><div><h2>About Shree Shyam Avenue</h2><p>Travel • Explore • Experience</p></div></div>
-<div class="info">
-<p>Shree Shyam Avenue (Shree Shyam Tours) is your travel assistance desk based in Jalgaon, Maharashtra.</p>
-<p>We assist with flight, railway, bus, hotel, cab, passport and domestic and international holiday enquiries.</p>
-</div>
-</section>
-
-</main>
-</div>
-
-
-<script>
-let editing=false;
-
-function getUser(){
- try{return JSON.parse(localStorage.getItem('ssa_user'))||null}
- catch(e){return null}
-}
-
-function loadProfileData(){
- const user=getUser();
-
- if(!user || !user.name){
-   alert('Please sign in first.');
-   window.location.href='index.html';
-   return;
- }
-
- document.getElementById('sideName').textContent=user.name;
- document.getElementById('sideAvatar').textContent=user.name.charAt(0).toUpperCase();
- document.getElementById('profName').value=user.name||'';
- document.getElementById('profPhone').value=user.phone||'';
- document.getElementById('profEmail').value=(user.email==='Not provided'?'':user.email)||'';
- document.getElementById('profCity').value=user.city||'';
-}
-
-function toggleEdit(){
- const ids=['profName','profPhone','profEmail','profCity'];
- editing=!editing;
-
- ids.forEach(id=>document.getElementById(id).readOnly=!editing);
- document.getElementById('editBtn').textContent=editing?'Save Changes':'Edit Profile';
-
- if(!editing){
-   const name=document.getElementById('profName').value.trim();
-   const phone=document.getElementById('profPhone').value.trim();
-   const email=document.getElementById('profEmail').value.trim();
-   const city=document.getElementById('profCity').value.trim();
-
-   if(!name || !phone){
-     alert('Name and mobile number are required.');
-     editing=true;
-     ids.forEach(id=>document.getElementById(id).readOnly=false);
-     document.getElementById('editBtn').textContent='Save Changes';
-     return;
-   }
-
-   const user=getUser()||{};
-   user.name=name;
-   user.phone=phone;
-   user.email=email||'Not provided';
-   user.city=city;
-
-   localStorage.setItem('ssa_user',JSON.stringify(user));
-   loadProfileData();
-
-   const msg=document.getElementById('saveMsg');
-   msg.style.display='block';
-   setTimeout(()=>msg.style.display='none',3000);
- }
-}
-
-function switchTab(tab,button){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('.menu').forEach(b=>b.classList.remove('active'));
- document.getElementById(tab).classList.add('active');
- button.classList.add('active');
-}
-
-function logoutUser(){
- if(!confirm('Are you sure you want to sign out?'))return;
- localStorage.removeItem('ssa_user');
- window.location.href='index.html';
-}
-
-loadProfileData();
-</script>
-    <script src="auth-header.js?v=9"></script>
+  <script src="auth-header.js?v=9"></script>
+  <script>
+    function showProf() {
+      var raw = localStorage.getItem("sst_global_user");
+      if (raw) {
+        var u = JSON.parse(raw);
+        document.getElementById("loginMsg").style.display = "none";
+        document.getElementById("profBox").style.display = "block";
+        document.getElementById("pCode").textContent = u.code || "SST-901465";
+        document.getElementById("pCode2").textContent = u.code || "SST-901465";
+        document.getElementById("pName").textContent = u.name || "Customer";
+        document.getElementById("pContact").textContent = u.contact || "-";
+        document.getElementById("pCity").textContent = (u.city || "-") + (u.zip ? " (" + u.zip + ")" : "");
+        document.getElementById("pDate").textContent = u.loginTime || "Active";
+      } else {
+        document.getElementById("profBox").style.display = "none";
+        document.getElementById("loginMsg").style.display = "block";
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showProf);
+    } else {
+      showProf();
+    }
+    setInterval(showProf, 500);
+  </script>
 </body>
 </html>
