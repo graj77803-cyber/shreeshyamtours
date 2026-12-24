@@ -1,10 +1,10 @@
 /* ==========================================================================
-   SHREE SHYAM TOURS - SINGLE SIGN-ON, UNIQUE CODE & PROFILE LINK (auth-header.js)
+   SHREE SHYAM TOURS - GLOBAL LOGIN, CUSTOMER CODE & PROFILE (auth-header.js)
    ========================================================================== */
 
 const sstGlobalStyle = document.createElement("style");
 sstGlobalStyle.innerHTML = `
-  /* Top-Right Profile / Sign In Pill - Contact Us और Explore India के ठीक बाईं ओर */
+  /* Top-Right Bar: 'Contact Us' और 'Explore India' के ठीक बाईं ओर */
   #sstGlobalProfileBar {
     position: fixed;
     top: 52px;
@@ -31,10 +31,9 @@ sstGlobalStyle.innerHTML = `
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 5px 15px rgba(16, 35, 63, 0.22);
+    box-shadow: 0 5px 15px rgba(16, 35, 63, 0.25);
     text-decoration: none;
     transition: all 0.2s ease;
-    letter-spacing: 0.5px;
   }
   .sst-code-pill:hover {
     transform: translateY(-2px);
@@ -48,7 +47,7 @@ sstGlobalStyle.innerHTML = `
     display: inline-block;
   }
 
-  /* Login Modal CSS */
+  /* Login Popup Modal */
   .sst-quick-modal {
     display: none;
     position: fixed;
@@ -62,7 +61,7 @@ sstGlobalStyle.innerHTML = `
     font-family: 'Segoe UI', Roboto, sans-serif;
   }
   .sst-quick-box {
-    background: #fff;
+    background: #ffffff;
     width: 100%;
     max-width: 420px;
     border-radius: 16px;
