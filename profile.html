@@ -1,78 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Profile | Shree Shyam Tours</title>
-  <style>
-    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f8fafc; color: #10233f; }
-    .nav { background: #10233f; color: #fff; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #e0a541; }
-    .nav a { color: #fff; text-decoration: none; background: rgba(255,255,255,0.15); padding: 8px 15px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
-    .box { max-width: 500px; margin: 45px auto; background: #fff; border-radius: 18px; box-shadow: 0 12px 30px rgba(16,35,63,0.12); overflow: hidden; border: 1px solid #e2e8f0; }
-    .head { background: linear-gradient(135deg, #10233f, #1e3a8a); color: #fff; padding: 28px 20px; text-align: center; }
-    .badge { background: #e0a541; color: #10233f; padding: 6px 18px; border-radius: 50px; font-weight: 800; display: inline-block; letter-spacing: 1px; }
-    .rows { padding: 22px; }
-    .row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
-    .row span { color: #64748b; font-weight: 600; }
-    .btns { display: flex; gap: 12px; padding: 0 22px 24px; }
-    .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; font-size: 0.92rem; }
-  </style>
-</head>
-<body>
-  <div class="nav">
-    <strong>✈️ Shree Shyam Tours</strong>
-    <a href="index.html">← Back to Home</a>
-  </div>
 
-  <div class="box" id="profBox" style="display:none;">
-    <div class="head">
-      <div class="badge" id="pCode">SST-000000</div>
-      <h2 id="pName" style="margin:12px 0 4px;">Member</h2>
-      <p style="margin:0; font-size:0.85rem; opacity:0.85;">Verified Customer Profile</p>
-    </div>
-    <div class="rows">
-      <div class="row"><span>Customer Code:</span><strong id="pCode2" style="color:#2563eb;">-</strong></div>
-      <div class="row"><span>Contact:</span><strong id="pContact">-</strong></div>
-      <div class="row"><span>City & PIN:</span><strong id="pCity">-</strong></div>
-      <div class="row" style="border:none;"><span>Member Since:</span><strong id="pDate">-</strong></div>
-    </div>
-    <div class="btns">
-      <a href="booking.html" class="btn" style="background:#10233f; color:#fff;">📅 My Bookings</a>
-      <button type="button" onclick="sstLogout()" class="btn" style="background:#dc2626; color:#fff;">🚪 Logout</button>
-    </div>
-  </div>
+<section class="spg-profile">
+  <h2>👤 SkyPort Global – My Account</h2>
 
-  <div class="box" id="loginMsg" style="display:none; padding:34px 24px; text-align:center;">
-    <h3 style="margin-top:0;">🔐 Login Required</h3>
-    <p style="color:#64748b; margin-bottom:20px;">Apna Customer Code aur Profile dekhne ke liye pehle Sign In karein.</p>
-    <button type="button" onclick="openSstLogin()" class="btn" style="background:#10233f; color:#fff; width:100%;">Sign In Now</button>
-  </div>
+  <p>Account ID:
+    <strong id="profileAccountId"></strong>
+  </p>
 
-  <script src="auth-header.js?v=2"></script>
-  <script>
-    function showProf() {
-      var raw = localStorage.getItem("sst_global_user");
-      if (raw) {
-        var u = JSON.parse(raw);
-        document.getElementById("loginMsg").style.display = "none";
-        document.getElementById("profBox").style.display = "block";
-        document.getElementById("pCode").textContent = u.code || "SST-901465";
-        document.getElementById("pCode2").textContent = u.code || "SST-901465";
-        document.getElementById("pName").textContent = u.name || "Customer";
-        document.getElementById("pContact").textContent = u.contact || "-";
-        document.getElementById("pCity").textContent = (u.city || "-") + (u.zip ? " (" + u.zip + ")" : "");
-        document.getElementById("pDate").textContent = u.loginTime || "Active";
-      } else {
-        document.getElementById("profBox").style.display = "none";
-        document.getElementById("loginMsg").style.display = "block";
-      }
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", showProf);
-    } else {
-      showProf();
-    }
-    setInterval(showProf, 500);
-  </script>
-</body>
-</html>
+  <form onsubmit="spgUpdateProfile(event)">
+    <label>Full Name</label>
+    <input id="editName" type="text" required>
+
+    <label>Email / Mobile</label>
+    <input id="editContact" type="text" required>
+
+    <label>City</label>
+    <input id="editCity" type="text" required>
+
+    <label>PIN Code</label>
+    <input id="editZip" type="text" maxlength="6" required>
+
+    <button type="submit">Save Profile Changes</button>
+    <button type="button" onclick="spgLogout()">Logout</button>
+  </form>
+</section>
+
+<style>
+.spg-profile {
+  max-width: 550px;
+  margin: 40px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.10);
+}
+.spg-profile input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.spg-profile button {
+  padding: 12px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #10233f;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+</style>
