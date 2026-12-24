@@ -1,8 +1,8 @@
 (function() {
-  var css = "#sstBar{position:fixed;top:98px;right:22px;z-index:999999;font-family:sans-serif}" +
-    ".sstPill{background:#10233f;color:#fff;border:2px solid #e0a541;padding:9px 18px;border-radius:50px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.3);text-decoration:none;display:inline-flex;align-items:center;gap:8px}" +
-    ".sstDot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block}" +
-    "#sstModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:1000000;align-items:center;justify-content:center;padding:15px;font-family:sans-serif}" +
+  var css = "#sstBar{position:fixed;top:98px;right:22px;z-index:999999;font-family:'Segoe UI',sans-serif}" +
+    ".sstPill{background:#10233f;color:#ffffff !important;border:2px solid #e0a541;padding:8px 16px;border-radius:50px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.3);text-decoration:none;display:inline-flex;align-items:center;gap:8px;letter-spacing:0.5px}" +
+    ".sstDot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;flex-shrink:0}" +
+    "#sstModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:1000000;align-items:center;justify-content:center;padding:15px;font-family:'Segoe UI',sans-serif}" +
     ".sstBox{background:#fff;width:100%;max-width:400px;border-radius:16px;padding:22px;color:#0f172a;box-shadow:0 20px 40px rgba(0,0,0,0.35)}" +
     ".sstBox input{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}" +
     ".sstSubmit{width:100%;padding:12px;background:#10233f;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer}";
@@ -30,12 +30,19 @@
     var raw = localStorage.getItem("sst_global_user");
     if (raw) {
       var u = JSON.parse(raw);
+      // अगर पुराना डेटा है जिसमें code नहीं था, तो तुरंत नया SST कोड बनाकर सेव करें
+      if (!u.code) {
+        u.code = u.accId || ("SST-" + Math.floor(100000 + Math.random() * 900000));
+        localStorage.setItem("sst_global_user", JSON.stringify(u));
+      }
       var a = document.createElement("a");
       a.href = "profile.html";
       a.className = "sstPill";
+      a.title = "Open Customer Profile";
       var d = document.createElement("span");
       d.className = "sstDot";
       var t = document.createElement("span");
+      t.style.color = "#ffffff";
       t.textContent = u.code;
       a.appendChild(d);
       a.appendChild(t);
