@@ -4,7 +4,7 @@
 
 const sstGlobalStyle = document.createElement("style");
 sstGlobalStyle.innerHTML = `
-  /* 1. एकदम सटीक पोजीशन (WhatsApp और Explore India से बिल्कुल नहीं टकराएगा) */
+  /* Top-Right Profile / Sign In Pill - Contact Us और Explore India के ठीक बाईं ओर */
   #sstGlobalProfileBar {
     position: fixed;
     top: 52px;
@@ -48,7 +48,7 @@ sstGlobalStyle.innerHTML = `
     display: inline-block;
   }
 
-  /* Login Modal CSS (उन पेजों के लिए जहाँ spgModal नहीं है) */
+  /* Login Modal CSS */
   .sst-quick-modal {
     display: none;
     position: fixed;
@@ -88,12 +88,13 @@ function genSstCap() {
   if (el) el.innerText = sstCapNum;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function initSstAuthBar() {
+  if (document.getElementById("sstGlobalProfileBar")) return;
+
   const bar = document.createElement("div");
   bar.id = "sstGlobalProfileBar";
   document.body.appendChild(bar);
 
-  // जिन पेजों पर spgModal नहीं है, उनके लिए Captcha + OTP पॉपअप
   if (!document.getElementById("spgModal")) {
     const quickModal = document.createElement("div");
     quickModal.innerHTML = `
@@ -145,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(quickModal);
   }
 
-  // international.html और domestic.html के मौजूदा OTP फॉर्म से भी कस्टमर कोड सिंक करें
   const existingOtpForm = document.getElementById("spgStep2");
   if (existingOtpForm) {
     existingOtpForm.addEventListener("submit", () => {
@@ -175,7 +175,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   updateTopRightProfile();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSstAuthBar);
+} else {
+  initSstAuthBar();
+}
 
 function sstCheckCap(e) {
   e.preventDefault();
@@ -202,7 +208,6 @@ function sstCheckOtp(e) {
     err.style.display = "block";
     return;
   }
-  // हर कस्टमर के लिए नया यूनिक कोड जनरेट करना
   const newCustomerCode = "SST-" + Math.floor(100000 + Math.random() * 900000);
   const userObj = {
     code: newCustomerCode,
@@ -230,7 +235,6 @@ function triggerGlobalLogin() {
   }
 }
 
-// 2. नाम की जगह हर कस्टमर को सिर्फ उसका यूनिक कोड दिखाना
 function updateTopRightProfile() {
   const bar = document.getElementById("sstGlobalProfileBar");
   if (!bar) return;
@@ -238,5 +242,5 @@ function updateTopRightProfile() {
   const rawData = localStorage.getItem("sst_global_user");
   if (rawData) {
     const user = JSON.parse(rawData);
-    bar.innerHTML = `
-      <a href="profile.html" class="sst-code-pill" title="Click to Open Profile">
+    bar.innerHTML = '<a href="profile.html" class="sst-code-pill" title="Open Customer Profile"><span class="sst-code-dot"></span><span>' + user.code + '</span></a>';
+  } else {
