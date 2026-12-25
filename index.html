@@ -529,71 +529,7 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
     }
   }, true);
 </script>
-<script>
-  (function(){
-    var raw = localStorage.getItem("sst_global_user");
-    if(raw){
-      var u = JSON.parse(raw);
-      document.getElementById("btnSignInDirect").style.display = "none";
-      var codeBtn = document.getElementById("btnCodeDirect");
-      codeBtn.style.display = "inline-flex";
-      document.getElementById("txtCodeDirect").textContent = u.code || "SST-901465";
-    }
-  })();
-
-  function openDirectLogin(){
-    if(typeof window.openSpgModal === "function"){ window.openSpgModal("Member Access"); return; }
-    var cap = Math.floor(10000 + Math.random()*90000).toString();
-    var otp = "";
-    var old = document.getElementById("dlMod");
-    if(old) old.remove();
-
-    var m = document.createElement("div");
-    m.id = "dlMod";
-    m.style.cssText = "display:flex;position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:999999;align-items:center;justify-content:center;padding:15px;font-family:sans-serif";
-    m.innerHTML = '<div style="background:#fff;width:100%;max-width:400px;border-radius:16px;padding:22px;color:#0f172a;box-shadow:0 20px 40px rgba(0,0,0,0.3)">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">🔐 SkyPort Global Sign In</h3><span onclick="document.getElementById(\'dlMod\').style.display=\'none\'" style="cursor:pointer;font-weight:bold;font-size:18px">✕</span></div>' +
-      '<form id="dlF1">' +
-        '<input id="dlName" placeholder="Full Name *" required style="width:100%;padding:10px;margin:5px 0 10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">' +
-        '<input id="dlCont" placeholder="Email or Mobile Number *" required style="width:100%;padding:10px;margin:5px 0 10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">' +
-        '<input id="dlCity" placeholder="City Name *" required style="width:100%;padding:10px;margin:5px 0 10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">' +
-        '<input id="dlZip" placeholder="Zip / PIN Code *" maxlength="6" required style="width:100%;padding:10px;margin:5px 0 10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">' +
-        '<div style="background:#f1f5f9;padding:8px;border-radius:8px;font-weight:800;letter-spacing:3px;text-align:center;margin-bottom:8px">Captcha: ' + cap + '</div>' +
-        '<input id="dlCap" placeholder="Enter Captcha Numbers *" required style="width:100%;padding:10px;margin:5px 0 10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">' +
-        '<button type="submit" style="width:100%;padding:11px;background:#0f172a;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer">Send OTP →</button>' +
-      '</form>' +
-      '<form id="dlF2" style="display:none">' +
-        '<div id="dlOtpShow" style="background:#eff6ff;padding:10px;border-radius:8px;margin-bottom:10px;font-weight:700;color:#1e3a8a"></div>' +
-        '<input id="dlOtpIn" placeholder="Enter 6-Digit OTP *" maxlength="6" required style="width:100%;padding:10px;margin:5px 0 10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box">' +
-        '<button type="submit" style="width:100%;padding:11px;background:#0f172a;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer">Verify & Generate Code ✓</button>' +
-      '</form>' +
-    '</div>';
-    document.body.appendChild(m);
-
-    document.getElementById("dlF1").onsubmit = function(e){
-      e.preventDefault();
-      if(document.getElementById("dlCap").value.trim() !== cap){ alert("Wrong Captcha!"); return; }
-      otp = Math.floor(100000 + Math.random()*900000).toString();
-      document.getElementById("dlOtpShow").textContent = "Your Verification OTP: " + otp;
-      document.getElementById("dlF1").style.display = "none";
-      document.getElementById("dlF2").style.display = "block";
-    };
-
-    document.getElementById("dlF2").onsubmit = function(e){
-      e.preventDefault();
-      if(document.getElementById("dlOtpIn").value.trim() !== otp){ alert("Wrong OTP!"); return; }
-      var obj = {
-        code: "SST-" + Math.floor(100000 + Math.random()*900000),
-        name: document.getElementById("dlName").value.trim(),
-        contact: document.getElementById("dlCont").value.trim(),
-        city: document.getElementById("dlCity").value.trim(),
-        zip: document.getElementById("dlZip").value.trim(),
-        loginTime: new Date().toLocaleDateString("en-IN")
-      };
-      localStorage.setItem("sst_global_user", JSON.stringify(obj));
-      location.reload();
-    };
-  }
 </script>
     <script src="spg-auth.js?v=8"></script>
 </body>
+</html>
