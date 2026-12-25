@@ -3,139 +3,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Account & Settings | SkyPort Global</title>
+  <title>My Account Dashboard | SkyPort Global</title>
   <style>
-    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #f1f5f9; color: #0f172a; }
-    .topbar { background: #0f172a; color: #fff; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #e0a541; }
-    .topbar a { color: #fff; text-decoration: none; background: rgba(255,255,255,0.14); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
-    .wrap { max-width: 780px; margin: 30px auto; padding: 0 16px; display: grid; gap: 20px; }
-    .card { background: #ffffff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
-    .card h3 { margin: 0 0 14px; font-size: 1.15rem; color: #0f172a; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
-    .badge { background: #e0a541; color: #0f172a; padding: 5px 14px; border-radius: 50px; font-weight: 800; font-size: 0.88rem; }
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --sub: #475569;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --gold: #e0a541;
+      --input-bg: #f8fafc;
+    }
+    body.dark-theme {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --border: #334155;
+      --accent: #2563eb;
+      --input-bg: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); transition: 0.25s; }
+    
+    /* Top Header */
+    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+    .topbar a { color: #fff; text-decoration: none; background: rgba(255,255,255,0.14); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; }
+
+    /* Main Layout */
+    .container { max-width: 1120px; margin: 26px auto; padding: 0 16px; display: grid; grid-template-columns: 270px 1fr; gap: 22px; }
+    @media(max-width: 850px) { .container { grid-template-columns: 1fr; } }
+
+    /* Sidebar */
+    .sidebar { background: var(--card); border-radius: 18px; padding: 16px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.05); height: fit-content; }
+    .user-mini { text-align: center; padding: 14px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .avatar-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #e2e8f0; }
+    .code-pill { display: inline-block; background: var(--gold); color: #0f172a; font-weight: 800; font-size: 0.78rem; padding: 3px 12px; border-radius: 50px; margin-top: 6px; }
+    
+    .nav-item { width: 100%; text-align: left; background: transparent; border: none; color: var(--text); padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; transition: 0.2s; }
+    .nav-item:hover { background: rgba(37, 99, 235, 0.1); }
+    .nav-item.active { background: #0f172a; color: #ffffff; }
+    .nav-item.logout-btn { color: #ef4444; margin-top: 10px; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; padding-top: 14px; }
+
+    /* Content Area */
+    .panel { background: var(--card); border-radius: 18px; padding: 26px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.05); display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .panel h2 { margin: 0 0 18px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+
+    /* Form & Grids */
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media(max-width: 600px){ .grid2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 5px; }
-    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; box-sizing: border-box; background: #f8fafc; }
-    .btn { padding: 10px 18px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
-    .faq-item { border-bottom: 1px solid #f1f5f9; padding: 10px 0; }
-    .faq-item summary { font-weight: 700; cursor: pointer; color: #1e293b; }
-    .faq-item p { margin: 8px 0 0; font-size: 0.88rem; color: #475569; line-height: 1.5; }
-    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; font-weight: 600; }
+    @media(max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--sub); margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem; background: var(--input-bg); color: var(--text); }
+    .btn-primary { background: #0f172a; color: #fff; border: none; padding: 11px 20px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 0.92rem; margin-top: 16px; }
+    .btn-primary:hover { background: #1e293b; }
+
+    /* Cards & Lists */
+    .list-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .status-badge { padding: 4px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
+    .st-green { background: #dcfce7; color: #166534; }
+    .st-amber { background: #fef3c7; color: #92400e; }
+    .st-red { background: #fee2e2; color: #991b1b; }
+
+    /* FAQ & Settings */
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; font-size: 0.94rem; }
+    details p { margin: 8px 0 0; font-size: 0.88rem; color: var(--sub); line-height: 1.5; }
+    .set-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 0.94rem; }
+    .theme-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .theme-opt { border: 2px solid var(--border); border-radius: 12px; padding: 18px 12px; text-align: center; cursor: pointer; font-weight: 700; }
+    .theme-opt.selected { border-color: #2563eb; background: rgba(37, 99, 235, 0.08); }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div style="font-weight:800; font-size:1.1rem;">✈️ SkyPort Global • Member Dashboard</div>
+    <div style="font-weight:800; font-size:1.05rem;">✈️ SkyPort Global • <span style="color:#e0a541;">A Shree Shyam Tours Venture</span></div>
     <a href="index.html">← Back to Website</a>
   </div>
 
-  <div class="wrap">
-    <!-- 1. LOGIN INFO & PROFILE DETAILS -->
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="border:none; margin:0; padding:0;">👤 Login Information & Profile</h3>
-        <span class="badge" id="pCode">SST-000000</span>
+  <div class="container">
+    <!-- LEFT SIDEBAR MENU (सभी 10 सेक्शन) -->
+    <aside class="sidebar">
+      <div class="user-mini">
+        <img id="sideAvatar" class="avatar-img" src="https://flaticon.com" alt="Profile">
+        <div id="sideName" style="font-weight:800; font-size:1.02rem; margin-top:8px;">SkyPort Member</div>
+        <div class="code-pill" id="sideCode">SST-000000</div>
       </div>
-      <form onsubmit="saveProfileData(event)">
-        <div class="grid2">
-          <div>
-            <label>Full Name</label>
-            <input type="text" id="pName" required>
+
+      <button class="nav-item active" onclick="openTab('tabProfile', this)">👤 My Profile</button>
+      <button class="nav-item" onclick="openTab('tabBookings', this)">🎫 My Bookings</button>
+      <button class="nav-item" onclick="openTab('tabTransactions', this)">🧾 My Transactions</button>
+      <button class="nav-item" onclick="openTab('tabSaved', this)">♡ Saved Items</button>
+      <button class="nav-item" onclick="openTab('tabNotif', this)">🔔 Notifications</button>
+      <button class="nav-item" onclick="openTab('tabSupport', this)">🎧 Help & Support</button>
+      <button class="nav-item" onclick="openTab('tabFaqs', this)">❓ FAQs</button>
+      <button class="nav-item" onclick="openTab('tabSettings', this)">⚙️ Settings</button>
+      <button class="nav-item" onclick="openTab('tabTheme', this)">🎨 Theme</button>
+      <button class="nav-item logout-btn" onclick="secureLogout()">🚪 Logout</button>
+    </aside>
+
+    <!-- RIGHT CONTENT PANELS -->
+    <main>
+      <!-- 1. MY PROFILE -->
+      <section id="tabProfile" class="panel active">
+        <h2>👤 My Profile Details</h2>
+        <form onsubmit="saveFullProfile(event)">
+          <div style="margin-bottom:16px; display:flex; align-items:center; gap:14px;">
+            <img id="formAvatar" class="avatar-img" src="https://flaticon.com" alt="Avatar">
+            <div>
+              <label>Update Profile Photo</label>
+              <input type="file" accept="image/*" onchange="previewPhoto(event)" style="padding:6px;">
+            </div>
           </div>
-          <div>
-            <label>Email ID / Mobile Number</label>
-            <input type="text" id="pContact" required>
+
+          <div class="grid2">
+            <div><label>Full Name *</label><input type="text" id="fName" required></div>
+            <div><label>Mobile Number *</label><input type="text" id="fMobile" required></div>
+            <div><label>Email ID *</label><input type="email" id="fEmail" placeholder="example@gmail.com"></div>
+            <div><label>Date of Birth (DOB)</label><input type="date" id="fDob"></div>
+            <div>
+              <label>Gender</label>
+              <select id="fGender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div><label>City & PIN Code *</label><input type="text" id="fCity" required></div>
           </div>
-          <div>
-            <label>City Name</label>
-            <input type="text" id="pCity" required>
+          <div style="margin-top:14px;">
+            <label>Full Residential Address</label>
+            <textarea id="fAddress" rows="2" placeholder="House No, Street, Landmark, State"></textarea>
           </div>
+          <button type="submit" class="btn-primary">Save Profile Changes ✓</button>
+        </form>
+      </section>
+
+      <!-- 2. MY BOOKINGS -->
+      <section id="tabBookings" class="panel">
+        <h2>🎫 My Bookings</h2>
+        <div class="list-box">
           <div>
-            <label>PIN Code</label>
-            <input type="text" id="pZip" maxlength="6" required>
+            <strong>✈️ Dubai & Abu Dhabi Explorer (5N / 6D)</strong>
+            <div style="font-size:0.84rem; color:var(--sub); margin-top:4px;">Booking ID: #BKG-88412 • Travel Date: 15 Jan 2027 • 2 Adults</div>
           </div>
+          <span class="status-badge st-green">Confirmed</span>
         </div>
-        <div style="margin-top:16px; display:flex; gap:10px;">
-          <button type="submit" class="btn" style="background:#0f172a; color:#fff;">Save Profile Changes</button>
-          <a href="booking.html" class="btn" style="background:#eff6ff; color:#1d4ed8; text-decoration:none;">📅 View My Bookings</a>
+        <div class="list-box">
+          <div>
+            <strong>🏔️ Manali & Solang Valley Snow Tour (4N / 5D)</strong>
+            <div style="font-size:0.84rem; color:var(--sub); margin-top:4px;">Booking ID: #BKG-77219 • Travel Date: 10 Feb 2027 • Volvo + Hotel</div>
+          </div>
+          <span class="status-badge st-amber">Upcoming</span>
         </div>
-      </form>
-    </div>
+        <a href="booking.html" class="btn-primary" style="display:inline-block; text-decoration:none;">+ Book New Trip</a>
+      </section>
 
-    <!-- 2. SETTINGS & FUNCTIONS -->
-    <div class="card">
-      <h3>⚙️ Account Settings & Preferences</h3>
-      <div class="setting-row">
-        <span>📲 SMS & WhatsApp Trip Alerts</span>
-        <input type="checkbox" checked style="width:18px; height:18px;">
-      </div>
-      <div class="setting-row">
-        <span>📧 Email Booking & Invoice Updates</span>
-        <input type="checkbox" checked style="width:18px; height:18px;">
-      </div>
-      <div class="setting-row" style="border:none;">
-        <span>🔒 Two-Step OTP Login Protection</span>
-        <span style="color:#16a34a; font-weight:700;">Active ✓</span>
-      </div>
-    </div>
-
-    <!-- 3. FAQs & HELP CENTER -->
-    <div class="card">
-      <h3>❓ Frequently Asked Questions (FAQs)</h3>
-      <details class="faq-item">
-        <summary>1. Mera Customer Code (SST-XXXXXX) kaise kaam karta hai?</summary>
-        <p>Aapka Customer Code aapki unique identity hai. Isse aap ek baar login karke Domestic, International aur Booking sabhi pages par apna profile aur offers dekh sakte hain.</p>
-      </details>
-      <details class="faq-item">
-        <summary>2. Kya main apni booking details change ya cancel kar sakta hoon?</summary>
-        <p>Haan, aap 'My Bookings' section ya hamare WhatsApp support (+91 9850158460) par apna Customer Code batakar 24x7 help le sakte hain.</p>
-      </details>
-      <details class="faq-item" style="border:none;">
-        <summary>3. International Visa aur Passport assistance kaise milegi?</summary>
-        <p>International page par kisi bhi country card par click karein, hamari SkyPort Global team aapko complete visa documentation aur itinerary provide karegi.</p>
-      </details>
-    </div>
-
-    <!-- 4. LOGOUT SECTION -->
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
-      <div>
-        <strong style="color:#dc2626;">Sign Out from SkyPort Global</strong>
-        <p style="margin:4px 0 0; font-size:0.84rem; color:#64748b;">Logout karne par sabhi pages se aapka session safe close ho jayega.</p>
-      </div>
-      <button type="button" onclick="logoutNow()" class="btn" style="background:#dc2626; color:#fff;">🚪 Logout</button>
-    </div>
-  </div>
-
-  <script>
-    var raw = localStorage.getItem("sst_global_user");
-    if (!raw) {
-      window.location.href = "index.html";
-    } else {
-      var u = JSON.parse(raw);
-      document.getElementById("pCode").textContent = u.code || "SST-901465";
-      document.getElementById("pName").value = u.name || "";
-      document.getElementById("pContact").value = u.contact || "";
-      document.getElementById("pCity").value = u.city || "";
-      document.getElementById("pZip").value = u.zip || "";
-    }
-
-    function saveProfileData(e) {
-      e.preventDefault();
-      var u = JSON.parse(localStorage.getItem("sst_global_user"));
-      u.name = document.getElementById("pName").value.trim();
-      u.contact = document.getElementById("pContact").value.trim();
-      u.city = document.getElementById("pCity").value.trim();
-      u.zip = document.getElementById("pZip").value.trim();
-      localStorage.setItem("sst_global_user", JSON.stringify(u));
-      localStorage.setItem("sst_saved_account", JSON.stringify(u));
-      alert("✅ Profile Updated Successfully!");
-    }
-
-    function logoutNow() {
-      localStorage.removeItem("sst_global_user");
-      window.location.href = "index.html";
-    }
-  </script>
-</body>
-</html>
+      <!-- 3. MY TRANSACTIONS -->
+      <section id="tabTransactions" class="panel">
+        <h2>🧾 My Transactions</h2>
+        <div class="list-box">
+          <div>
+            <strong>UPI Payment – Dubai Holiday Package</strong>
+            <div style="font-size:0.83rem; color:var(--sub);">TXN ID: TXN9948210 • 24 Dec 2026</div>
+          </div>
+          <div style="text-align:right;">
+            <strong>₹48,500</strong><br>
+            <span class="status-badge st-green">Paid</span>
