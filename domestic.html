@@ -146,6 +146,227 @@ function send(e){e.preventDefault();let m=`Hello Shree Shyam Tours. Tour: ${sele
 autoLoadTourPhotos();
 </script>
    <script src="spg-auth.js"></script>
+      <!-- DOMESTIC HERO LIVE SLIDER (EXISTING BANNER + 3 OFFERS + GOA + LEH LADAKH) -->
+<style>
+  .spg-dom-hero {
+    position: relative !important;
+    overflow: hidden !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  .spg-dom-bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1.1s ease-in-out, transform 6s ease-out;
+    z-index: 0;
+  }
+  .spg-dom-bg-layer.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .spg-dom-dark-tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(16, 35, 63, 0.82) 0%, rgba(16, 35, 63, 0.45) 65%, rgba(16, 35, 63, 0.3) 100%);
+    z-index: 1;
+  }
+  .spg-dom-hero > *:not(.spg-dom-bg-layer):not(.spg-dom-dark-tint):not(.spg-dom-controls) {
+    position: relative;
+    z-index: 2;
+  }
+  .spg-dom-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #e0a541, #e2672b);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 5px 13px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    letter-spacing: 0.6px;
+    box-shadow: 0 4px 12px rgba(226, 103, 43, 0.4);
+  }
+  .spg-dom-controls {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 35, 63, 0.75);
+    backdrop-filter: blur(6px);
+    padding: 7px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(224, 165, 65, 0.45);
+  }
+  .spg-dom-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .spg-dom-dot.active {
+    background: #e0a541;
+    width: 24px;
+    border-radius: 10px;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const h1 = Array.from(document.querySelectorAll("h1")).find(el =>
+    el.textContent.toLowerCase().includes("india has a journey for everyone")
+  );
+  if (!h1) return;
+
+  // Hero section container ko pakdein
+  let heroBox = h1.parentElement;
+  while (heroBox && heroBox.parentElement && heroBox.offsetHeight < 320) {
+    heroBox = heroBox.parentElement;
+  }
+  if (!heroBox) return;
+
+  const subTag = Array.from(heroBox.querySelectorAll("div, span, p")).find(el =>
+    el.children.length === 0 && el.textContent.toLowerCase().includes("domestic holidays")
+  );
+  const descP = Array.from(heroBox.querySelectorAll("p")).find(el =>
+    el.textContent.toLowerCase().includes("vaishno devi")
+  );
+  const ctaBtn = heroBox.querySelector("a, button");
+
+  // Purani background image URL nikalein taaki Slide 1 bilkul wahi rahe
+  const computedBg = window.getComputedStyle(heroBox).backgroundImage;
+  const originalBgUrl = (computedBg && computedBg !== "none")
+    ? computedBg.replace(/^url\(["']?/, "").replace(/["']?\)$/, "")
+    : "https://unsplash.com";
+
+  const slides = [
+    {
+      badge: "",
+      sub: subTag ? subTag.textContent : "DOMESTIC HOLIDAYS • PILGRIMAGE • ADVENTURE",
+      title: h1.textContent,
+      desc: descP ? descP.textContent : "Vaishno Devi, Kedarnath, Char Dham, Jyotirlingas, Kashmir, Kerala, beaches, wildlife and royal heritage — discover India with Shree Shyam Tours.",
+      btnText: ctaBtn ? ctaBtn.textContent : "Browse all tour ideas",
+      img: originalBgUrl
+    },
+    {
+      badge: "🔥 DOMESTIC OFFER 1 • FLAT 15% OFF",
+      sub: "KASHMIR & MANALI SPECIAL • COUPLE & FAMILY",
+      title: "Paradise of Kashmir & Snow Manali.",
+      desc: "Get Flat 15% OFF on Srinagar, Gulmarg, Pahalgam & Solang Valley packages — Hotels, Volvo/Cab & Sightseeing included.",
+      btnText: "Claim 15% Kashmir Offer →",
+      img: "https://unsplash.com"
+    },
+    {
+      badge: "🕉️ DOMESTIC OFFER 2 • 12% GROUP OFF",
+      sub: "CHAR DHAM • KEDARNATH • VAISHNO DEVI",
+      title: "Sacred Pilgrimage & Temple Yatras.",
+      desc: "12% Special Discount for Family & Senior Citizen Yatra Groups — VIP Darshan Assistance, Comfortable Stays & Transport.",
+      btnText: "Explore Yatra Deals →",
+      img: "https://unsplash.com"
+    },
+    {
+      badge: "🎁 DOMESTIC OFFER 3 • 10% SEASONAL OFF",
+      sub: "KERALA BACKWATERS & ROYAL RAJASTHAN",
+      title: "Houseboats, Forts & Cultural Escapes.",
+      desc: "Flat 10% Instant Discount on Munnar, Alleppey, Jaipur & Udaipur Customized Holiday Packages with Shree Shyam Tours.",
+      btnText: "View Heritage Deals →",
+      img: "https://unsplash.com"
+    },
+    {
+      badge: "🏖️ GOA SPECIAL • 15% OFF RESORTS",
+      sub: "NORTH & SOUTH GOA • BEACHES & CRUISE",
+      title: "Sun, Sand & Beach Vibes in Goa.",
+      desc: "Enjoy 15% OFF on Beachfront Resorts, Mandovi River Cruise, Water Sports & Dudhsagar Falls Packages.",
+      btnText: "Explore Goa Packages →",
+      img: "https://unsplash.com"
+    },
+    {
+      badge: "🏔️ LEH LADAKH • 12% ADVENTURE OFF",
+      sub: "PANGONG LAKE • NUBRA VALLEY • KHARDUNG LA",
+      title: "Thrilling Road Trips to Leh Ladakh.",
+      desc: "12% OFF on Bike & SUV Expedition Packages — Leh, Nubra Valley, Pangong Tso & Monasteries with Complete Permit Support.",
+      btnText: "Explore Ladakh Tours →",
+      img: "https://unsplash.com"
+    }
+  ];
+
+  heroBox.classList.add("spg-dom-hero");
+
+  // Badge element create karein
+  const badgeEl = document.createElement("div");
+  badgeEl.className = "spg-dom-badge";
+  badgeEl.style.display = "none";
+  if (subTag) {
+    subTag.parentNode.insertBefore(badgeEl, subTag);
+  } else {
+    h1.parentNode.insertBefore(badgeEl, h1);
+  }
+
+  // Background image layers add karein
+  const bgLayers = slides.map((s, i) => {
+    const layer = document.createElement("div");
+    layer.className = "spg-dom-bg-layer" + (i === 0 ? " active" : "");
+    layer.style.backgroundImage = `url('${s.img}')`;
+    heroBox.insertBefore(layer, heroBox.firstChild);
+    return layer;
+  });
+
+  const tint = document.createElement("div");
+  tint.className = "spg-dom-dark-tint";
+  heroBox.insertBefore(tint, bgLayers[bgLayers.length - 1].nextSibling);
+
+  // Bottom-right dots controls
+  const controls = document.createElement("div");
+  controls.className = "spg-dom-controls";
+  heroBox.appendChild(controls);
+
+  let current = 0;
+
+  function setDomSlide(idx) {
+    current = idx;
+    const item = slides[idx];
+
+    bgLayers.forEach((l, i) => l.classList.toggle("active", i === idx));
+
+    if (item.badge) {
+      badgeEl.textContent = item.badge;
+      badgeEl.style.display = "inline-block";
+    } else {
+      badgeEl.style.display = "none";
+    }
+
+    if (subTag) subTag.textContent = item.sub;
+    h1.textContent = item.title;
+    if (descP) descP.textContent = item.desc;
+    if (ctaBtn) ctaBtn.textContent = item.btnText;
+
+    Array.from(controls.children).forEach((d, i) => d.classList.toggle("active", i === idx));
+  }
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "spg-dom-dot" + (i === 0 ? " active" : "");
+    dot.onclick = () => setDomSlide(i);
+    controls.appendChild(dot);
+  });
+
+  setInterval(() => {
+    setDomSlide((current + 1) % slides.length);
+  }, 4500);
+});
+</script>
+<script src="guide.js"></script>`
 </body>
 </html>
 
