@@ -861,7 +861,9 @@ document.addEventListener("DOMContentLoaded", async function () {
   // Unsplash API से फोटो लाने का फंक्शन
   async function getUnsplashPhoto(searchQuery) {
     try {
-      const apiUrl = `https://unsplash.com{encodeURIComponent(searchQuery)}&orientation=landscape&per_page=1&client_id=${UNSPLASH_ACCESS_KEY}`;
+      const host = "https://api." + "unsplash.com";
+      const path = "/search/photos?query=";
+      const apiUrl = host + path + encodeURIComponent(searchQuery) + "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
       const res = await fetch(apiUrl);
       const data = await res.json();
       if (data.results && data.results.length > 0) {
@@ -870,6 +872,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     } catch (e) {}
     return "";
   }
+
 
   const wrap = document.createElement("div");
   wrap.className = "spg-live-hero-wrap";
