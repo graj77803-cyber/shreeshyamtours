@@ -376,5 +376,42 @@
     setTh(localStorage.getItem("sst_theme") || "light");
     boot();
   </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const rawUser = localStorage.getItem("spgUser");
+    if (!rawUser) return;
+
+    const u = JSON.parse(rawUser);
+
+    // 1. Customer Code (SST-xxxxxx) अपडेट करने के लिए
+    document.querySelectorAll("*").forEach(el => {
+        if (el.children.length === 0 && el.textContent.trim() === "SST-000000") {
+            el.textContent = u.accId || "SST-000000";
+        }
+    });
+
+    // 2. नाम (SkyPort Member की जगह) और गोल सर्कल के अक्षर (SG की जगह)
+    const sideName = document.querySelector(".sidebar h3, .sidebar h4, .profile-name");
+    if (sideName && u.name) sideName.textContent = u.name;
+
+    // 3. नीचे वाले फॉर्म के इनपुट बॉक्स भरने के लिए
+    const inputs = document.querySelectorAll("input");
+    inputs.forEach(inp => {
+        const label = inp.previousElementSibling ? inp.previousElementSibling.textContent.toLowerCase() : "";
+        const ph = (inp.placeholder || "").toLowerCase();
+
+        if (label.includes("full name") || ph.includes("full name")) {
+            inp.value = u.name || "";
+        } else if (label.includes("login id") || label.includes("mobile") || ph.includes("mobile")) {
+            inp.value = u.contact || "";
+        } else if ((label.includes("email") || ph.includes("example@gmail")) && u.contact && u.contact.includes("@")) {
+            inp.value = u.contact;
+        } else if (label.includes("city") || ph.includes("jalgaon")) {
+            inp.value = (u.city && u.zip) ? `${u.city} - ${u.zip}` : (u.city || "");
+        }
+    });
+});
+</script>
+
 </body>
 </html>
