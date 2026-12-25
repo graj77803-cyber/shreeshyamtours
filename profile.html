@@ -164,7 +164,172 @@
         <div id="dynamicSavedList"></div>
       </section>
 
-      <!-- 5. NOTIFICATIONS -->
+          <!-- 5. NOTIFICATIONS -->
       <section id="tabNotif" class="panel">
         <h2>🔔 Notifications & Alerts</h2>
-        <div class="list-box">
+        <div class="list-box"><div><strong>🎉 Welcome to SkyPort Global!</strong><div style="font-size:0.83rem;color:var(--sub);">Your personal member account is active across all pages.</div></div></div>
+        <div class="list-box"><div><strong>🛡️ OTP Security Enabled</strong><div style="font-size:0.83rem;color:var(--sub);">Your profile details and searches are securely linked to your Customer Code.</div></div></div>
+      </section>
+
+      <!-- 6. HELP & SUPPORT -->
+      <section id="tabSupport" class="panel">
+        <h2>🎧 Help & Support (24x7)</h2>
+        <div class="grid2" style="margin-bottom:16px;">
+          <a href="https://wa.me" target="_blank" class="list-box" style="text-decoration:none;color:var(--text);"><strong>💬 WhatsApp</strong><span>+91 9850158460 →</span></a>
+          <a href="tel:+919850158460" class="list-box" style="text-decoration:none;color:var(--text);"><strong>📞 Call Helpline</strong><span>Call Now →</span></a>
+        </div>
+        <form onsubmit="raiseTicket(event)">
+          <label>Raise a Support Ticket</label>
+          <input type="text" id="tSub" placeholder="Subject" required style="margin-bottom:10px;">
+          <textarea id="tMsg" rows="3" placeholder="Describe your issue..." required></textarea>
+          <button type="submit" class="btn-primary">Submit Ticket</button>
+        </form>
+        <div id="tOut" style="margin-top:12px;font-weight:700;color:#16a34a;"></div>
+      </section>
+
+      <!-- 7. FAQS -->
+      <section id="tabFaqs" class="panel">
+        <h2>❓ Frequently Asked Questions</h2>
+        <details open><summary>🚆 Railway & Flight Tickets</summary><p>Instant PNR confirmation for train and domestic/international flights.</p></details>
+        <details><summary>🏨 Hotels & Tour Packages</summary><p>All packages include verified hotels, breakfast, and local sightseeing.</p></details>
+        <details><summary>🛂 Passport & Visa Help</summary><p>Complete tourist visa documentation support for Dubai, Thailand, Singapore & more.</p></details>
+      </section>
+
+      <!-- 8. SETTINGS -->
+      <section id="tabSettings" class="panel">
+        <h2>⚙️ Account Settings & Privacy</h2>
+        <div class="set-row"><span>🔐 Two-Step OTP Protection</span><input type="checkbox" checked style="width:18px;height:18px;"></div>
+        <div class="set-row"><span>📲 WhatsApp Trip Alerts</span><input type="checkbox" checked style="width:18px;height:18px;"></div>
+        <div class="set-row" style="border:none;"><span>🛡️ Account Privacy</span><span style="color:#16a34a;">Protected ✓</span></div>
+      </section>
+
+      <!-- 9. THEME -->
+      <section id="tabTheme" class="panel">
+        <h2>🎨 Appearance & Theme</h2>
+        <div class="theme-cards">
+          <div class="theme-opt selected" id="thLight" onclick="setTheme('light')">☀️ Light Mode</div>
+          <div class="theme-opt" id="thDark" onclick="setTheme('dark')">🌙 Dark Mode</div>
+          <div class="theme-opt" id="thSys" onclick="setTheme('system')">💻 System</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
+      document.querySelectorAll(".nav-item").forEach(function(b) { b.classList.remove("active"); });
+      var el = document.getElementById(id);
+      if (el) el.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function bootProfile() {
+      var raw = localStorage.getItem("sst_global_user");
+      if (!raw) return;
+      var u = JSON.parse(raw);
+
+      document.getElementById("sideName").textContent = u.name || "Member";
+      document.getElementById("sideCode").textContent = u.code || "SST-000000";
+      document.getElementById("fName").value = u.name || "";
+      document.getElementById("fMobile").value = u.mobile || u.contact || "";
+      document.getElementById("fEmail").value = u.email || "";
+      document.getElementById("fDob").value = u.dob || "";
+      if (u.gender) document.getElementById("fGender").value = u.gender;
+      document.getElementById("fCity").value = u.city || "";
+      document.getElementById("fAddress").value = u.address || "";
+      if (u.photo) {
+        document.getElementById("sideAvatar").src = u.photo;
+        document.getElementById("formAvatar").src = u.photo;
+      }
+
+      var bList = document.getElementById("dynamicBookingsList");
+      if (bList) {
+        bList.innerHTML = (u.bookings && u.bookings.length) ? u.bookings.map(function(b) {
+          return "<div class='list-box'><div><strong>" + b.title + "</strong><div style='font-size:0.83rem;color:var(--sub);'>ID: " + b.id + " • " + b.date + "</div></div><span class='status-badge st-green'>Confirmed</span></div>";
+        }).join("") : "<p style='color:var(--sub);font-size:0.9rem;'>Abhi koi active booking nahi hai.</p>";
+      }
+
+      var tList = document.getElementById("dynamicTxnList");
+      if (tList) {
+        tList.innerHTML = (u.transactions && u.transactions.length) ? u.transactions.map(function(t) {
+          return "<div class='list-box'><div><strong>" + t.title + "</strong><div style='font-size:0.83rem;color:var(--sub);'>" + t.date + "</div></div><strong>" + t.amount + "</strong></div>";
+        }).join("") : "<p style='color:var(--sub);font-size:0.9rem;'>Abhi koi transaction history nahi hai.</p>";
+      }
+
+      var sList = document.getElementById("dynamicSearches");
+      if (sList) {
+        sList.innerHTML = (u.searches && u.searches.length) ? u.searches.map(function(s) {
+          return "<span class='chip'>" + s + "</span>";
+        }).join("") : "<p style='color:var(--sub);font-size:0.86rem;'>Koi recent search nahi hai.</p>";
+      }
+
+      var wList = document.getElementById("dynamicSavedList");
+      if (wList) {
+        wList.innerHTML = (u.savedItems && u.savedItems.length) ? u.savedItems.map(function(w) {
+          return "<div class='list-box'><div><strong>" + w.title + "</strong><div style='font-size:0.82rem;color:var(--sub);'>" + w.type + "</div></div><strong>" + w.price + "</strong></div>";
+        }).join("") : "<p style='color:var(--sub);font-size:0.86rem;'>Wishlist / Cart abhi khali hai.</p>";
+      }
+    }
+
+    function previewPhoto(e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function() {
+        document.getElementById("sideAvatar").src = r.result;
+        document.getElementById("formAvatar").src = r.result;
+        window.tempPhoto = r.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function saveFullProfile(e) {
+      e.preventDefault();
+      var raw = localStorage.getItem("sst_global_user");
+      var u = raw ? JSON.parse(raw) : { code: "SST-" + Math.floor(100000 + Math.random()*900000) };
+      u.name = document.getElementById("fName").value.trim();
+      u.mobile = document.getElementById("fMobile").value.trim();
+      u.contact = u.mobile;
+      u.email = document.getElementById("fEmail").value.trim();
+      u.dob = document.getElementById("fDob").value;
+      u.gender = document.getElementById("fGender").value;
+      u.city = document.getElementById("fCity").value.trim();
+      u.address = document.getElementById("fAddress").value.trim();
+      if (window.tempPhoto) u.photo = window.tempPhoto;
+
+      var db = JSON.parse(localStorage.getItem("sst_all_users_db") || "{}");
+      if (u.contact) db[u.contact.toLowerCase()] = u;
+      localStorage.setItem("sst_all_users_db", JSON.stringify(db));
+      localStorage.setItem("sst_global_user", JSON.stringify(u));
+      document.getElementById("sideName").textContent = u.name;
+      alert("✅ Profile Saved Successfully!");
+    }
+
+    function raiseTicket(e) {
+      e.preventDefault();
+      document.getElementById("tOut").textContent = "✅ Ticket Raised! ID: TKT-" + Math.floor(10000 + Math.random()*90000);
+      document.getElementById("tSub").value = "";
+      document.getElementById("tMsg").value = "";
+    }
+
+    function setTheme(m) {
+      document.querySelectorAll(".theme-opt").forEach(function(el) { el.classList.remove("selected"); });
+      if (m === "dark") {
+        document.body.classList.add("dark-theme");
+        document.getElementById("thDark").classList.add("selected");
+      } else {
+        document.body.classList.remove("dark-theme");
+        document.getElementById("thLight").classList.add("selected");
+      }
+    }
+
+    function secureLogout() {
+      localStorage.removeItem("sst_global_user");
+      window.location.href = "index.html";
+    }
+
+    bootProfile();
+  </script>
+</body>
+</html>
