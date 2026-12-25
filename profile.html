@@ -384,33 +384,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const u = JSON.parse(rawUser);
 
-    // 1. Customer Code (SST-xxxxxx) अपडेट करने के लिए
-    document.querySelectorAll("*").forEach(el => {
-        if (el.children.length === 0 && el.textContent.trim() === "SST-000000") {
-            el.textContent = u.accId || "SST-000000";
-        }
-    });
+    // 1. First Name aur Surname ka pehla akshar (Initials) nikalne ke liye (e.g., Raj MANOJ Gupta -> RG)
+    const cleanName = (u.name || "Member").trim();
+    const parts = cleanName.split(/\s+/);
+    let initials = parts[0].charAt(0).toUpperCase();
+    if (parts.length > 1) {
+        initials += parts[parts.length - 1].charAt(0).toUpperCase();
+    }
 
-    // 2. नाम (SkyPort Member की जगह) और गोल सर्कल के अक्षर (SG की जगह)
-    const sideName = document.querySelector(".sidebar h3, .sidebar h4, .profile-name");
-    if (sideName && u.name) sideName.textContent = u.name;
+    // 2. Left Sidebar ka Avatar Circle, Name, Contact aur Customer Code update karein
+    const avBox = document.getElementById("avBox");
+    if (avBox && !avBox.querySelector("img")) {
+        avBox.textContent = initials;
+    }
+    const sName = document.getElementById("sName");
+    if (sName) sName.textContent = cleanName;
 
-    // 3. नीचे वाले फॉर्म के इनपुट बॉक्स भरने के लिए
-    const inputs = document.querySelectorAll("input");
-    inputs.forEach(inp => {
-        const label = inp.previousElementSibling ? inp.previousElementSibling.textContent.toLowerCase() : "";
-        const ph = (inp.placeholder || "").toLowerCase();
+    const sSub = document.getElementById("sSub");
+    if (sSub) sSub.textContent = u.contact || "Verified Traveler";
 
-        if (label.includes("full name") || ph.includes("full name")) {
-            inp.value = u.name || "";
-        } else if (label.includes("login id") || label.includes("mobile") || ph.includes("mobile")) {
-            inp.value = u.contact || "";
-        } else if ((label.includes("email") || ph.includes("example@gmail")) && u.contact && u.contact.includes("@")) {
-            inp.value = u.contact;
-        } else if (label.includes("city") || ph.includes("jalgaon")) {
-            inp.value = (u.city && u.zip) ? `${u.city} - ${u.zip}` : (u.city || "");
-        }
-    });
+    const sCode = document.getElementById("sCode");
+    if (sCode) sCode.textContent = u.accId || "SST-000000";
+
+    // 3. Stats box aur Form ke inputs bharne ke liye
+    const stCode = document.getElementById("stCode");
+    if (stCode) stCode.textContent = u.accId || "SST-000000";
+
+    const fName = document.getElementById("fName");
+    if (fName) fName.value = cleanName;
+
+    const fMob = document.getElementById("fMob");
+    if (fMob) fMob.value = u.contact || "";
+
+    const fMail = document.getElementById("fMail");
+    if (fMail && u.contact && u.contact.includes("@")) fMail.value = u.contact;
+
+    const fCity = document.getElementById("fCity");
+    if (fCity) fCity.value = (u.city && u.zip) ? `${u.city} - ${u.zip}` : (u.city || "");
 });
 </script>
 
