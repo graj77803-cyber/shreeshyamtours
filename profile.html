@@ -3,355 +3,378 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Account Dashboard | SkyPort Global</title>
+  <title>Member Dashboard | SkyPort Global</title>
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --sub: #475569;
-      --border: #e2e8f0;
-      --gold: #e0a541;
-      --input-bg: #f8fafc;
-    }
-    body.dark-theme {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --sub: #94a3b8;
-      --border: #334155;
-      --input-bg: #0f172a;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); transition: 0.25s; }
-    
-    /* Top Header */
-    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 100; }
-    .topbar a { color: #fff; text-decoration: none; background: rgba(255,255,255,0.14); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; }
-
-    /* Main Layout */
-    .container { max-width: 1140px; margin: 26px auto; padding: 0 16px; display: grid; grid-template-columns: 270px 1fr; gap: 22px; }
-    @media(max-width: 850px) { .container { grid-template-columns: 1fr; } }
-
-    /* Sidebar */
-    .sidebar { background: var(--card); border-radius: 18px; padding: 16px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.05); height: fit-content; }
-    .user-mini { text-align: center; padding: 14px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-    .avatar-img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #0f172a; }
-    .code-pill { display: inline-block; background: var(--gold); color: #0f172a; font-weight: 800; font-size: 0.8rem; padding: 4px 14px; border-radius: 50px; margin-top: 6px; letter-spacing: 0.5px; }
-    
-    .nav-item { width: 100%; text-align: left; background: transparent; border: none; color: var(--text); padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; transition: 0.2s; }
-    .nav-item:hover { background: rgba(37, 99, 235, 0.1); }
-    .nav-item.active { background: #0f172a; color: #ffffff; }
-    .nav-item.logout-btn { color: #ef4444; margin-top: 10px; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; padding-top: 14px; }
-
-    /* Content Panels */
-    .panel { background: var(--card); border-radius: 18px; padding: 26px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.05); display: none; }
-    .panel.active { display: block; animation: fadeIn 0.22s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .panel h2 { margin: 0 0 18px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-
-    /* Form & Inputs */
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media(max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--sub); margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.92rem; background: var(--input-bg); color: var(--text); }
-    .btn-primary { background: #0f172a; color: #fff; border: none; padding: 11px 20px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 0.92rem; margin-top: 16px; }
-    .btn-primary:hover { background: #1e293b; }
-
-    /* Lists & Badges */
-    .list-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .status-badge { padding: 4px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
-    .st-green { background: #dcfce7; color: #166534; }
-    .st-amber { background: #fef3c7; color: #92400e; }
-    .st-red { background: #fee2e2; color: #991b1b; }
-    .chip { background: #e2e8f0; color: #0f172a; padding: 5px 12px; border-radius: 50px; font-size: 0.84rem; font-weight: 600; display: inline-block; margin: 3px; }
-
-    /* FAQ, Settings & Theme */
-    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; }
-    summary { font-weight: 700; cursor: pointer; font-size: 0.94rem; }
-    details p { margin: 8px 0 0; font-size: 0.88rem; color: var(--sub); line-height: 1.5; }
-    .set-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 0.94rem; }
-    .theme-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .theme-opt { border: 2px solid var(--border); border-radius: 12px; padding: 18px 12px; text-align: center; cursor: pointer; font-weight: 700; }
-    .theme-opt.selected { border-color: #2563eb; background: rgba(37, 99, 235, 0.08); }
+    :root { --bg:#f1f5f9; --card:#ffffff; --txt:#0f172a; --sub:#64748b; --bdr:#e2e8f0; --gold:#e0a541; --inp:#f8fafc; --hov:#f1f5f9; }
+    body.dark { --bg:#090d16; --card:#111827; --txt:#f8fafc; --sub:#94a3b8; --bdr:#1f2937; --inp:#1f2937; --hov:#1f2937; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',Roboto,Arial,sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; }
+    .nav { background:#0f172a; color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid var(--gold); position:sticky; top:0; z-index:99; }
+    .nav a { color:#fff; text-decoration:none; background:rgba(255,255,255,0.14); padding:7px 14px; border-radius:8px; font-size:13px; font-weight:700; margin-left:6px; }
+    .grid { max-width:1160px; margin:26px auto; padding:0 16px; display:grid; grid-template-columns:270px 1fr; gap:22px; }
+    @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+    .side { background:var(--card); border:1px solid var(--bdr); border-radius:16px; padding:18px 12px; height:fit-content; }
+    .u-head { text-align:center; padding-bottom:16px; margin-bottom:12px; border-bottom:1px solid var(--bdr); }
+    .av { width:74px; height:74px; border-radius:50%; background:linear-gradient(135deg,#0f172a,#1e3a8a); color:var(--gold); font-size:24px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 10px; border:3px solid var(--gold); overflow:hidden; }
+    .av img { width:100%; height:100%; object-fit:cover; }
+    .code-tag { display:inline-block; background:#fef3c7; color:#92400e; font-size:12px; font-weight:800; padding:3px 12px; border-radius:50px; margin-top:5px; }
+    .m-btn { width:100%; display:flex; justify-content:space-between; align-items:center; padding:10px 13px; border:none; background:transparent; color:var(--sub); font-size:14px; font-weight:600; border-radius:9px; cursor:pointer; margin-bottom:3px; text-align:left; }
+    .m-btn:hover { background:var(--hov); color:var(--txt); }
+    .m-btn.active { background:#0f172a; color:#fff; }
+    .m-btn.out { color:#dc2626; margin-top:10px; border-top:1px solid var(--bdr); padding-top:13px; border-radius:0 0 9px 9px; }
+    .badge { background:#ef4444; color:#fff; font-size:11px; padding:1px 7px; border-radius:50px; }
+    .card { background:var(--card); border:1px solid var(--bdr); border-radius:16px; padding:26px; display:none; }
+    .card.active { display:block; }
+    .c-top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; margin-bottom:20px; border-bottom:1px solid var(--bdr); flex-wrap:wrap; gap:10px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; }
+    @media(max-width:600px){ .stats{ grid-template-columns:1fr; } }
+    .st-box { background:var(--inp); border:1px solid var(--bdr); border-radius:10px; padding:12px; }
+    .st-box small { font-size:11px; color:var(--sub); font-weight:700; text-transform:uppercase; }
+    .st-box b { display:block; font-size:18px; margin-top:3px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media(max-width:600px){ .f-grid{ grid-template-columns:1fr; } }
+    label { display:block; font-size:12px; font-weight:700; color:var(--sub); margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid var(--bdr); border-radius:8px; font-size:14px; background:var(--inp); color:var(--txt); }
+    .btn { background:#0f172a; color:#fff; border:none; padding:11px 20px; border-radius:9px; font-weight:700; cursor:pointer; font-size:14px; margin-top:16px; display:inline-block; text-decoration:none; }
+    .row-item { display:flex; justify-content:space-between; align-items:center; padding:14px; border:1px solid var(--bdr); border-radius:10px; margin-bottom:10px; gap:10px; flex-wrap:wrap; }
+    .empty { text-align:center; padding:30px; border:1.5px dashed var(--bdr); border-radius:12px; color:var(--sub); font-size:14px; }
+    .chip { display:inline-block; background:#eff6ff; color:#1d4ed8; padding:5px 12px; border-radius:50px; font-size:13px; font-weight:600; margin:3px; }
+    details { border:1px solid var(--bdr); border-radius:9px; padding:12px; margin-bottom:9px; }
+    summary { font-weight:700; cursor:pointer; }
+    .set-line { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--bdr); font-weight:600; }
+    .th-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .th-opt { border:2px solid var(--bdr); border-radius:10px; padding:18px; text-align:center; cursor:pointer; font-weight:700; }
+    .th-opt.active { border-color:#2563eb; background:rgba(37,99,235,0.08); }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <div style="font-weight:800; font-size:1.05rem;">✈️ SkyPort Global • <span style="color:#e0a541;">A Shree Shyam Tours Venture</span></div>
-    <a href="index.html">← Back to Website</a>
+  <div class="nav">
+    <strong>✈️ SkyPort Global <span style="color:var(--gold);font-size:13px;">• A Shree Shyam Tours Venture</span></strong>
+    <div>
+      <a href="domestic.html">Domestic</a>
+      <a href="international.html">International</a>
+      <a href="index.html">← Home</a>
+    </div>
   </div>
 
-  <div class="container">
-    <!-- LEFT SIDEBAR (सभी 10 सेक्शन) -->
-    <aside class="sidebar">
-      <div class="user-mini">
-        <img id="sideAvatar" class="avatar-img" alt="Profile">
-        <div id="sideName" style="font-weight:800; font-size:1.05rem; margin-top:8px;">SkyPort Member</div>
-        <div class="code-pill" id="sideCode">SST-000000</div>
+  <div class="grid">
+    <!-- SIDEBAR (10 SECTIONS) -->
+    <aside class="side">
+      <div class="u-head">
+        <div class="av" id="avBox">SG</div>
+        <h4 id="sName">SkyPort Member</h4>
+        <small id="sSub" style="color:var(--sub);">Verified Traveler</small><br>
+        <span class="code-tag" id="sCode">SST-000000</span>
       </div>
 
-      <button type="button" class="nav-item active" onclick="openTab('tabProfile', this)">👤 My Profile</button>
-      <button type="button" class="nav-item" onclick="openTab('tabBookings', this)">🎫 My Bookings</button>
-      <button type="button" class="nav-item" onclick="openTab('tabTransactions', this)">🧾 My Transactions</button>
-      <button type="button" class="nav-item" onclick="openTab('tabSaved', this)">♡ Saved Items & Cart</button>
-      <button type="button" class="nav-item" onclick="openTab('tabNotif', this)">🔔 Notifications</button>
-      <button type="button" class="nav-item" onclick="openTab('tabSupport', this)">🎧 Help & Support</button>
-      <button type="button" class="nav-item" onclick="openTab('tabFaqs', this)">❓ FAQs</button>
-      <button type="button" class="nav-item" onclick="openTab('tabSettings', this)">⚙️ Settings</button>
-      <button type="button" class="nav-item" onclick="openTab('tabTheme', this)">🎨 Theme</button>
-      <button type="button" class="nav-item logout-btn" onclick="secureLogout()">🚪 Logout</button>
+      <button type="button" class="m-btn active" onclick="goTab('tProf',this)"><span>👤 My Profile</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tBook',this)"><span>🎫 My Bookings</span><span class="badge" id="cBook">0</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tTxn',this)"><span>🧾 My Transactions</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tSave',this)"><span>♡ Saved Items & Cart</span><span class="badge" id="cSave">0</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tNotif',this)"><span>🔔 Notifications</span><span class="badge">2</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tHelp',this)"><span>🎧 Help & Support</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tFaq',this)"><span>❓ FAQs</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tSet',this)"><span>⚙️ Settings</span></button>
+      <button type="button" class="m-btn" onclick="goTab('tTheme',this)"><span>🎨 Theme</span></button>
+      <button type="button" class="m-btn out" onclick="doLogout()"><span>🚪 Logout</span></button>
     </aside>
 
-    <!-- RIGHT CONTENT AREA -->
+    <!-- CONTENT PANELS -->
     <main>
       <!-- 1. MY PROFILE -->
-      <section id="tabProfile" class="panel active">
-        <h2>👤 My Profile & Personal Details</h2>
-        <form onsubmit="saveFullProfile(event)">
-          <div style="margin-bottom:16px; display:flex; align-items:center; gap:14px;">
-            <img id="formAvatar" class="avatar-img" alt="Avatar">
-            <div>
-              <label>Update Profile Photo</label>
-              <input type="file" accept="image/*" onchange="previewPhoto(event)" style="padding:6px;">
-            </div>
-          </div>
+      <section id="tProf" class="card active">
+        <div class="c-top">
+          <div><h2>👤 My Profile & Identity</h2><p style="font-size:13px;color:var(--sub);">Personal info, contact details & residential address</p></div>
+          <label style="background:var(--inp);border:1px solid var(--bdr);padding:7px 12px;border-radius:8px;cursor:pointer;margin:0;">📷 Change Photo<input type="file" accept="image/*" onchange="upPic(event)" style="display:none;"></label>
+        </div>
 
-          <div class="grid2">
+        <div class="stats">
+          <div class="st-box"><small>Customer Code</small><b id="stCode" style="color:#2563eb;">SST-000000</b></div>
+          <div class="st-box"><small>Saved Packages</small><b id="stSave">0</b></div>
+          <div class="st-box"><small>Recent Searches</small><b id="stSrch">0</b></div>
+        </div>
+
+        <form onsubmit="saveProf(event)">
+          <div class="f-grid">
             <div><label>Full Name *</label><input type="text" id="fName" required></div>
-            <div><label>Login ID / Mobile Number *</label><input type="text" id="fMobile" required></div>
-            <div><label>Email ID</label><input type="email" id="fEmail" placeholder="example@gmail.com"></div>
+            <div><label>Login ID / Mobile Number *</label><input type="text" id="fMob" required></div>
+            <div><label>Email Address</label><input type="email" id="fMail" placeholder="example@gmail.com"></div>
             <div><label>Date of Birth (DOB)</label><input type="date" id="fDob"></div>
-            <div>
-              <label>Gender</label>
-              <select id="fGender">
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
+            <div><label>Gender</label><select id="fGen"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
             <div><label>City & PIN Code</label><input type="text" id="fCity" placeholder="e.g., Jalgaon - 425001"></div>
           </div>
-          <div style="margin-top:14px;">
-            <label>Full Residential Address</label>
-            <textarea id="fAddress" rows="2" placeholder="House No, Street, Landmark, State"></textarea>
-          </div>
-          <button type="submit" class="btn-primary">Save Profile Changes ✓</button>
+          <div style="margin-top:14px;"><label>Complete Residential Address</label><textarea id="fAddr" rows="2" placeholder="House No, Street, Landmark, State"></textarea></div>
+          <button type="submit" class="btn">Save Profile Changes ✓</button>
         </form>
       </section>
 
       <!-- 2. MY BOOKINGS -->
-      <section id="tabBookings" class="panel">
-        <h2>🎫 My Travel Bookings</h2>
-        <div id="dynamicBookingsList"></div>
-        <a href="booking.html" class="btn-primary" style="display:inline-block; text-decoration:none;">+ Book New Trip</a>
+      <section id="tBook" class="card">
+        <div class="c-top"><h2>🎫 My Travel Bookings</h2><a href="booking.html" class="btn" style="margin:0;">+ New Booking</a></div>
+        <div id="boxBook"></div>
       </section>
 
       <!-- 3. MY TRANSACTIONS -->
-      <section id="tabTransactions" class="panel">
-        <h2>🧾 My Transactions & Payment History</h2>
-        <div id="dynamicTxnList"></div>
+      <section id="tTxn" class="card">
+        <div class="c-top"><h2>🧾 My Transactions & Refunds</h2></div>
+        <div id="boxTxn"></div>
       </section>
 
-      <!-- 4. SAVED ITEMS, CART & RECENT SEARCHES -->
-      <section id="tabSaved" class="panel">
-        <h2>♡ Saved Items, Cart & Recent Searches</h2>
-        <h4 style="margin:10px 0 8px; color:var(--sub);">🔍 Your Recent Searches</h4>
-        <div id="dynamicSearches" style="margin-bottom:18px;"></div>
-
-        <h4 style="margin:10px 0 8px; color:var(--sub);">🛒 Saved Packages & Wishlist</h4>
-        <div id="dynamicSavedList"></div>
+      <!-- 4. SAVED ITEMS & SEARCHES -->
+      <section id="tSave" class="card">
+        <div class="c-top"><h2>♡ Saved Items, Cart & Searches</h2><button type="button" onclick="clrSrch()" style="background:none;border:none;color:#dc2626;font-weight:700;cursor:pointer;">Clear Searches</button></div>
+        <h4 style="margin-bottom:8px;color:var(--sub);">🔍 Recent Searches</h4>
+        <div id="boxSrch" style="margin-bottom:18px;"></div>
+        <h4 style="margin-bottom:8px;color:var(--sub);">🛒 Saved Packages / Cart</h4>
+        <div id="boxWish"></div>
       </section>
 
-          <!-- 5. NOTIFICATIONS -->
-      <section id="tabNotif" class="panel">
-        <h2>🔔 Notifications & Alerts</h2>
-        <div class="list-box"><div><strong>🎉 Welcome to SkyPort Global!</strong><div style="font-size:0.83rem;color:var(--sub);">Your personal member account is active across all pages.</div></div></div>
-        <div class="list-box"><div><strong>🛡️ OTP Security Enabled</strong><div style="font-size:0.83rem;color:var(--sub);">Your profile details and searches are securely linked to your Customer Code.</div></div></div>
+      <!-- 5. NOTIFICATIONS -->
+      <!-- 5. NOTIFICATIONS -->
+      <section id="tNotif" class="card">
+        <div class="c-top"><h2>🔔 Notifications & Travel Alerts</h2></div>
+        <div class="row-item">
+          <div>
+            <strong>🎉 Welcome to SkyPort Global Member Club!</strong>
+            <p style="font-size:13px;color:var(--sub);">Your Customer Code works across Domestic, International & Booking pages.</p>
+          </div>
+          <span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:50px;font-size:12px;font-weight:700;">Active</span>
+        </div>
+        <div class="row-item">
+          <div>
+            <strong>🛡️ OTP Security & Session Sync Verified</strong>
+            <p style="font-size:13px;color:var(--sub);">Your personal details and search history are securely linked to your account.</p>
+          </div>
+          <span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:50px;font-size:12px;font-weight:700;">Verified</span>
+        </div>
       </section>
 
       <!-- 6. HELP & SUPPORT -->
-      <section id="tabSupport" class="panel">
-        <h2>🎧 Help & Support (24x7)</h2>
-        <div class="grid2" style="margin-bottom:16px;">
-          <a href="https://wa.me" target="_blank" class="list-box" style="text-decoration:none;color:var(--text);"><strong>💬 WhatsApp</strong><span>+91 9850158460 →</span></a>
-          <a href="tel:+919850158460" class="list-box" style="text-decoration:none;color:var(--text);"><strong>📞 Call Helpline</strong><span>Call Now →</span></a>
+      <section id="tHelp" class="card">
+        <div class="c-top"><h2>🎧 Help & Support (24x7)</h2></div>
+        <div class="f-grid" style="margin-bottom:16px;">
+          <a href="https://wa.me" target="_blank" class="row-item" style="text-decoration:none;color:inherit;">
+            <strong>💬 WhatsApp Support</strong><span>+91 9850158460 →</span>
+          </a>
+          <a href="tel:+919850158460" class="row-item" style="text-decoration:none;color:inherit;">
+            <strong>📞 Call Helpline</strong><span>Call Now →</span>
+          </a>
         </div>
-        <form onsubmit="raiseTicket(event)">
-          <label>Raise a Support Ticket</label>
-          <input type="text" id="tSub" placeholder="Subject" required style="margin-bottom:10px;">
-          <textarea id="tMsg" rows="3" placeholder="Describe your issue..." required></textarea>
-          <button type="submit" class="btn-primary">Submit Ticket</button>
+        <form onsubmit="addTicket(event)">
+          <div style="margin-bottom:10px;"><label>Issue Subject</label><input type="text" id="tkS" placeholder="e.g., Flight reschedule, Visa query" required></div>
+          <div><label>Describe Your Issue</label><textarea id="tkM" rows="3" placeholder="Write your message here..." required></textarea></div>
+          <button type="submit" class="btn">Submit Support Ticket</button>
         </form>
-        <div id="tOut" style="margin-top:12px;font-weight:700;color:#16a34a;"></div>
+        <div id="boxTk" style="margin-top:16px;"></div>
       </section>
 
       <!-- 7. FAQS -->
-      <section id="tabFaqs" class="panel">
-        <h2>❓ Frequently Asked Questions</h2>
-        <details open><summary>🚆 Railway & Flight Tickets</summary><p>Instant PNR confirmation for train and domestic/international flights.</p></details>
-        <details><summary>🏨 Hotels & Tour Packages</summary><p>All packages include verified hotels, breakfast, and local sightseeing.</p></details>
-        <details><summary>🛂 Passport & Visa Help</summary><p>Complete tourist visa documentation support for Dubai, Thailand, Singapore & more.</p></details>
+      <section id="tFaq" class="card">
+        <div class="c-top"><h2>❓ Frequently Asked Questions</h2></div>
+        <details open>
+          <summary>🚆 Railway & Flight Ticket Booking</summary>
+          <p style="margin-top:8px;font-size:13px;color:var(--sub);">Instant PNR confirmation for IRCTC trains and domestic/international flights.</p>
+        </details>
+        <details>
+          <summary>🏨 Hotels & Holiday Packages</summary>
+          <p style="margin-top:8px;font-size:13px;color:var(--sub);">Verified hotels, daily breakfast and private cab sightseeing included in all tour packages.</p>
+        </details>
+        <details>
+          <summary>🛂 Passport & Visa Assistance</summary>
+          <p style="margin-top:8px;font-size:13px;color:var(--sub);">End-to-end tourist visa support for Dubai, Thailand, Singapore, Schengen & UK.</p>
+        </details>
       </section>
 
       <!-- 8. SETTINGS -->
-      <section id="tabSettings" class="panel">
-        <h2>⚙️ Account Settings & Privacy</h2>
-        <div class="set-row"><span>🔐 Two-Step OTP Protection</span><input type="checkbox" checked style="width:18px;height:18px;"></div>
-        <div class="set-row"><span>📲 WhatsApp Trip Alerts</span><input type="checkbox" checked style="width:18px;height:18px;"></div>
-        <div class="set-row" style="border:none;"><span>🛡️ Account Privacy</span><span style="color:#16a34a;">Protected ✓</span></div>
+      <section id="tSet" class="card">
+        <div class="c-top"><h2>⚙️ Account Settings & Security</h2></div>
+        <div class="set-line"><span>🔐 Two-Step OTP Login Protection</span><input type="checkbox" checked style="width:18px;height:18px;"></div>
+        <div class="set-line"><span>📲 WhatsApp & SMS Trip Alerts</span><input type="checkbox" checked style="width:18px;height:18px;"></div>
+        <div class="set-line" style="border:none;"><span>🛡️ Data Isolation & Privacy</span><span style="color:#16a34a;font-weight:700;">Protected ✓</span></div>
+
+        <form onsubmit="chgPass(event)" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--bdr);">
+          <h4 style="margin-bottom:12px;">🔑 Change Account Password</h4>
+          <div class="f-grid">
+            <div><label>New Password</label><input type="password" id="np1" placeholder="Enter new password" required></div>
+            <div><label>Confirm Password</label><input type="password" id="np2" placeholder="Confirm new password" required></div>
+          </div>
+          <button type="submit" class="btn">Update Password</button>
+        </form>
       </section>
 
       <!-- 9. THEME -->
-      <section id="tabTheme" class="panel">
-        <h2>🎨 Appearance & Theme</h2>
-        <div class="theme-cards">
-          <div class="theme-opt selected" id="thLight" onclick="setTheme('light')">☀️ Light Mode</div>
-          <div class="theme-opt" id="thDark" onclick="setTheme('dark')">🌙 Dark Mode</div>
-          <div class="theme-opt" id="thSys" onclick="setTheme('system')">💻 System</div>
+      <section id="tTheme" class="card">
+        <div class="c-top"><h2>🎨 Appearance & Theme</h2></div>
+        <div class="th-grid">
+          <div class="th-opt active" id="thL" onclick="setTh('light')">☀️ Light Mode</div>
+          <div class="th-opt" id="thD" onclick="setTh('dark')">🌙 Dark Mode</div>
+          <div class="th-opt" id="thS" onclick="setTh('sys')">💻 System Default</div>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    function openTab(id, btn) {
-      document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
-      document.querySelectorAll(".nav-item").forEach(function(b) { b.classList.remove("active"); });
-      var el = document.getElementById(id);
-      if (el) el.classList.add("active");
+    function goTab(id, btn) {
+      document.querySelectorAll(".card").forEach(function(c){ c.classList.remove("active"); });
+      document.querySelectorAll(".m-btn").forEach(function(b){ b.classList.remove("active"); });
+      var target = document.getElementById(id);
+      if (target) target.classList.add("active");
       if (btn) btn.classList.add("active");
     }
 
-    // ब्राउज़र की पूरी मेमोरी (localStorage + sessionStorage) स्कैन करके लॉगिन यूज़र को ढूँढना
-    function findLoggedUser() {
+    function findUser() {
       var direct = localStorage.getItem("sst_global_user");
-      if (direct) return JSON.parse(direct);
-
-      // index.html के पुराने कोड ने जिस भी नाम से डेटा सेव किया है, उसे ढूँढें
+      if (direct && direct.charAt(0) === "{") { try { return JSON.parse(direct); } catch(e){} }
       for (var i = 0; i < localStorage.length; i++) {
-        var key = localStorage.key(i);
-        var val = localStorage.getItem(key);
-        if (val && val.charAt(0) === "{") {
+        var k = localStorage.key(i);
+        if (k === "sst_all_users_db") continue;
+        var v = localStorage.getItem(k);
+        if (v && v.charAt(0) === "{") {
           try {
-            var obj = JSON.parse(val);
-            if (obj && (obj.name || obj.fullName || obj.mobile || obj.phone || obj.email || obj.contact)) {
-              var normalized = {
-                code: obj.code || obj.accountId || obj.id || ("SST-" + Math.floor(100000 + Math.random() * 900000)),
-                name: obj.name || obj.fullName || "SkyPort Member",
-                mobile: obj.mobile || obj.phone || obj.contact || "",
-                email: obj.email || (obj.contact && obj.contact.indexOf("@") !== -1 ? obj.contact : ""),
-                dob: obj.dob || obj.dateOfBirth || "",
-                gender: obj.gender || "Male",
-                city: obj.city || obj.address || "",
-                address: obj.address || "",
-                photo: obj.photo || "",
-                searches: obj.searches || [],
-                savedItems: obj.savedItems || [],
-                bookings: obj.bookings || []
-              };
-              localStorage.setItem("sst_global_user", JSON.stringify(normalized));
-              return normalized;
-            }
-          } catch(e) {}
+            var o = JSON.parse(v);
+            if (o && (o.name || o.fullName || o.mobile || o.phone || o.email || o.contact)) return o;
+          } catch(e){}
         }
       }
       return null;
     }
 
-    function bootProfile() {
-      var u = findLoggedUser();
-      if (!u) return;
-
-      document.getElementById("sideName").textContent = u.name;
-      document.getElementById("sideCode").textContent = u.code;
-      document.getElementById("fName").value = u.name;
-      document.getElementById("fMobile").value = u.mobile;
-      document.getElementById("fEmail").value = u.email;
-      document.getElementById("fDob").value = u.dob;
-      if (u.gender) document.getElementById("fGender").value = u.gender;
-      document.getElementById("fCity").value = u.city;
-      document.getElementById("fAddress").value = u.address;
-      if (u.photo) {
-        document.getElementById("sideAvatar").src = u.photo;
-        document.getElementById("formAvatar").src = u.photo;
-      }
-
-      var bList = document.getElementById("dynamicBookingsList");
-      if (bList) {
-        bList.innerHTML = (u.bookings && u.bookings.length) ? u.bookings.map(function(b) {
-          return "<div class='list-box'><div><strong>" + b.title + "</strong><div style='font-size:0.83rem;color:var(--sub);'>ID: " + b.id + " • " + b.date + "</div></div><span class='status-badge st-green'>Confirmed</span></div>";
-        }).join("") : "<p style='color:var(--sub);font-size:0.9rem;'>Abhi koi active booking nahi hai.</p>";
-      }
-
-      var tList = document.getElementById("dynamicTxnList");
-      if (tList) {
-        tList.innerHTML = "<p style='color:var(--sub);font-size:0.9rem;'>Abhi koi transaction history nahi hai.</p>";
-      }
-
-      var sList = document.getElementById("dynamicSearches");
-      if (sList) {
-        sList.innerHTML = (u.searches && u.searches.length) ? u.searches.map(function(s) {
-          return "<span class='chip'>" + s + "</span>";
-        }).join("") : "<p style='color:var(--sub);font-size:0.86rem;'>Koi recent search nahi hai.</p>";
-      }
-
-      var wList = document.getElementById("dynamicSavedList");
-      if (wList) {
-        wList.innerHTML = (u.savedItems && u.savedItems.length) ? u.savedItems.map(function(w) {
-          return "<div class='list-box'><div><strong>" + w.title + "</strong></div><strong>" + w.price + "</strong></div>";
-        }).join("") : "<p style='color:var(--sub);font-size:0.86rem;'>Wishlist / Cart abhi khali hai.</p>";
-      }
+    function storeUser(u) {
+      localStorage.setItem("sst_global_user", JSON.stringify(u));
+      var db = {};
+      try { db = JSON.parse(localStorage.getItem("sst_all_users_db") || "{}"); } catch(e){}
+      var key = (u.mobile || u.email || u.contact || u.code || "").toLowerCase();
+      if (key) { db[key] = u; localStorage.setItem("sst_all_users_db", JSON.stringify(db)); }
     }
 
-    function previewPhoto(e) {
-      var f = e.target.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function() {
-        document.getElementById("sideAvatar").src = r.result;
-        document.getElementById("formAvatar").src = r.result;
-        window.tempPhoto = r.result;
+    function boot() {
+      var raw = findUser();
+      if (!raw) return;
+      var u = {
+        code: raw.code || raw.accountId || raw.id || ("SST-" + Math.floor(100000 + Math.random()*900000)),
+        name: raw.name || raw.fullName || "SkyPort Member",
+        mobile: raw.mobile || raw.phone || raw.contact || "",
+        email: raw.email || (raw.contact && raw.contact.indexOf("@") !== -1 ? raw.contact : ""),
+        dob: raw.dob || raw.dateOfBirth || "",
+        gender: raw.gender || "Male",
+        city: raw.city || "",
+        address: raw.address || "",
+        photo: raw.photo || "",
+        password: raw.password || "",
+        searches: raw.searches || [],
+        savedItems: raw.savedItems || [],
+        bookings: raw.bookings || [],
+        transactions: raw.transactions || [],
+        tickets: raw.tickets || []
       };
+      storeUser(u);
+
+      document.getElementById("sName").textContent = u.name;
+      document.getElementById("sSub").textContent = u.mobile || u.email || "Verified Traveler";
+      document.getElementById("sCode").textContent = u.code;
+      document.getElementById("stCode").textContent = u.code;
+      document.getElementById("stSave").textContent = u.savedItems.length;
+      document.getElementById("stSrch").textContent = u.searches.length;
+      document.getElementById("cBook").textContent = u.bookings.length;
+      document.getElementById("cSave").textContent = u.savedItems.length;
+
+      var av = document.getElementById("avBox");
+      if (u.photo) { av.innerHTML = '<img src="' + u.photo + '" alt="Avatar">'; }
+      else {
+        var pts = u.name.trim().split(" ");
+        av.textContent = (pts.length > 1 ? pts[0][0] + pts[1][0] : u.name.substring(0,2)).toUpperCase();
+      }
+
+      document.getElementById("fName").value = u.name;
+      document.getElementById("fMob").value = u.mobile;
+      document.getElementById("fMail").value = u.email;
+      document.getElementById("fDob").value = u.dob;
+      document.getElementById("fGen").value = u.gender;
+      document.getElementById("fCity").value = u.city;
+      document.getElementById("fAddr").value = u.address;
+
+      document.getElementById("boxBook").innerHTML = u.bookings.length ? u.bookings.map(function(b){
+        return '<div class="row-item"><div><strong>' + b.title + '</strong><p style="font-size:12px;color:var(--sub);">ID: ' + b.id + ' • ' + b.date + '</p></div><span style="color:#16a34a;font-weight:700;">Confirmed</span></div>';
+      }).join("") : '<div class="empty">No travel bookings yet.</div>';
+
+      document.getElementById("boxTxn").innerHTML = u.transactions.length ? u.transactions.map(function(t){
+        return '<div class="row-item"><div><strong>' + t.title + '</strong><p style="font-size:12px;color:var(--sub);">' + t.date + '</p></div><strong>' + t.amount + '</strong></div>';
+      }).join("") : '<div class="empty">No transactions or refunds recorded yet.</div>';
+
+      document.getElementById("boxSrch").innerHTML = u.searches.length ? u.searches.map(function(s){
+        return '<span class="chip">🔍 ' + s + '</span>';
+      }).join("") : '<p style="font-size:13px;color:var(--sub);">No recent searches.</p>';
+
+      document.getElementById("boxWish").innerHTML = u.savedItems.length ? u.savedItems.map(function(w, i){
+        return '<div class="row-item"><div><strong>' + w.title + '</strong><p style="font-size:12px;color:var(--sub);">' + (w.price || "") + '</p></div><button type="button" onclick="delWish(' + i + ')" style="background:#fee2e2;color:#dc2626;border:none;padding:5px 10px;border-radius:6px;font-weight:700;cursor:pointer;">Remove</button></div>';
+      }).join("") : '<div class="empty">Your Saved Items / Cart is empty.</div>';
+
+      document.getElementById("boxTk").innerHTML = u.tickets.map(function(tk){
+      document.getElementById("boxTk").innerHTML = u.tickets.map(function(tk){
+        return '<div class="row-item"><div><strong>🎫 ' + tk.id + ' – ' + tk.sub + '</strong><p style="font-size:12px;color:var(--sub);">' + tk.msg + '</p></div><span style="color:#d97706;font-weight:700;">Open</span></div>';
+      }).join("");
+    }
+
+    function upPic(e) {
+      var f = e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function(){ window.tmpPic = r.result; document.getElementById("avBox").innerHTML = '<img src="' + r.result + '" alt="Avatar">'; };
       r.readAsDataURL(f);
     }
 
-    function saveFullProfile(e) {
+    function saveProf(e) {
       e.preventDefault();
-      var u = findLoggedUser() || { code: "SST-" + Math.floor(100000 + Math.random()*900000) };
+      var u = findUser() || { code: "SST-" + Math.floor(100000 + Math.random()*900000) };
       u.name = document.getElementById("fName").value.trim();
-      u.mobile = document.getElementById("fMobile").value.trim();
-      u.email = document.getElementById("fEmail").value.trim();
+      u.mobile = document.getElementById("fMob").value.trim();
+      u.contact = u.mobile;
+      u.email = document.getElementById("fMail").value.trim();
       u.dob = document.getElementById("fDob").value;
-      u.gender = document.getElementById("fGender").value;
+      u.gender = document.getElementById("fGen").value;
       u.city = document.getElementById("fCity").value.trim();
-      u.address = document.getElementById("fAddress").value.trim();
-      if (window.tempPhoto) u.photo = window.tempPhoto;
-
-      localStorage.setItem("sst_global_user", JSON.stringify(u));
-      document.getElementById("sideName").textContent = u.name;
-      alert("✅ Profile Saved Successfully!");
+      u.address = document.getElementById("fAddr").value.trim();
+      if (window.tmpPic) u.photo = window.tmpPic;
+      storeUser(u); boot(); alert("✅ Profile Saved!");
     }
 
-    function setTheme(m) {
-      document.querySelectorAll(".theme-opt").forEach(function(el) { el.classList.remove("selected"); });
-      if (m === "dark") {
-        document.body.classList.add("dark-theme");
-        document.getElementById("thDark").classList.add("selected");
-      } else {
-        document.body.classList.remove("dark-theme");
-        document.getElementById("thLight").classList.add("selected");
-      }
+    function delWish(idx) { var u = findUser(); if (!u) return; u.savedItems.splice(idx,1); storeUser(u); boot(); }
+    function clrSrch() { var u = findUser(); if (!u) return; u.searches = []; storeUser(u); boot(); }
+
+    function addTicket(e) {
+      e.preventDefault();
+      var u = findUser() || { code: "SST-GUEST", tickets: [] };
+      u.tickets = u.tickets || [];
+      var id = "TKT-" + Math.floor(10000 + Math.random()*90000);
+      u.tickets.unshift({ id: id, sub: document.getElementById("tkS").value.trim(), msg: document.getElementById("tkM").value.trim() });
+      storeUser(u); document.getElementById("tkS").value = ""; document.getElementById("tkM").value = "";
+      boot(); alert("✅ Ticket Raised! ID: " + id);
     }
 
-    function secureLogout() {
-      localStorage.clear();
+    function chgPass(e) {
+      e.preventDefault();
+      var a = document.getElementById("np1").value, b = document.getElementById("np2").value;
+      if (a !== b) { alert("Passwords do not match!"); return; }
+      var u = findUser(); if (u) { u.password = a; storeUser(u); document.getElementById("np1").value = ""; document.getElementById("np2").value = ""; alert("✅ Password Updated!"); }
+    }
+
+    function setTh(m) {
+      localStorage.setItem("sst_theme", m);
+      document.querySelectorAll(".th-opt").forEach(function(x){ x.classList.remove("active"); });
+      if (m === "dark") { document.body.classList.add("dark"); document.getElementById("thD").classList.add("active"); }
+      else if (m === "sys") { document.getElementById("thS").classList.add("active"); document.body.classList.toggle("dark", window.matchMedia("(prefers-color-scheme:dark)").matches); }
+      else { document.body.classList.remove("dark"); document.getElementById("thL").classList.add("active"); }
+    }
+
+    function doLogout() {
+      localStorage.removeItem("sst_global_user");
       sessionStorage.clear();
       window.location.href = "index.html";
     }
 
-    bootProfile();
+    setTh(localStorage.getItem("sst_theme") || "light");
+    boot();
   </script>
 </body>
 </html>
