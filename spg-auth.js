@@ -294,10 +294,12 @@ window.spgHandleSignupStep1 = function (e) {
     const contactKey = contactRaw.toLowerCase();
     const db = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
 
-    if (db[contactKey]) {
+     if (db[contactKey] && db[contactKey].password) {
         err.innerHTML = "Account already exists with this ID! Please switch to <strong>Already Account</strong> tab.";
         err.style.display = "block";
         return;
+    }
+
     }
 
     err.style.display = "none";
