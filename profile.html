@@ -310,8 +310,7 @@
       document.getElementById("boxWish").innerHTML = u.savedItems.length ? u.savedItems.map(function(w, i){
         return '<div class="row-item"><div><strong>' + w.title + '</strong><p style="font-size:12px;color:var(--sub);">' + (w.price || "") + '</p></div><button type="button" onclick="delWish(' + i + ')" style="background:#fee2e2;color:#dc2626;border:none;padding:5px 10px;border-radius:6px;font-weight:700;cursor:pointer;">Remove</button></div>';
       }).join("") : '<div class="empty">Your Saved Items / Cart is empty.</div>';
-
-      document.getElementById("boxTk").innerHTML = u.tickets.map(function(tk){
+      
       document.getElementById("boxTk").innerHTML = u.tickets.map(function(tk){
         return '<div class="row-item"><div><strong>🎫 ' + tk.id + ' – ' + tk.sub + '</strong><p style="font-size:12px;color:var(--sub);">' + tk.msg + '</p></div><span style="color:#d97706;font-weight:700;">Open</span></div>';
       }).join("");
@@ -367,11 +366,13 @@
       else { document.body.classList.remove("dark"); document.getElementById("thL").classList.add("active"); }
     }
 
-    function doLogout() {
-      localStorage.removeItem("sst_global_user");
-      sessionStorage.clear();
-      window.location.href = "index.html";
-    }
+ function doLogout() {
+    localStorage.removeItem("spgUser");
+    localStorage.removeItem("sst_global_user");
+    sessionStorage.clear();
+    window.location.href = "index.html";
+}
+
 
     setTh(localStorage.getItem("sst_theme") || "light");
     boot();
