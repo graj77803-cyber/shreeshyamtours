@@ -208,14 +208,35 @@ window.spgVerifyCaptcha = function (e) {
     }
 
     err.style.display = "none";
-    _spgPendingUser = {
-        accId: "SST-" + Math.floor(100000 + Math.random() * 900000),
-        name: document.getElementById("spgName").value.trim(),
-        contact: document.getElementById("spgContact").value.trim(),
-        city: document.getElementById("spgCity").value.trim(),
-        zip: document.getElementById("spgZip").value.trim(),
-        dest: document.getElementById("spgDestLabel").textContent
-    };
+    const contactVal = document.getElementById("spgContact").value.trim().toLowerCase();
+    const allAccounts = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
+    const existingAccount = allAccounts[contactVal];
+
+    if (existingAccount) {
+        // अगर अकाउंट पहले से बना है, तो वही पुराना Account ID और सारी पुरानी हिस्ट्री रखें
+        _spgPendingUser = {
+            ...existingAccount,
+            name: document.getElementById("spgName").value.trim() || existingAccount.name,
+            city: document.getElementById("spgCity").value.trim() || existingAccount.city,
+            zip: document.getElementById("spgZip").value.trim() || existingAccount.zip,
+            dest: document.getElementById("spgDestLabel").textContent
+        };
+    } else {
+        // पहली बार नया अकाउंट बनने पर नया SST-XXXXXX कोड दें
+        _spgPendingUser = {
+            accId: "SST-" + Math.floor(100000 + Math.random() * 900000),
+            name: document.getElementById("spgName").value.trim(),
+            contact: document.getElementById("spgContact").value.trim(),
+            city: document.getElementById("spgCity").value.trim(),
+            zip: document.getElementById("spgZip").value.trim(),
+            dest: document.getElementById("spgDestLabel").textContent,
+            bookings: [],
+            transactions: [],
+            savedItems: [],
+            searches: [],
+            tickets: []
+        };
+    }
 
     _spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
     document.getElementById("spgShowContact").textContent = _spgPendingUser.contact;
@@ -237,6 +258,14 @@ window.spgVerifyOtp = function (e) {
     }
 
     err.style.display = "none";
+
+    // परमानेंट अकाउंट डेटाबेस में सेव करें ताकि Logout के बाद भी हिस्ट्री सुरक्षित रहे
+    const contactKey = _spgPendingUser.contact.trim().toLowerCase();
+    const allAccounts = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
+    allAccounts[contactKey] = _spgPendingUser;
+    localStorage.setItem("spgAccountsDB", JSON.stringify(allAccounts));
+
+    // करंट लॉगिन सेशन सेट करें
     localStorage.setItem("spgUser", JSON.stringify(_spgPendingUser));
 
     document.getElementById("recAccId").textContent = _spgPendingUser.accId;
