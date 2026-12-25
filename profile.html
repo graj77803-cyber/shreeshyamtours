@@ -11,7 +11,6 @@
       --text: #0f172a;
       --sub: #475569;
       --border: #e2e8f0;
-      --accent: #0f172a;
       --gold: #e0a541;
       --input-bg: #f8fafc;
     }
@@ -21,7 +20,6 @@
       --text: #f8fafc;
       --sub: #94a3b8;
       --border: #334155;
-      --accent: #2563eb;
       --input-bg: #0f172a;
     }
     * { box-sizing: border-box; }
@@ -32,27 +30,27 @@
     .topbar a { color: #fff; text-decoration: none; background: rgba(255,255,255,0.14); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; }
 
     /* Main Layout */
-    .container { max-width: 1120px; margin: 26px auto; padding: 0 16px; display: grid; grid-template-columns: 270px 1fr; gap: 22px; }
+    .container { max-width: 1140px; margin: 26px auto; padding: 0 16px; display: grid; grid-template-columns: 270px 1fr; gap: 22px; }
     @media(max-width: 850px) { .container { grid-template-columns: 1fr; } }
 
     /* Sidebar */
     .sidebar { background: var(--card); border-radius: 18px; padding: 16px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.05); height: fit-content; }
     .user-mini { text-align: center; padding: 14px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-    .avatar-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #e2e8f0; }
-    .code-pill { display: inline-block; background: var(--gold); color: #0f172a; font-weight: 800; font-size: 0.78rem; padding: 3px 12px; border-radius: 50px; margin-top: 6px; }
+    .avatar-img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #0f172a; }
+    .code-pill { display: inline-block; background: var(--gold); color: #0f172a; font-weight: 800; font-size: 0.8rem; padding: 4px 14px; border-radius: 50px; margin-top: 6px; letter-spacing: 0.5px; }
     
     .nav-item { width: 100%; text-align: left; background: transparent; border: none; color: var(--text); padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; transition: 0.2s; }
     .nav-item:hover { background: rgba(37, 99, 235, 0.1); }
     .nav-item.active { background: #0f172a; color: #ffffff; }
     .nav-item.logout-btn { color: #ef4444; margin-top: 10px; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; padding-top: 14px; }
 
-    /* Content Area */
+    /* Content Panels */
     .panel { background: var(--card); border-radius: 18px; padding: 26px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.05); display: none; }
-    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    .panel.active { display: block; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .panel h2 { margin: 0 0 18px; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
 
-    /* Form & Grids */
+    /* Form & Inputs */
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media(max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--sub); margin-bottom: 5px; }
@@ -60,14 +58,15 @@
     .btn-primary { background: #0f172a; color: #fff; border: none; padding: 11px 20px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 0.92rem; margin-top: 16px; }
     .btn-primary:hover { background: #1e293b; }
 
-    /* Cards & Lists */
+    /* Lists & Badges */
     .list-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .status-badge { padding: 4px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
     .st-green { background: #dcfce7; color: #166534; }
     .st-amber { background: #fef3c7; color: #92400e; }
     .st-red { background: #fee2e2; color: #991b1b; }
+    .chip { background: #e2e8f0; color: #0f172a; padding: 5px 12px; border-radius: 50px; font-size: 0.84rem; font-weight: 600; display: inline-block; margin: 3px; }
 
-    /* FAQ & Settings */
+    /* FAQ, Settings & Theme */
     details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; }
     summary { font-weight: 700; cursor: pointer; font-size: 0.94rem; }
     details p { margin: 8px 0 0; font-size: 0.88rem; color: var(--sub); line-height: 1.5; }
@@ -77,82 +76,6 @@
     .theme-opt.selected { border-color: #2563eb; background: rgba(37, 99, 235, 0.08); }
   </style>
 </head>
-  <script>
-  function openTab(tabId, btn) {
-    document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
-    document.querySelectorAll(".nav-item").forEach(function(b) { b.classList.remove("active"); });
-    var target = document.getElementById(tabId);
-    if (target) target.classList.add("active");
-    if (btn) btn.classList.add("active");
-  }
-
-  function initDashboard() {
-    // 1. पहले से सेव Avatar की टूटी हुई फोटो को साफ आइकन से बदलें
-    var defaultSvg = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f172a'/><text x='50' y='62' font-size='42' font-family='Arial' font-weight='bold' fill='%23e0a541' text-anchor='middle'>SG</text></svg>";
-    document.getElementById("sideAvatar").src = defaultSvg;
-    document.getElementById("formAvatar").src = defaultSvg;
-
-    // 2. localStorage से यूज़र की लॉगिन डिटेल्स निकालें
-    var raw = localStorage.getItem("sst_global_user") || localStorage.getItem("sst_saved_account");
-    if (!raw) return;
-
-    var u = JSON.parse(raw);
-    document.getElementById("sideName").textContent = u.name || "SkyPort Member";
-    document.getElementById("sideCode").textContent = u.code || "SST-901465";
-    document.getElementById("fName").value = u.name || "";
-    document.getElementById("fMobile").value = u.mobile || u.contact || "";
-    document.getElementById("fEmail").value = u.email || (u.contact && u.contact.indexOf("@") !== -1 ? u.contact : "");
-    document.getElementById("fDob").value = u.dob || "";
-    if (u.gender) document.getElementById("fGender").value = u.gender;
-    document.getElementById("fCity").value = (u.city || "") + (u.zip ? " - " + u.zip : "");
-    document.getElementById("fAddress").value = u.address || "";
-    if (u.photo) {
-      document.getElementById("sideAvatar").src = u.photo;
-      document.getElementById("formAvatar").src = u.photo;
-    }
-  }
-
-  function previewPhoto(e) {
-    var file = e.target.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function() {
-      document.getElementById("sideAvatar").src = reader.result;
-      document.getElementById("formAvatar").src = reader.result;
-      window.tempPhoto = reader.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function saveFullProfile(e) {
-    e.preventDefault();
-    var raw = localStorage.getItem("sst_global_user") || localStorage.getItem("sst_saved_account");
-    var u = raw ? JSON.parse(raw) : { code: "SST-" + Math.floor(100000 + Math.random() * 900000) };
-    u.name = document.getElementById("fName").value.trim();
-    u.mobile = document.getElementById("fMobile").value.trim();
-    u.contact = u.mobile;
-    u.email = document.getElementById("fEmail").value.trim();
-    u.dob = document.getElementById("fDob").value;
-    u.gender = document.getElementById("fGender").value;
-    u.city = document.getElementById("fCity").value.trim();
-    u.address = document.getElementById("fAddress").value.trim();
-    if (window.tempPhoto) u.photo = window.tempPhoto;
-
-    localStorage.setItem("sst_global_user", JSON.stringify(u));
-    localStorage.setItem("sst_saved_account", JSON.stringify(u));
-    document.getElementById("sideName").textContent = u.name;
-    alert("✅ Profile Updated Successfully!");
-  }
-
-  function secureLogout() {
-    localStorage.removeItem("sst_global_user");
-    window.location.href = "index.html";
-  }
-
-  initDashboard();
-</script>
-</body>
-
 <body>
 
   <div class="topbar">
@@ -161,34 +84,34 @@
   </div>
 
   <div class="container">
-    <!-- LEFT SIDEBAR MENU (सभी 10 सेक्शन) -->
+    <!-- LEFT SIDEBAR (सभी 10 सेक्शन) -->
     <aside class="sidebar">
       <div class="user-mini">
-        <img id="sideAvatar" class="avatar-img" src="https://flaticon.com" alt="Profile">
-        <div id="sideName" style="font-weight:800; font-size:1.02rem; margin-top:8px;">SkyPort Member</div>
+        <img id="sideAvatar" class="avatar-img" alt="Profile">
+        <div id="sideName" style="font-weight:800; font-size:1.05rem; margin-top:8px;">SkyPort Member</div>
         <div class="code-pill" id="sideCode">SST-000000</div>
       </div>
 
-      <button class="nav-item active" onclick="openTab('tabProfile', this)">👤 My Profile</button>
-      <button class="nav-item" onclick="openTab('tabBookings', this)">🎫 My Bookings</button>
-      <button class="nav-item" onclick="openTab('tabTransactions', this)">🧾 My Transactions</button>
-      <button class="nav-item" onclick="openTab('tabSaved', this)">♡ Saved Items</button>
-      <button class="nav-item" onclick="openTab('tabNotif', this)">🔔 Notifications</button>
-      <button class="nav-item" onclick="openTab('tabSupport', this)">🎧 Help & Support</button>
-      <button class="nav-item" onclick="openTab('tabFaqs', this)">❓ FAQs</button>
-      <button class="nav-item" onclick="openTab('tabSettings', this)">⚙️ Settings</button>
-      <button class="nav-item" onclick="openTab('tabTheme', this)">🎨 Theme</button>
-      <button class="nav-item logout-btn" onclick="secureLogout()">🚪 Logout</button>
+      <button type="button" class="nav-item active" onclick="openTab('tabProfile', this)">👤 My Profile</button>
+      <button type="button" class="nav-item" onclick="openTab('tabBookings', this)">🎫 My Bookings</button>
+      <button type="button" class="nav-item" onclick="openTab('tabTransactions', this)">🧾 My Transactions</button>
+      <button type="button" class="nav-item" onclick="openTab('tabSaved', this)">♡ Saved Items & Cart</button>
+      <button type="button" class="nav-item" onclick="openTab('tabNotif', this)">🔔 Notifications</button>
+      <button type="button" class="nav-item" onclick="openTab('tabSupport', this)">🎧 Help & Support</button>
+      <button type="button" class="nav-item" onclick="openTab('tabFaqs', this)">❓ FAQs</button>
+      <button type="button" class="nav-item" onclick="openTab('tabSettings', this)">⚙️ Settings</button>
+      <button type="button" class="nav-item" onclick="openTab('tabTheme', this)">🎨 Theme</button>
+      <button type="button" class="nav-item logout-btn" onclick="secureLogout()">🚪 Logout</button>
     </aside>
 
-    <!-- RIGHT CONTENT PANELS -->
+    <!-- RIGHT CONTENT AREA -->
     <main>
       <!-- 1. MY PROFILE -->
       <section id="tabProfile" class="panel active">
-        <h2>👤 My Profile Details</h2>
+        <h2>👤 My Profile & Personal Details</h2>
         <form onsubmit="saveFullProfile(event)">
           <div style="margin-bottom:16px; display:flex; align-items:center; gap:14px;">
-            <img id="formAvatar" class="avatar-img" src="https://flaticon.com" alt="Avatar">
+            <img id="formAvatar" class="avatar-img" alt="Avatar">
             <div>
               <label>Update Profile Photo</label>
               <input type="file" accept="image/*" onchange="previewPhoto(event)" style="padding:6px;">
@@ -197,8 +120,8 @@
 
           <div class="grid2">
             <div><label>Full Name *</label><input type="text" id="fName" required></div>
-            <div><label>Mobile Number *</label><input type="text" id="fMobile" required></div>
-            <div><label>Email ID *</label><input type="email" id="fEmail" placeholder="example@gmail.com"></div>
+            <div><label>Login ID / Mobile Number *</label><input type="text" id="fMobile" required></div>
+            <div><label>Email ID</label><input type="email" id="fEmail" placeholder="example@gmail.com"></div>
             <div><label>Date of Birth (DOB)</label><input type="date" id="fDob"></div>
             <div>
               <label>Gender</label>
@@ -208,7 +131,7 @@
                 <option value="Other">Other</option>
               </select>
             </div>
-            <div><label>City & PIN Code *</label><input type="text" id="fCity" required></div>
+            <div><label>City & PIN Code</label><input type="text" id="fCity" placeholder="e.g., Jalgaon - 425001"></div>
           </div>
           <div style="margin-top:14px;">
             <label>Full Residential Address</label>
@@ -220,32 +143,28 @@
 
       <!-- 2. MY BOOKINGS -->
       <section id="tabBookings" class="panel">
-        <h2>🎫 My Bookings</h2>
-        <div class="list-box">
-          <div>
-            <strong>✈️ Dubai & Abu Dhabi Explorer (5N / 6D)</strong>
-            <div style="font-size:0.84rem; color:var(--sub); margin-top:4px;">Booking ID: #BKG-88412 • Travel Date: 15 Jan 2027 • 2 Adults</div>
-          </div>
-          <span class="status-badge st-green">Confirmed</span>
-        </div>
-        <div class="list-box">
-          <div>
-            <strong>🏔️ Manali & Solang Valley Snow Tour (4N / 5D)</strong>
-            <div style="font-size:0.84rem; color:var(--sub); margin-top:4px;">Booking ID: #BKG-77219 • Travel Date: 10 Feb 2027 • Volvo + Hotel</div>
-          </div>
-          <span class="status-badge st-amber">Upcoming</span>
-        </div>
+        <h2>🎫 My Travel Bookings</h2>
+        <div id="dynamicBookingsList"></div>
         <a href="booking.html" class="btn-primary" style="display:inline-block; text-decoration:none;">+ Book New Trip</a>
       </section>
 
       <!-- 3. MY TRANSACTIONS -->
       <section id="tabTransactions" class="panel">
-        <h2>🧾 My Transactions</h2>
+        <h2>🧾 My Transactions & Payment History</h2>
+        <div id="dynamicTxnList"></div>
+      </section>
+
+      <!-- 4. SAVED ITEMS, CART & RECENT SEARCHES -->
+      <section id="tabSaved" class="panel">
+        <h2>♡ Saved Items, Cart & Recent Searches</h2>
+        <h4 style="margin:10px 0 8px; color:var(--sub);">🔍 Your Recent Searches</h4>
+        <div id="dynamicSearches" style="margin-bottom:18px;"></div>
+
+        <h4 style="margin:10px 0 8px; color:var(--sub);">🛒 Saved Packages & Wishlist</h4>
+        <div id="dynamicSavedList"></div>
+      </section>
+
+      <!-- 5. NOTIFICATIONS -->
+      <section id="tabNotif" class="panel">
+        <h2>🔔 Notifications & Alerts</h2>
         <div class="list-box">
-          <div>
-            <strong>UPI Payment – Dubai Holiday Package</strong>
-            <div style="font-size:0.83rem; color:var(--sub);">TXN ID: TXN9948210 • 24 Dec 2026</div>
-          </div>
-          <div style="text-align:right;">
-            <strong>₹48,500</strong><br>
-            <span class="status-badge st-green">Paid</span>
