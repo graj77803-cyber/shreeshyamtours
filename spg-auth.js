@@ -228,6 +228,3 @@ window.spgVerifyCaptcha = function (e) {
 window.spgVerifyOtp = function (e) {
     e.preventDefault();
     const otpInput = document.getElementById("spgOtpInput").value.trim();
-    const err = document.getElementById("spgErr2");
-
-    if (otpInput !== _spgOtp) {
