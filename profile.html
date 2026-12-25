@@ -12,69 +12,167 @@
     .acc-id-row span { color: #1d4ed8; font-weight: 800; letter-spacing: 0.5px; }
     label { display: block; font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; margin-top: 14px; }
     input { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 0.95rem; box-sizing: border-box; color: #0f172a; background: #f8fafc; }
-    input:focus { outline: none; border-color: #1d4ed8; background: #ffffff; }
+    input:focus { outline: none; border-color: #ea580c; background: #ffffff; }
     .btn-row { display: flex; gap: 12px; margin-top: 24px; align-items: center; }
     .btn-dark { background: #0f172a; color: #ffffff; border: none; padding: 11px 18px; border-radius: 9px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
-    .btn-dark:hover { background: #1e293b; }
     .btn-home { margin-left: auto; text-decoration: none; color: #475569; font-size: 0.88rem; font-weight: 700; }
+
+    /* Welcome Back / Create Account Modal (आपका मनपसंद ऑरेंज बटन स्टाइल) */
+    .auth-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+    .auth-box { background: #ffffff; width: 100%; max-width: 400px; border-radius: 22px; padding: 28px 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); position: relative; text-align: center; }
+    .close-x { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; border-radius: 50%; background: #f1f5f9; border: none; font-weight: 700; cursor: pointer; color: #334155; }
+    .tab-bar { display: flex; background: #f1f5f9; border-radius: 50px; padding: 4px; margin: 16px 0 20px; }
+    .tab-btn { flex: 1; padding: 9px; border: none; border-radius: 50px; font-weight: 700; font-size: 0.88rem; cursor: pointer; background: transparent; color: #475569; transition: 0.2s; }
+    .tab-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .orange-btn { width: 100%; padding: 12px; background: #ea580c; color: #ffffff; border: none; border-radius: 50px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 16px; box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3); }
+    .orange-btn:hover { background: #c2410c; }
+    .otp-banner { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 10px; border-radius: 10px; font-size: 0.86rem; margin-bottom: 12px; font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <div class="account-card">
+  <!-- 1. MY ACCOUNT PROFILE CARD -->
+  <div class="account-card" id="accountCard" style="display:none;">
     <h2 class="account-title">👤 SkyPort Global – My Account</h2>
-    <div class="acc-id-row">Account ID: <span id="accIdDisplay">Loading...</span></div>
+    <div class="acc-id-row">Account ID: <span id="accIdDisplay">SST-000000</span></div>
 
-    <form id="profileForm" onsubmit="saveMyProfile(event)">
+    <form onsubmit="saveMyProfile(event)">
       <label>Full Name</label>
-      <input type="text" id="profName" placeholder="Enter your full name" required>
+      <input type="text" id="profName" required>
 
       <label>Email / Mobile</label>
-      <input type="text" id="profContact" placeholder="Enter email or mobile" required>
+      <input type="text" id="profContact" required>
 
       <label>City</label>
-      <input type="text" id="profCity" placeholder="Enter your city" required>
+      <input type="text" id="profCity" required>
 
       <label>PIN Code</label>
-      <input type="text" id="profZip" placeholder="Enter PIN code" maxlength="6" required>
+      <input type="text" id="profZip" maxlength="6" required>
 
       <div class="btn-row">
         <button type="submit" class="btn-dark">Save Profile Changes</button>
-        <button type="button" onclick="sstLogout()" class="btn-dark" style="background:#dc2626;">Logout</button>
+        <button type="button" onclick="doLogout()" class="btn-dark" style="background:#dc2626;">Logout</button>
         <a href="index.html" class="btn-home">← Home</a>
       </div>
     </form>
   </div>
 
-  <script src="spg-auth.js?v=15"></script>
+  <!-- 2. WELCOME BACK / CREATE ACCOUNT MODAL (बिना किसी Alert के सीधा खुलेगा) -->
+  <div class="auth-overlay" id="authModal" style="display:none;">
+    <div class="auth-box">
+      <button type="button" class="close-x" onclick="window.location.href='index.html'">✕</button>
+      <h2 id="modalTitle" style="margin:0; font-size:1.3rem;">Welcome Back</h2>
+
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+        <button type="button" class="tab-btn" id="tabSignUp" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="signInForm" onsubmit="sendLoginOtp(event)">
+        <input type="text" id="siContact" placeholder="Mobile Number or Email ID *" required style="margin-bottom:12px;">
+        <input type="password" id="siPass" placeholder="Password *" required>
+        <button type="submit" class="orange-btn">Sign In & Send OTP</button>
+      </form>
+
+      <!-- CREATE ACCOUNT FORM -->
+      <form id="signUpForm" onsubmit="sendSignupOtp(event)" style="display:none;">
+        <input type="text" id="suName" placeholder="Full Name *" required style="margin-bottom:10px;">
+        <input type="text" id="suContact" placeholder="Mobile Number or Email ID *" required style="margin-bottom:10px;">
+        <input type="text" id="suCity" placeholder="City Name *" required style="margin-bottom:10px;">
+        <input type="text" id="suZip" placeholder="PIN Code *" maxlength="6" required style="margin-bottom:10px;">
+        <input type="password" id="suPass" placeholder="Create Password *" required>
+        <button type="submit" class="orange-btn">Verify & Send OTP</button>
+      </form>
+
+      <!-- OTP VERIFICATION STEP -->
+      <form id="otpForm" onsubmit="verifyFinalOtp(event)" style="display:none;">
+        <div class="otp-banner" id="otpTextBanner"></div>
+        <input type="text" id="otpInput" placeholder="Enter 6-Digit OTP *" maxlength="6" required>
+        <button type="submit" class="orange-btn">Verify OTP & Open Profile ✓</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    var generatedOtp = "";
+    var pendingUser = null;
+
+    function checkAuth() {
       var raw = localStorage.getItem("sst_global_user");
-      if (!raw) {
-        alert("Please Sign In first!");
-        window.location.href = "index.html";
+      if (raw) {
+        var u = JSON.parse(raw);
+        document.getElementById("authModal").style.display = "none";
+        document.getElementById("accountCard").style.display = "block";
+        document.getElementById("accIdDisplay").textContent = u.code || "SST-901465";
+        document.getElementById("profName").value = u.name || "";
+        document.getElementById("profContact").value = u.contact || "";
+        document.getElementById("profCity").value = u.city || "";
+        document.getElementById("profZip").value = u.zip || "";
+      } else {
+        document.getElementById("accountCard").style.display = "none";
+        document.getElementById("authModal").style.display = "flex";
+      }
+    }
+
+    function switchTab(mode) {
+      document.getElementById("otpForm").style.display = "none";
+      if (mode === "signin") {
+        document.getElementById("modalTitle").textContent = "Welcome Back";
+        document.getElementById("tabSignIn").classList.add("active");
+        document.getElementById("tabSignUp").classList.remove("active");
+        document.getElementById("signInForm").style.display = "block";
+        document.getElementById("signUpForm").style.display = "none";
+      } else {
+        document.getElementById("modalTitle").textContent = "Create Your Account";
+        document.getElementById("tabSignUp").classList.add("active");
+        document.getElementById("tabSignIn").classList.remove("active");
+        document.getElementById("signUpForm").style.display = "block";
+        document.getElementById("signInForm").style.display = "none";
+      }
+    }
+
+    function sendLoginOtp(e) {
+      e.preventDefault();
+      var contact = document.getElementById("siContact").value.trim();
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem("sst_saved_account")); } catch(err) {}
+      pendingUser = (saved && saved.contact === contact) ? saved : {
+        code: "SST-" + Math.floor(100000 + Math.random() * 900000),
+        name: "Raj Gupta",
+        contact: contact,
+        city: "Jalgaon",
+        zip: "425001",
+        loginTime: new Date().toLocaleDateString("en-IN")
+      };
+      showOtpStep(contact);
+    }
+
+    function sendSignupOtp(e) {
+      e.preventDefault();
+      var contact = document.getElementById("suContact").value.trim();
+      pendingUser = {
+        code: "SST-" + Math.floor(100000 + Math.random() * 900000),
+        name: document.getElementById("suName").value.trim(),
+        contact: contact,
+        city: document.getElementById("suCity").value.trim(),
+        zip: document.getElementById("suZip").value.trim(),
+        loginTime: new Date().toLocaleDateString("en-IN")
+      };
+      showOtpStep(contact);
+    }
+
+    function showOtpStep(contact) {
+      generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+      document.getElementById("signInForm").style.display = "none";
+      document.getElementById("signUpForm").style.display = "none";
+      document.getElementById("otpTextBanner").innerHTML = "OTP sent to " + contact + "<br>Verification OTP: <strong style='font-size:1.1rem;'>" + generatedOtp + "</strong>";
+      document.getElementById("otpForm").style.display = "block";
+    }
+
+    function verifyFinalOtp(e) {
+      e.preventDefault();
+      if (document.getElementById("otpInput").value.trim() !== generatedOtp) {
+        alert("Wrong OTP! Please enter exact 6-digit OTP.");
         return;
       }
-      var u = JSON.parse(raw);
-      document.getElementById("accIdDisplay").textContent = u.code || "SST-901465";
-      document.getElementById("profName").value = u.name || "";
-      document.getElementById("profContact").value = u.contact || "";
-      document.getElementById("profCity").value = u.city || "";
-      document.getElementById("profZip").value = u.zip || "";
-    });
-
-    function saveMyProfile(e) {
-      e.preventDefault();
-      var raw = localStorage.getItem("sst_global_user");
-      var u = raw ? JSON.parse(raw) : { code: "SST-" + Math.floor(100000 + Math.random() * 900000) };
-      u.name = document.getElementById("profName").value.trim();
-      u.contact = document.getElementById("profContact").value.trim();
-      u.city = document.getElementById("profCity").value.trim();
-      u.zip = document.getElementById("profZip").value.trim();
-      localStorage.setItem("sst_global_user", JSON.stringify(u));
-      localStorage.setItem("sst_saved_account", JSON.stringify(u));
-      alert("✅ Profile Changes Saved Successfully!");
-    }
-  </script>
-</body>
-</html>
