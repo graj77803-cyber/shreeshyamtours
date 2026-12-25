@@ -421,6 +421,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const fCity = document.getElementById("fCity");
     if (fCity) fCity.value = (u.city && u.zip) ? `${u.city} - ${u.zip}` : (u.city || "");
+  // Save Profile पर क्लिक करने पर भी परमानेंट अकाउंट अपडेट रखें
+const origSaveProf = window.saveProf;
+window.saveProf = function(e) {
+    if (typeof origSaveProf === "function") origSaveProf(e);
+    const raw = localStorage.getItem("spgUser");
+    if (raw) {
+        const u = JSON.parse(raw);
+        u.name = document.getElementById("fName").value.trim() || u.name;
+        u.contact = document.getElementById("fMob").value.trim() || u.contact;
+        u.email = document.getElementById("fMail").value.trim() || u.email;
+        u.dob = document.getElementById("fDob").value;
+        u.gender = document.getElementById("fGen").value;
+        u.city = document.getElementById("fCity").value.trim() || u.city;
+        u.address = document.getElementById("fAddr").value.trim();
+        localStorage.setItem("spgUser", JSON.stringify(u));
+        const db = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
+        db[u.contact.toLowerCase()] = u;
+        localStorage.setItem("spgAccountsDB", JSON.stringify(db));
+    }
+};
+
 });
 </script>
 
