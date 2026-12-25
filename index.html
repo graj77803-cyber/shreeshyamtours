@@ -530,5 +530,34 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
 </script>
 </script>
     <script src="spg-auth.js?v=16"></script>
+  <script>
+  (function syncHeaderCode() {
+    var u = null;
+    try { u = JSON.parse(localStorage.getItem("sst_global_user")); } catch(e){}
+    if (!u) {
+      for (var i = 0; i < localStorage.length; i++) {
+        var val = localStorage.getItem(localStorage.key(i));
+        if (val && val.charAt(0) === "{") {
+          try {
+            var obj = JSON.parse(val);
+            if (obj && (obj.name || obj.fullName || obj.mobile || obj.phone)) {
+              u = { code: obj.code || obj.accountId || ("SST-" + Math.floor(100000 + Math.random()*900000)), name: obj.name || obj.fullName };
+              localStorage.setItem("sst_global_user", JSON.stringify(u));
+              break;
+            }
+          } catch(e){}
+        }
+      }
+    }
+    if (u && u.code) {
+      var btns = document.querySelectorAll("#headerAuthSlot, #headerAuthBtn, #btnSignInDirect");
+      btns.forEach(function(el) {
+        el.outerHTML = '<a href="profile.html" style="background:#0f172a;color:#fff;border:1.5px solid #e0a541;padding:8px 16px;border-radius:50px;font-size:13.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:7px;"><span style="width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;"></span>' + u.code + '</a>';
+      });
+    }
+  })();
+</script>
+</body>
+
 </body>
 </html>
