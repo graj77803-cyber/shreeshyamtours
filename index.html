@@ -792,10 +792,137 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
   .spg-offer-dot.active { background: #e0a541; width: 24px; border-radius: 10px; }
 </style>
 
+<!-- LIMITED AREA LIVE SLIDER + POPUP STYLE SEARCH BAR -->
+<style>
+  html, body {
+    overflow-x: hidden;
+  }
+  .spg-live-hero-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    margin: 26px auto 34px;
+    border-radius: 24px;
+    padding: 44px 24px 36px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #10233f 0%, #1e3a8a 100%);
+    box-shadow: 0 22px 48px rgba(16, 35, 63, 0.24);
+    box-sizing: border-box;
+  }
+  .spg-live-slide-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1s ease-in-out, transform 6s ease-out;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .spg-live-slide-img.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .spg-live-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 35, 63, 0.45) 0%, rgba(16, 35, 63, 0.78) 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+  /* Search bar ko elevated floating popup card banane ke liye */
+  .spg-popup-search-card {
+    position: relative !important;
+    z-index: 4 !important;
+    width: 100% !important;
+    max-width: 940px !important;
+    margin: 0 auto !important;
+    border-radius: 20px !important;
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-4px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .spg-popup-search-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 30px 65px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(224, 165, 65, 0.55) !important;
+  }
+  .spg-offer-bar {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 940px;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(16, 35, 63, 0.86);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(224, 165, 65, 0.55);
+    border-radius: 14px;
+    padding: 12px 18px;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+  }
+  .spg-offer-badge {
+    background: linear-gradient(135deg, #e0a541, #e2672b);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 5px 12px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .spg-offer-title { font-size: 0.95rem; font-weight: 700; margin: 0; color: #ffffff; }
+  .spg-offer-sub { font-size: 0.79rem; color: #e2e8f0; margin: 2px 0 0; }
+  .spg-offer-right { display: flex; align-items: center; gap: 12px; }
+  .spg-offer-cta {
+    background: #ffffff;
+    color: #10233f;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .spg-offer-cta:hover { background: #e0a541; color: #10233f; }
+  .spg-offer-dots { display: flex; gap: 6px; }
+  .spg-offer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+  }
+  .spg-offer-dot.active { background: #e0a541; width: 22px; border-radius: 10px; }
+
+  @media (max-width: 768px) {
+    .spg-live-hero-wrap {
+      margin: 14px auto 22px;
+      border-radius: 16px;
+      padding: 24px 12px 24px;
+    }
+  }
+</style>
+
 <script>
-document.addEventListener("DOMContentLoaded", async function () {
+document.addEventListener("DOMContentLoaded", function () {
   // 👇 यहाँ अपनी UNSPLASH ACCESS KEY (API ID) डालें
-  const UNSPLASH_ACCESS_KEY = "TLc2btrHpnw0d_ruAU3ndcgyBt9QAq72u0DHpK75Rrg";
+  const UNSPLASH_ACCESS_KEY = "YOUR_UNSPLASH_ACCESS_KEY_HERE";
 
   const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, div"));
   const searchTitle = headings.find(el => el.children.length === 0 && el.textContent.trim().toLowerCase().includes("book your flight"));
@@ -858,7 +985,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   ];
 
-  // Unsplash API से फोटो लाने का फंक्शन
   async function getUnsplashPhoto(searchQuery) {
     try {
       const host = "https://api." + "unsplash.com";
@@ -873,7 +999,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     return "";
   }
 
-
   const wrap = document.createElement("div");
   wrap.className = "spg-live-hero-wrap";
   searchCard.parentNode.insertBefore(wrap, searchCard);
@@ -882,6 +1007,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const imgEl = document.createElement("img");
     imgEl.className = "spg-live-slide-img" + (i === 0 ? " active" : "");
     imgEl.alt = ad.title;
+    imgEl.style.display = "none"; // जब तक असली फोटो लोड न हो, टूटा आइकन न दिखे
     wrap.appendChild(imgEl);
     return imgEl;
   });
@@ -889,12 +1015,15 @@ document.addEventListener("DOMContentLoaded", async function () {
   const overlay = document.createElement("div");
   overlay.className = "spg-live-overlay";
   wrap.appendChild(overlay);
+
+  // Search box ko popup card class dein aur wrap ke andar rakhein
+  searchCard.classList.add("spg-popup-search-card");
   wrap.appendChild(searchCard);
 
   const offerBar = document.createElement("div");
   offerBar.className = "spg-offer-bar";
   offerBar.innerHTML = `
-    <div style="display:flex; align-items:center; gap:13px; flex-wrap:wrap; flex:1;">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; flex:1;">
       <span class="spg-offer-badge" id="spgLiveOfferBadge">${liveAds[0].badge}</span>
       <div>
         <p class="spg-offer-title" id="spgLiveOfferTitle">${liveAds[0].title}</p>
@@ -908,10 +1037,13 @@ document.addEventListener("DOMContentLoaded", async function () {
   `;
   wrap.appendChild(offerBar);
 
-  // सभी 6 स्लाइड्स की फोटो Unsplash API से लोड करें
+  // Unsplash API se photos load karein
   liveAds.forEach(async (ad, idx) => {
     const photoUrl = await getUnsplashPhoto(ad.query);
-    if (photoUrl) slideEls[idx].src = photoUrl;
+    if (photoUrl) {
+      slideEls[idx].src = photoUrl;
+      slideEls[idx].style.display = "block";
+    }
   });
 
   const dotsBox = document.getElementById("spgLiveOfferDots");
@@ -940,6 +1072,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   setInterval(() => showSlide((currentIdx + 1) % liveAds.length), 4500);
 });
 </script>
-
+<script src="spg-auth.js"></script>
 </body>
 </html>
