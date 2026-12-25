@@ -299,9 +299,7 @@ window.spgHandleSignupStep1 = function (e) {
         err.style.display = "block";
         return;
     }
-
-    }
-
+    
     err.style.display = "none";
     _spgPendingUser = {
         accId: "SST-" + Math.floor(100000 + Math.random() * 900000),
