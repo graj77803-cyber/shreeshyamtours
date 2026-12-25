@@ -22,11 +22,38 @@
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
             font-family: system-ui, -apple-system, sans-serif;
             text-align: left;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+        .spg-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            gap: 4px;
+        }
+        .spg-tab-btn {
+            padding: 8px 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: #475569;
+            transition: 0.2s;
+        }
+        .spg-tab-btn.active {
+            background: #ffffff;
+            color: #1d4ed8;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
         .spg-modal-box input {
             width: 100%;
             padding: 10px 12px;
-            margin: 4px 0 12px;
+            margin: 4px 0 11px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-size: 0.92rem;
@@ -85,16 +112,23 @@
     const spgModalHTML = `
     <div class="spg-modal" id="spgModal">
         <div class="spg-modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <h3 style="margin:0; font-size:1.15rem;" id="spgModalHeading">&#128274; Login Required to View Info</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <h3 style="margin:0; font-size:1.12rem;" id="spgModalHeading">&#128274; Account Verification</h3>
                 <span onclick="closeSpgModal()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">X</span>
             </div>
-            <p style="font-size:0.84rem; color:#4b5563; margin:0 0 12px;">Selected Destination: <strong id="spgDestLabel"></strong></p>
+            <p style="font-size:0.82rem; color:#4b5563; margin:0 0 12px;">Selected: <strong id="spgDestLabel"></strong></p>
 
-            <form id="spgStep1" onsubmit="spgVerifyCaptcha(event)">
+            <!-- 2 PARTS TABS -->
+            <div class="spg-tabs" id="spgModeTabs">
+                <button type="button" class="spg-tab-btn active" id="tabNewAcc" onclick="switchSpgMode('signup')">&#10133; Create Account</button>
+                <button type="button" class="spg-tab-btn" id="tabOldAcc" onclick="switchSpgMode('login')">&#128273; Already Account</button>
+            </div>
+
+            <!-- PART 1: CREATE NEW ACCOUNT STEP 1 -->
+            <form id="spgSignupStep1" onsubmit="spgHandleSignupStep1(event)">
                 <label style="font-size:0.82rem; font-weight:600;">Full Name *</label>
                 <input type="text" id="spgName" placeholder="Enter your full name" required>
-                <label style="font-size:0.82rem; font-weight:600;">Email ID or Mobile Number *</label>
+                <label style="font-size:0.82rem; font-weight:600;">Email ID or Mobile Number (Login ID) *</label>
                 <input type="text" id="spgContact" placeholder="e.g., rahul@gmail.com or 9876543210" required>
                 <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:10px;">
                     <div>
@@ -108,40 +142,78 @@
                 </div>
                 <label style="font-size:0.82rem; font-weight:600;">Enter Number Captcha *</label>
                 <div class="cap-row">
-                    <div class="cap-code" id="spgCapDisplay">74920</div>
+                    <div class="cap-code" id="spgCapDisplay1">74920</div>
                     <button type="button" onclick="spgGenCap()" style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer; background:#fff;">&#8635;</button>
-                    <input type="text" id="spgCapInput" placeholder="Type numbers" maxlength="5" style="margin:0;" required>
+                    <input type="text" id="spgCapInput1" placeholder="Type numbers" maxlength="5" style="margin:0;" required>
                 </div>
-                <p id="spgErr1" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
-                <button type="submit" class="spg-btn">Verify Captcha &amp; Send OTP &rarr;</button>
+                <p id="spgErrSignup1" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+                <button type="submit" class="spg-btn">Verify Captcha &amp; Get OTP &rarr;</button>
             </form>
 
-            <form id="spgStep2" onsubmit="spgVerifyOtp(event)" style="display:none;">
+            <!-- PART 1 STEP 2: OTP + CREATE PASSWORD -->
+            <form id="spgSignupStep2" onsubmit="spgHandleSignupStep2(event)" style="display:none;">
                 <div class="otp-box">
-                    OTP sent to <strong id="spgShowContact"></strong><br>
-                    Your Verification OTP: <strong id="spgDemoOtp"></strong>
+                    OTP sent to <strong id="spgSignupShowContact"></strong><br>
+                    Your Verification OTP: <strong id="spgSignupDemoOtp"></strong>
                 </div>
                 <label style="font-size:0.82rem; font-weight:600;">Enter 6-Digit OTP *</label>
-                <input type="text" id="spgOtpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
-                <p id="spgErr2" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
-                <button type="submit" class="spg-btn">Verify OTP &amp; Unlock Details &check;</button>
+                <input type="text" id="spgSignupOtpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
+
+                <label style="font-size:0.82rem; font-weight:600;">Create Account Password *</label>
+                <input type="password" id="spgNewPass" placeholder="Create strong password (min 4 chars)" minlength="4" required>
+
+                <label style="font-size:0.82rem; font-weight:600;">Confirm Password *</label>
+                <input type="password" id="spgConfirmPass" placeholder="Re-enter your password" minlength="4" required>
+
+                <p id="spgErrSignup2" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+                <button type="submit" class="spg-btn">Verify OTP &amp; Create Account &check;</button>
             </form>
 
+            <!-- PART 2: EXISTING ACCOUNT LOGIN STEP 1 (ID + PASSWORD + CAPTCHA) -->
+            <form id="spgLoginStep1" onsubmit="spgHandleLoginStep1(event)" style="display:none;">
+                <label style="font-size:0.82rem; font-weight:600;">Login ID (Email or Mobile Number) *</label>
+                <input type="text" id="spgLoginId" placeholder="Enter registered Email or Mobile" required>
+
+                <label style="font-size:0.82rem; font-weight:600;">Password *</label>
+                <input type="password" id="spgLoginPass" placeholder="Enter your password" required>
+
+                <label style="font-size:0.82rem; font-weight:600;">Enter Number Captcha *</label>
+                <div class="cap-row">
+                    <div class="cap-code" id="spgCapDisplay2">74920</div>
+                    <button type="button" onclick="spgGenCap()" style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer; background:#fff;">&#8635;</button>
+                    <input type="text" id="spgCapInput2" placeholder="Type numbers" maxlength="5" style="margin:0;" required>
+                </div>
+                <p id="spgErrLogin1" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+                <button type="submit" class="spg-btn">Verify Password &amp; Send OTP &rarr;</button>
+            </form>
+
+            <!-- PART 2 STEP 2: EXISTING ACCOUNT OTP VERIFICATION -->
+            <form id="spgLoginStep2" onsubmit="spgHandleLoginStep2(event)" style="display:none;">
+                <div class="otp-box">
+                    Welcome back <strong id="spgLoginShowName"></strong>!<br>
+                    OTP sent to <strong id="spgLoginShowContact"></strong>: <strong id="spgLoginDemoOtp"></strong>
+                </div>
+                <label style="font-size:0.82rem; font-weight:600;">Enter 6-Digit OTP *</label>
+                <input type="text" id="spgLoginOtpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
+                <p id="spgErrLogin2" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
+                <button type="submit" class="spg-btn">Verify OTP &amp; Restore My Account &check;</button>
+            </form>
+
+            <!-- STEP 3: COMMON RECEIPT & PROFILE ACCESS -->
             <div id="spgStep3" style="display:none;">
                 <div style="border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; margin-bottom:14px; font-size:0.84rem;">
                     <div style="background:#0f172a; color:#fff; padding:10px 14px; font-weight:700;">
-                        &#128196; Account &amp; Inquiry Receipt (SkyPort Global)
-                    </div>
+                        &#128196; Account &amp; Session Verified (SkyPort Global)
+                                            </div>
                     <div style="padding:12px 14px; background:#f8fafc; line-height:1.65;">
                         <div><strong>Account ID:</strong> <span id="recAccId" style="color:#2563eb; font-weight:700;"></span></div>
                         <div><strong>Full Name:</strong> <span id="recName"></span></div>
-                        <div><strong>Email / Mobile:</strong> <span id="recContact"></span></div>
+                        <div><strong>Login ID:</strong> <span id="recContact"></span></div>
                         <div><strong>City &amp; Zip Code:</strong> <span id="recLocation"></span></div>
-                        <div><strong>Destination:</strong> <span id="recDest"></span></div>
-                        <div style="margin-top:6px; color:#15803d; font-weight:600;">&check; Verified via OTP &bull; Full Package &amp; Visa Info Unlocked</div>
+                        <div style="margin-top:6px; color:#15803d; font-weight:600;">&check; Password &amp; OTP Verified &bull; History Synced</div>
                     </div>
                 </div>
-                <button type="button" class="spg-btn" onclick="spgGoBooking()">Continue to Complete Booking Details &rarr;</button>
+                <button type="button" class="spg-btn" onclick="spgGoProfile()">Open My Profile &amp; Dashboard &rarr;</button>
             </div>
         </div>
     </div>`;
@@ -167,8 +239,22 @@ let _spgPendingUser = null;
 
 window.spgGenCap = function () {
     _spgCaptcha = Math.floor(10000 + Math.random() * 90000).toString();
-    const el = document.getElementById("spgCapDisplay");
-    if (el) el.textContent = _spgCaptcha;
+    const c1 = document.getElementById("spgCapDisplay1");
+    const c2 = document.getElementById("spgCapDisplay2");
+    if (c1) c1.textContent = _spgCaptcha;
+    if (c2) c2.textContent = _spgCaptcha;
+};
+
+window.switchSpgMode = function (mode) {
+    document.getElementById("spgSignupStep1").style.display = mode === "signup" ? "block" : "none";
+    document.getElementById("spgSignupStep2").style.display = "none";
+    document.getElementById("spgLoginStep1").style.display = mode === "login" ? "block" : "none";
+    document.getElementById("spgLoginStep2").style.display = "none";
+    document.getElementById("spgStep3").style.display = "none";
+
+    document.getElementById("tabNewAcc").classList.toggle("active", mode === "signup");
+    document.getElementById("tabOldAcc").classList.toggle("active", mode === "login");
+    spgGenCap();
 };
 
 window.openSpgGate = function (destName) {
@@ -180,13 +266,9 @@ window.openSpgGate = function (destName) {
     const modal = document.getElementById("spgModal");
     if (!modal) return;
 
-    document.getElementById("spgDestLabel").textContent = destName || "Login/Create Account";
-    document.getElementById("spgStep1").style.display = "block";
-    document.getElementById("spgStep2").style.display = "none";
-    document.getElementById("spgStep3").style.display = "none";
-    document.getElementById("spgErr1").style.display = "none";
-    document.getElementById("spgCapInput").value = "";
-    spgGenCap();
+    document.getElementById("spgDestLabel").textContent = destName || "SkyPort Global Account";
+    document.getElementById("spgModeTabs").style.display = "grid";
+    switchSpgMode("signup");
     modal.style.display = "flex";
 };
 
@@ -195,93 +277,158 @@ window.closeSpgModal = function () {
     if (modal) modal.style.display = "none";
 };
 
-window.spgVerifyCaptcha = function (e) {
+// PART 1: CREATE ACCOUNT - STEP 1
+window.spgHandleSignupStep1 = function (e) {
     e.preventDefault();
-    const input = document.getElementById("spgCapInput").value.trim();
-    const err = document.getElementById("spgErr1");
+    const cap = document.getElementById("spgCapInput1").value.trim();
+    const err = document.getElementById("spgErrSignup1");
 
-    if (input !== _spgCaptcha) {
-        err.textContent = "Incorrect Captcha. Please enter the exact 5-digit number.";
+    if (cap !== _spgCaptcha) {
+        err.textContent = "Incorrect Captcha. Please enter the 5-digit code.";
         err.style.display = "block";
         spgGenCap();
         return;
     }
 
-    err.style.display = "none";
-    const contactVal = document.getElementById("spgContact").value.trim().toLowerCase();
-    const allAccounts = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
-    const existingAccount = allAccounts[contactVal];
+    const contactRaw = document.getElementById("spgContact").value.trim();
+    const contactKey = contactRaw.toLowerCase();
+    const db = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
 
-    if (existingAccount) {
-        // अगर अकाउंट पहले से बना है, तो वही पुराना Account ID और सारी पुरानी हिस्ट्री रखें
-        _spgPendingUser = {
-            ...existingAccount,
-            name: document.getElementById("spgName").value.trim() || existingAccount.name,
-            city: document.getElementById("spgCity").value.trim() || existingAccount.city,
-            zip: document.getElementById("spgZip").value.trim() || existingAccount.zip,
-            dest: document.getElementById("spgDestLabel").textContent
-        };
-    } else {
-        // पहली बार नया अकाउंट बनने पर नया SST-XXXXXX कोड दें
-        _spgPendingUser = {
-            accId: "SST-" + Math.floor(100000 + Math.random() * 900000),
-            name: document.getElementById("spgName").value.trim(),
-            contact: document.getElementById("spgContact").value.trim(),
-            city: document.getElementById("spgCity").value.trim(),
-            zip: document.getElementById("spgZip").value.trim(),
-            dest: document.getElementById("spgDestLabel").textContent,
-            bookings: [],
-            transactions: [],
-            savedItems: [],
-            searches: [],
-            tickets: []
-        };
-    }
-
-    _spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
-    document.getElementById("spgShowContact").textContent = _spgPendingUser.contact;
-    document.getElementById("spgDemoOtp").textContent = _spgOtp;
-
-    document.getElementById("spgStep1").style.display = "none";
-    document.getElementById("spgStep2").style.display = "block";
-};
-
-window.spgVerifyOtp = function (e) {
-    e.preventDefault();
-    const otpInput = document.getElementById("spgOtpInput").value.trim();
-    const err = document.getElementById("spgErr2");
-
-    if (otpInput !== _spgOtp) {
-        err.textContent = "Invalid OTP. Please check and enter the 6-digit OTP.";
+    if (db[contactKey]) {
+        err.innerHTML = "Account already exists with this ID! Please switch to <strong>Already Account</strong> tab.";
         err.style.display = "block";
         return;
     }
 
     err.style.display = "none";
+    _spgPendingUser = {
+        accId: "SST-" + Math.floor(100000 + Math.random() * 900000),
+        name: document.getElementById("spgName").value.trim(),
+        contact: contactRaw,
+        city: document.getElementById("spgCity").value.trim(),
+        zip: document.getElementById("spgZip").value.trim(),
+        dest: document.getElementById("spgDestLabel").textContent,
+        bookings: [],
+        transactions: [],
+        savedItems: [],
+        searches: [],
+        tickets: []
+    };
 
-    // परमानेंट अकाउंट डेटाबेस में सेव करें ताकि Logout के बाद भी हिस्ट्री सुरक्षित रहे
-    const contactKey = _spgPendingUser.contact.trim().toLowerCase();
-    const allAccounts = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
-    allAccounts[contactKey] = _spgPendingUser;
-    localStorage.setItem("spgAccountsDB", JSON.stringify(allAccounts));
+    _spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
+    document.getElementById("spgSignupShowContact").textContent = contactRaw;
+    document.getElementById("spgSignupDemoOtp").textContent = _spgOtp;
 
-    // करंट लॉगिन सेशन सेट करें
-    localStorage.setItem("spgUser", JSON.stringify(_spgPendingUser));
-
-    document.getElementById("recAccId").textContent = _spgPendingUser.accId;
-    document.getElementById("recName").textContent = _spgPendingUser.name;
-    document.getElementById("recContact").textContent = _spgPendingUser.contact;
-    document.getElementById("recLocation").textContent = _spgPendingUser.city + " - " + _spgPendingUser.zip;
-    document.getElementById("recDest").textContent = _spgPendingUser.dest;
-
-    document.getElementById("spgStep2").style.display = "none";
-    document.getElementById("spgStep3").style.display = "block";
-    spgSyncHeader();
+    document.getElementById("spgModeTabs").style.display = "none";
+    document.getElementById("spgSignupStep1").style.display = "none";
+    document.getElementById("spgSignupStep2").style.display = "block";
 };
 
-window.spgGoBooking = function () {
+// PART 1: CREATE ACCOUNT - STEP 2 (OTP + SET PASSWORD)
+window.spgHandleSignupStep2 = function (e) {
+    e.preventDefault();
+    const otp = document.getElementById("spgSignupOtpInput").value.trim();
+    const pass1 = document.getElementById("spgNewPass").value;
+    const pass2 = document.getElementById("spgConfirmPass").value;
+    const err = document.getElementById("spgErrSignup2");
+
+    if (otp !== _spgOtp) {
+        err.textContent = "Invalid OTP! Please enter the exact 6-digit OTP.";
+        err.style.display = "block";
+        return;
+    }
+    if (pass1 !== pass2) {
+        err.textContent = "Passwords do not match! Enter same password in both fields.";
+        err.style.display = "block";
+        return;
+    }
+
+    err.style.display = "none";
+    _spgPendingUser.password = pass1;
+
+    const contactKey = _spgPendingUser.contact.toLowerCase();
+    const db = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
+    db[contactKey] = _spgPendingUser;
+    localStorage.setItem("spgAccountsDB", JSON.stringify(db));
+    localStorage.setItem("spgUser", JSON.stringify(_spgPendingUser));
+
+    spgShowReceipt(_spgPendingUser);
+};
+
+// PART 2: EXISTING ACCOUNT LOGIN - STEP 1 (ID + PASSWORD + CAPTCHA)
+window.spgHandleLoginStep1 = function (e) {
+    e.preventDefault();
+    const loginId = document.getElementById("spgLoginId").value.trim().toLowerCase();
+    const pass = document.getElementById("spgLoginPass").value;
+    const cap = document.getElementById("spgCapInput2").value.trim();
+    const err = document.getElementById("spgErrLogin1");
+
+    if (cap !== _spgCaptcha) {
+        err.textContent = "Incorrect Captcha. Please enter the 5-digit number.";
+        err.style.display = "block";
+        spgGenCap();
+        return;
+    }
+
+    const db = JSON.parse(localStorage.getItem("spgAccountsDB") || "{}");
+    const account = db[loginId];
+
+    if (!account) {
+        err.textContent = "No account found with this Email/Mobile. Please create an account first.";
+        err.style.display = "block";
+        return;
+    }
+    if (account.password !== pass) {
+        err.textContent = "Incorrect Password! Please try again.";
+        err.style.display = "block";
+        return;
+    }
+
+    err.style.display = "none";
+    _spgPendingUser = account;
+    _spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
+
+    document.getElementById("spgLoginShowName").textContent = account.name;
+    document.getElementById("spgLoginShowContact").textContent = account.contact;
+    document.getElementById("spgLoginDemoOtp").textContent = _spgOtp;
+
+    document.getElementById("spgModeTabs").style.display = "none";
+    document.getElementById("spgLoginStep1").style.display = "none";
+    document.getElementById("spgLoginStep2").style.display = "block";
+};
+
+// PART 2: EXISTING ACCOUNT LOGIN - STEP 2 (OTP VERIFY)
+window.spgHandleLoginStep2 = function (e) {
+    e.preventDefault();
+    const otp = document.getElementById("spgLoginOtpInput").value.trim();
+    const err = document.getElementById("spgErrLogin2");
+
+    if (otp !== _spgOtp) {
+        err.textContent = "Invalid OTP! Please enter the 6-digit OTP shown above.";
+        err.style.display = "block";
+        return;
+    }
+
+    err.style.display = "none";
+    localStorage.setItem("spgUser", JSON.stringify(_spgPendingUser));
+    spgShowReceipt(_spgPendingUser);
+};
+
+function spgShowReceipt(user) {
+    document.getElementById("recAccId").textContent = user.accId;
+    document.getElementById("recName").textContent = user.name;
+    document.getElementById("recContact").textContent = user.contact;
+    document.getElementById("recLocation").textContent = user.city + " - " + user.zip;
+
+    document.getElementById("spgSignupStep2").style.display = "none";
+    document.getElementById("spgLoginStep2").style.display = "none";
+    document.getElementById("spgStep3").style.display = "block";
+    spgSyncHeader();
+}
+
+window.spgGoProfile = function () {
     closeSpgModal();
-    window.location.href = "booking.html";
+    window.location.href = "profile.html";
 };
 
 window.spgSyncHeader = function () {
@@ -295,3 +442,4 @@ window.spgSyncHeader = function () {
         };
     }
 };
+
