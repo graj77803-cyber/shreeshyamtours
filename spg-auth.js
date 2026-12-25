@@ -228,3 +228,41 @@ window.spgVerifyCaptcha = function (e) {
 window.spgVerifyOtp = function (e) {
     e.preventDefault();
     const otpInput = document.getElementById("spgOtpInput").value.trim();
+    const err = document.getElementById("spgErr2");
+
+    if (otpInput !== _spgOtp) {
+        err.textContent = "Invalid OTP. Please check and enter the 6-digit OTP.";
+        err.style.display = "block";
+        return;
+    }
+
+    err.style.display = "none";
+    localStorage.setItem("spgUser", JSON.stringify(_spgPendingUser));
+
+    document.getElementById("recAccId").textContent = _spgPendingUser.accId;
+    document.getElementById("recName").textContent = _spgPendingUser.name;
+    document.getElementById("recContact").textContent = _spgPendingUser.contact;
+    document.getElementById("recLocation").textContent = _spgPendingUser.city + " - " + _spgPendingUser.zip;
+    document.getElementById("recDest").textContent = _spgPendingUser.dest;
+
+    document.getElementById("spgStep2").style.display = "none";
+    document.getElementById("spgStep3").style.display = "block";
+    spgSyncHeader();
+};
+
+window.spgGoBooking = function () {
+    closeSpgModal();
+    window.location.href = "booking.html";
+};
+
+window.spgSyncHeader = function () {
+    const raw = localStorage.getItem("spgUser");
+    const btn = document.getElementById("headerAccountBtn");
+    if (raw && btn) {
+        const user = JSON.parse(raw);
+        btn.innerHTML = "&#128100; " + user.name;
+        btn.onclick = function () {
+            window.location.href = "profile.html";
+        };
+    }
+};
