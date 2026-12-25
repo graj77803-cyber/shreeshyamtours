@@ -1,55 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyPort Global – My Account</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #f1f5f9; color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+    .account-card { background: #ffffff; width: 100%; max-width: 460px; border-radius: 18px; padding: 32px; box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08); }
+    .account-title { margin: 0 0 12px; font-size: 1.35rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+    .acc-id-row { font-size: 0.92rem; color: #334155; margin-bottom: 18px; font-weight: 600; }
+    .acc-id-row span { color: #1d4ed8; font-weight: 800; letter-spacing: 0.5px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; margin-top: 14px; }
+    input { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 0.95rem; box-sizing: border-box; color: #0f172a; background: #f8fafc; }
+    input:focus { outline: none; border-color: #1d4ed8; background: #ffffff; }
+    .btn-row { display: flex; gap: 12px; margin-top: 24px; align-items: center; }
+    .btn-dark { background: #0f172a; color: #ffffff; border: none; padding: 11px 18px; border-radius: 9px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-home { margin-left: auto; text-decoration: none; color: #475569; font-size: 0.88rem; font-weight: 700; }
+  </style>
+</head>
+<body>
 
-<section class="spg-profile">
-  <h2>👤 SkyPort Global – My Account</h2>
+  <div class="account-card">
+    <h2 class="account-title">👤 SkyPort Global – My Account</h2>
+    <div class="acc-id-row">Account ID: <span id="accIdDisplay">Loading...</span></div>
 
-  <p>Account ID:
-    <strong id="profileAccountId"></strong>
-  </p>
+    <form id="profileForm" onsubmit="saveMyProfile(event)">
+      <label>Full Name</label>
+      <input type="text" id="profName" placeholder="Enter your full name" required>
 
-  <form onsubmit="spgUpdateProfile(event)">
-    <label>Full Name</label>
-    <input id="editName" type="text" required>
+      <label>Email / Mobile</label>
+      <input type="text" id="profContact" placeholder="Enter email or mobile" required>
 
-    <label>Email / Mobile</label>
-    <input id="editContact" type="text" required>
+      <label>City</label>
+      <input type="text" id="profCity" placeholder="Enter your city" required>
 
-    <label>City</label>
-    <input id="editCity" type="text" required>
+      <label>PIN Code</label>
+      <input type="text" id="profZip" placeholder="Enter PIN code" maxlength="6" required>
 
-    <label>PIN Code</label>
-    <input id="editZip" type="text" maxlength="6" required>
+      <div class="btn-row">
+        <button type="submit" class="btn-dark">Save Profile Changes</button>
+        <button type="button" onclick="sstLogout()" class="btn-dark" style="background:#dc2626;">Logout</button>
+        <a href="index.html" class="btn-home">← Home</a>
+      </div>
+    </form>
+  </div>
 
-    <button type="submit">Save Profile Changes</button>
-    <button type="button" onclick="spgLogout()">Logout</button>
-  </form>
-</section>
+  <script src="spg-auth.js?v=15"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var raw = localStorage.getItem("sst_global_user");
+      if (!raw) {
+        alert("Please Sign In first!");
+        window.location.href = "index.html";
+        return;
+      }
+      var u = JSON.parse(raw);
+      document.getElementById("accIdDisplay").textContent = u.code || "SST-901465";
+      document.getElementById("profName").value = u.name || "";
+      document.getElementById("profContact").value = u.contact || "";
+      document.getElementById("profCity").value = u.city || "";
+      document.getElementById("profZip").value = u.zip || "";
+    });
 
-<style>
-.spg-profile {
-  max-width: 550px;
-  margin: 40px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(0,0,0,.10);
-}
-.spg-profile input {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0 18px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  box-sizing: border-box;
-}
-.spg-profile button {
-  padding: 12px 18px;
-  margin: 5px;
-  border: none;
-  border-radius: 8px;
-  background: #10233f;
-  color: white;
-  cursor: pointer;
-  font-weight: 700;
-}
-</style>
+    function saveMyProfile(e) {
+      e.preventDefault();
+      var raw = localStorage.getItem("sst_global_user");
+      var u = raw ? JSON.parse(raw) : { code: "SST-" + Math.floor(100000 + Math.random() * 900000) };
+      u.name = document.getElementById("profName").value.trim();
+      u.contact = document.getElementById("profContact").value.trim();
+      u.city = document.getElementById("profCity").value.trim();
+      u.zip = document.getElementById("profZip").value.trim();
+      localStorage.setItem("sst_global_user", JSON.stringify(u));
+      localStorage.setItem("sst_saved_account", JSON.stringify(u));
+      alert("✅ Profile Changes Saved Successfully!");
+    }
+  </script>
+</body>
+</html>
