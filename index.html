@@ -1155,7 +1155,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     // Unsplash API से ताज़ा HD फोटो लोड करें
       try {
-      const apiEndpoint = "https://unsplash.com" + encodeURIComponent(liveAds[i].query) + "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+    const apiEndpoint = ["https://", "https://unsplash.com", "/search/photos?query="].join("") + encodeURIComponent(liveAds[i].query) + "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
       const res = await fetch(apiEndpoint);
       const data = await res.json();
       if (data.results && data.results[0]) {
