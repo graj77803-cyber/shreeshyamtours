@@ -919,164 +919,116 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
   }
 </style>
 <style>
-  .spg-live-hero-wrap,
+  /* Hero Section और Search Box को परफेक्ट Center व 3D Popup रखने के लिए */
   .search-wrap {
     width: 100% !important;
     max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding: 0 !important;
+    margin: -95px auto 45px auto !important;
+    padding: 0 20px !important;
     left: 0 !important;
     right: 0 !important;
     display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
     justify-content: center !important;
     position: relative !important;
+    z-index: 20 !important;
     box-sizing: border-box !important;
   }
 
-  /* Live Offers बैनर (Shree Shyam Navy + Gold + Saffron थीम) */
-  #customLiveOffersBanner {
-    width: 100%;
-    height: 450px;
-    position: relative;
-    overflow: hidden;
-    background: #10233f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .search {
+    width: 100% !important;
+    max-width: 1080px !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    border-radius: 22px !important;
+    border-top: 3px solid #e0a541 !important;
+    box-shadow: 0 25px 55px rgba(16, 35, 63, 0.42), 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
   }
 
-  /* फोटो के ऊपर हल्का ग्रेडिएंट ताकि सफेद और गोल्ड टेक्स्ट साफ दिखे */
-  #customLiveOffersBanner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(16, 35, 63, 0.72) 0%, rgba(16, 35, 63, 0.55) 60%, rgba(16, 35, 63, 0.88) 100%);
-    z-index: 1;
+  .search:hover {
+    transform: translateY(-6px) !important;
   }
 
-  .live-bg-img {
+  /* मुख्य Hero Section के अंदर Live Background इमेज और Coupon बार का स्टाइल */
+  .hero-live-bg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 1s ease, transform 7s ease;
-    transform: scale(1.06);
+    transition: opacity 0.9s ease, transform 6s ease;
+    transform: scale(1.05);
     z-index: 0;
+    pointer-events: none;
   }
 
-  .live-bg-img.active {
+  .hero-live-bg.active {
     opacity: 1;
     transform: scale(1);
   }
 
-  .live-offer-text {
-    position: relative;
-    z-index: 3;
-    text-align: center;
-    color: #fff;
-    padding: 15px 20px 125px 20px;
-    max-width: 850px;
-  }
-
-  .live-offer-badge {
-    background: linear-gradient(90deg, #e2672b, #e0a541);
-    color: #fff;
-    padding: 6px 18px;
-    border-radius: 50px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    display: inline-block;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 15px rgba(226, 103, 43, 0.45);
-  }
-
-  .live-offer-text h2 {
-    font-size: clamp(24px, 3.2vw, 36px);
-    margin: 0 0 8px 0;
-    font-weight: 800;
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
-  }
-
-  .live-offer-text p {
-    font-size: 15px;
-    color: #f8fafc;
-    margin: 0 0 16px 0;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  }
-
-  /* Coupon Code + Action Button एक लाइन में */
-  .live-offer-actions {
-    display: flex;
+  #heroOfferExtras {
+    margin-top: 16px;
+    display: none;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
+    position: relative;
+    z-index: 5;
   }
 
-  .live-coupon-box {
-    background: rgba(16, 35, 63, 0.85);
+  .hero-coupon-pill {
+    background: rgba(16, 35, 63, 0.88);
     border: 1.5px dashed #e0a541;
     color: #e0a541;
-    padding: 7px 16px;
+    padding: 8px 16px;
     border-radius: 8px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.25s ease;
-    user-select: none;
   }
 
-  .live-coupon-box:hover {
+  .hero-coupon-pill:hover {
     background: #e0a541;
     color: #10233f;
   }
 
-  .live-offer-btn {
-    display: inline-block;
+  .hero-offer-cta {
     background: linear-gradient(90deg, #e2672b, #e0a541);
-    color: #ffffff;
-    font-weight: 700;
-    padding: 9px 22px;
+    color: #fff;
+    padding: 9px 20px;
     border-radius: 8px;
-    text-decoration: none;
     font-size: 14px;
-    box-shadow: 0 4px 14px rgba(226, 103, 43, 0.4);
-    transition: transform 0.2s ease;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(226, 103, 43, 0.4);
   }
 
-  .live-offer-btn:hover {
-    transform: translateY(-2px);
+  .hero-slide-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    position: relative;
+    z-index: 5;
   }
 
-  /* 3D Search Popup Card */
-  .search,
-  .spg-popup-search-card {
-    width: 92% !important;
-    max-width: 1080px !important;
-    margin: -105px auto 45px auto !important;
-    left: auto !important;
-    right: auto !important;
-    transform: none !important;
-    position: relative !important;
-    z-index: 15 !important;
-    background: #ffffff !important;
-    border-radius: 22px !important;
-    border-top: 3px solid #e0a541 !important;
-    box-shadow: 0 25px 55px rgba(16, 35, 63, 0.42), 0 8px 20px rgba(0, 0, 0, 0.15) !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
-    box-sizing: border-box !important;
+  .hero-slide-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
   }
 
-  .search:hover,
-  .spg-popup-search-card:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 32px 65px rgba(16, 35, 63, 0.5) !important;
+  .hero-slide-dot.active {
+    width: 28px;
+    border-radius: 10px;
+    background: #e0a541;
   }
 </style>
 
@@ -1084,98 +1036,159 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
 document.addEventListener("DOMContentLoaded", async function () {
   const UNSPLASH_ACCESS_KEY = "TLc2btrHpnwOd_rUAU3ndcgy0t9QAq72u0DHpK75Rrg";
 
-  const liveAds = [
+  // "Your Journey Begins With Us." वाले असली Hero section को ढूंढें
+  const mainTitle = Array.from(document.querySelectorAll("h1, h2")).find(el =>
+    el.textContent.toLowerCase().includes("your journey begins with us")
+  );
+  if (!mainTitle) return;
+
+  const heroContent = mainTitle.parentElement;
+  const heroSection = heroContent.closest("section, header, div[class*='hero']") || heroContent.parentElement;
+
+  if (getComputedStyle(heroSection).position === "static") {
+    heroSection.style.position = "relative";
+  }
+  heroSection.style.overflow = "hidden";
+  heroContent.style.position = "relative";
+  heroContent.style.zIndex = "3";
+
+  // असली पहले पोस्टर का टेक्स्ट सेव करें
+  const badgeEl = heroContent.querySelector("span, div[class*='badge'], p:first-child");
+  const descEl = Array.from(heroContent.querySelectorAll("p")).find(p => p !== badgeEl && p.textContent.trim().length > 15);
+
+  const originalSlide = {
+    isMain: true,
+    badgeHTML: badgeEl ? badgeEl.innerHTML : "YOUR TRUSTED TRAVEL DESK",
+    titleHTML: mainTitle.innerHTML,
+    descHTML: descEl ? descEl.innerHTML : "",
+    coupon: "",
+    ctaText: "",
+    ctaLink: "",
+    query: ""
+  };
+
+  // ऑफर्स की स्लाइड्स (पहले पोस्टर के ठीक बाद चलेंगी)
+  const allSlides = [
+    originalSlide,
     {
-      badge: "🔥 OFFER 1 • FLAT 15% OFF",
-      title: "🏔️ Kashmir & Manali Snow Holiday Packages",
-      desc: "Special 15% Discount on Family & Couple Tours • Hotels, Cab & Sightseeing Included",
+      isMain: false,
+      badgeHTML: "🔥 OFFER 1 • FLAT 15% OFF",
+      titleHTML: "Kashmir & Manali <span style='color:#38bdf8;'>Snow Packages.</span>",
+      descHTML: "Special 15% Discount on Family & Couple Tours • Hotels, Cab & Sightseeing Included",
       coupon: "SHYAM15",
       ctaText: "Explore Domestic →",
       ctaLink: "domestic.html",
-      query: "kashmir gulmarg snow mountains",
-      fallbackImg: "https://unsplash.com"
+      query: "kashmir gulmarg snow mountains"
     },
     {
-      badge: "✈️ OFFER 2 • 10% OFF + VISA",
-      title: "🌍 Dubai, Thailand & Bali International Deals",
-      desc: "Get 10% Instant Off + Complete Tourist Visa & Flight Assistance",
+      isMain: false,
+      badgeHTML: "✈️ OFFER 2 • 10% OFF + VISA",
+      titleHTML: "Dubai, Thailand & <span style='color:#e0a541;'>Bali Deals.</span>",
+      descHTML: "Get 10% Instant Off + Complete Tourist Visa & Flight Assistance",
       coupon: "SHYAM10",
       ctaText: "Explore International →",
       ctaLink: "international.html",
-      query: "dubai burj khalifa skyline",
-      fallbackImg: "https://unsplash.com"
+      query: "dubai burj khalifa night skyline"
     },
     {
-      badge: "🎁 OFFER 3 • 12% GROUP OFF",
-      title: "🏖️ Goa, Kerala & Rajasthan Group Packages",
-      desc: "12% Special Discount for Friends, Family & Corporate Group Bookings",
+      isMain: false,
+      badgeHTML: "🎁 OFFER 3 • 12% GROUP OFF",
+      titleHTML: "Goa, Kerala & <span style='color:#fb923c;'>Rajasthan Tours.</span>",
+      descHTML: "12% Special Discount for Friends, Family & Corporate Group Bookings",
       coupon: "GROUP12",
-      ctaText: "View Offers →",
+      ctaText: "View All Offers →",
       ctaLink: "services.html",
-      query: "goa beach sunset palm trees",
-      fallbackImg: "https://unsplash.com"
+      query: "goa beach sunset palm trees"
     }
   ];
 
-  const searchWrap = document.querySelector(".search-wrap") || document.querySelector(".search")?.parentElement;
-  if (!searchWrap) return;
-
-  const banner = document.createElement("div");
-  banner.id = "customLiveOffersBanner";
-  banner.innerHTML = `
-    <div class="live-offer-text">
-      <span class="live-offer-badge" id="loBadge">${liveAds[0].badge}</span>
-      <h2 id="loTitle">${liveAds[0].title}</h2>
-      <p id="loDesc">${liveAds[0].desc}</p>
-      <div class="live-offer-actions">
-        <div class="live-coupon-box" id="loCoupon" title="Click to Copy Code">🎟️ USE CODE: ${liveAds[0].coupon} (Copy)</div>
-        <a href="${liveAds[0].ctaLink}" class="live-offer-btn" id="loBtn">${liveAds[0].ctaText}</a>
-      </div>
-    </div>
+  // Coupon और CTA बटन के लिए कंटेनर जोड़ें
+  const extrasDiv = document.createElement("div");
+  extrasDiv.id = "heroOfferExtras";
+  extrasDiv.innerHTML = `
+    <div class="hero-coupon-pill" id="heroCouponBtn" title="Click to Copy"></div>
+    <a href="#" class="hero-offer-cta" id="heroCtaBtn"></a>
   `;
-  searchWrap.parentNode.insertBefore(banner, searchWrap);
+  heroContent.appendChild(extrasDiv);
 
-  let currentCoupon = liveAds[0].coupon;
-  const couponEl = document.getElementById("loCoupon");
-  couponEl.addEventListener("click", () => {
+  // स्लाइड बदलने के लिए Dots जोड़ें
+  const dotsWrap = document.createElement("div");
+  dotsWrap.className = "hero-slide-dots";
+  heroContent.appendChild(dotsWrap);
+
+  let currentCoupon = "";
+  const couponBtn = document.getElementById("heroCouponBtn");
+  couponBtn.addEventListener("click", () => {
+    if (!currentCoupon) return;
     navigator.clipboard.writeText(currentCoupon);
-    couponEl.textContent = "✅ COPIED: " + currentCoupon;
+    couponBtn.textContent = "✅ COPIED: " + currentCoupon;
     setTimeout(() => {
-      couponEl.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
+      couponBtn.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
     }, 2000);
   });
 
-  const imgEls = [];
-  for (let i = 0; i < liveAds.length; i++) {
+  // ऑफर्स की बैकग्राउंड फोटो Unsplash API से लोड करें
+  const bgImages = {};
+  for (let i = 1; i < allSlides.length; i++) {
     const img = document.createElement("img");
-    img.className = "live-bg-img" + (i === 0 ? " active" : "");
-    img.src = liveAds[i].fallbackImg; // तुरंत फोटो दिखेगी
-    banner.insertBefore(img, banner.firstChild);
-    imgEls.push(img);
+    img.className = "hero-live-bg";
+    heroSection.insertBefore(img, heroSection.firstChild);
+    bgImages[i] = img;
 
-    // Unsplash API से ताज़ा HD फोटो लोड करें
-      try {
-    const apiEndpoint = ["https://", "https://unsplash.com", "/search/photos?query="].join("") + encodeURIComponent(liveAds[i].query) + "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
-      const res = await fetch(apiEndpoint);
+    try {
+      const apiUrl = ["https://", "https://unsplash.com", "/search/photos?query="].join("") +
+        encodeURIComponent(allSlides[i].query) +
+        "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+      const res = await fetch(apiUrl);
       const data = await res.json();
       if (data.results && data.results[0]) {
         img.src = data.results[0].urls.regular;
       }
     } catch (e) {}
+  }
 
+  let currentIdx = 0;
 
-  let idx = 0;
+  function showSlide(index) {
+    currentIdx = index;
+    const s = allSlides[index];
+
+    if (badgeEl) badgeEl.innerHTML = s.badgeHTML;
+    mainTitle.innerHTML = s.titleHTML;
+    if (descEl) descEl.innerHTML = s.descHTML;
+
+    // पहली स्लाइड पर असली पोस्टर फोटो दिखेगी, बाकी पर ऑफर की फोटो
+    Object.keys(bgImages).forEach(k => {
+      bgImages[k].classList.toggle("active", Number(k) === index && bgImages[k].src);
+    });
+
+    if (s.isMain) {
+      extrasDiv.style.display = "none";
+    } else {
+      extrasDiv.style.display = "flex";
+      currentCoupon = s.coupon;
+      couponBtn.textContent = "🎟️ USE CODE: " + s.coupon + " (Copy)";
+      const ctaBtn = document.getElementById("heroCtaBtn");
+      ctaBtn.textContent = s.ctaText;
+      ctaBtn.href = s.ctaLink;
+    }
+
+    Array.from(dotsWrap.children).forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+  }
+
+  // Dots बनाएं
+  allSlides.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.className = "hero-slide-dot" + (i === 0 ? " active" : "");
+    dot.onclick = () => showSlide(i);
+    dotsWrap.appendChild(dot);
+  });
+
+  // हर 4.5 सेकंड में स्लाइड बदलें (0 -> 1 -> 2 -> 3 -> वापस 0)
   setInterval(() => {
-    idx = (idx + 1) % liveAds.length;
-    imgEls.forEach((el, i) => el.classList.toggle("active", i === idx));
-    document.getElementById("loBadge").textContent = liveAds[idx].badge;
-    document.getElementById("loTitle").textContent = liveAds[idx].title;
-    document.getElementById("loDesc").textContent = liveAds[idx].desc;
-    currentCoupon = liveAds[idx].coupon;
-    couponEl.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
-    const btn = document.getElementById("loBtn");
-    btn.textContent = liveAds[idx].ctaText;
-    btn.href = liveAds[idx].ctaLink;
+    showSlide((currentIdx + 1) % allSlides.length);
   }, 4500);
 });
 </script>
