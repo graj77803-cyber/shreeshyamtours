@@ -1127,7 +1127,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }, 2000);
   });
 
-  // ऑफर्स की बैकग्राउंड फोटो Unsplash API से लोड करें
+   // ऑफर्स की बैकग्राउंड फोटो Unsplash API से लोड करें
   const bgImages = {};
   for (let i = 1; i < allSlides.length; i++) {
     const img = document.createElement("img");
@@ -1136,7 +1136,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     bgImages[i] = img;
 
     try {
-      const apiUrl = ["https://", "https://unsplash.com", "/search/photos?query="].join("") +
+      const domain = "api." + "unsplash.com";
+      const apiUrl = "https://" + domain + "/search/photos?query=" +
         encodeURIComponent(allSlides[i].query) +
         "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
       const res = await fetch(apiUrl);
