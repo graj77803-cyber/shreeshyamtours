@@ -1089,6 +1089,164 @@ document.addEventListener("DOMContentLoaded", async function () {
   }, 4500);
 });
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", async function () {
+  const UNSPLASH_ACCESS_KEY = "TLc2btrHpnwOd_rUAU3ndcgy0t9QAq72u0DHpK75Rrg";
+
+  // 1. सीधे .hero या पहले मुख्य बैनर सेक्शन को पकड़ें
+  const heroBox = document.querySelector(".hero, section.hero, .banner, header + section, header + div");
+  if (!heroBox) return;
+
+  const mainTitle = heroBox.querySelector("h1, h2");
+  if (!mainTitle) return;
+
+  const heroContent = mainTitle.parentElement;
+  heroBox.style.position = "relative";
+  heroBox.style.overflow = "hidden";
+  heroContent.style.position = "relative";
+  heroContent.style.zIndex = "5";
+
+  const badgeEl = heroContent.querySelector(".badge, .tag, span, p:first-child");
+  const descEl = Array.from(heroContent.querySelectorAll("p")).find(function (p) {
+    return p !== badgeEl && p.textContent.trim().length > 10;
+  });
+
+  const allSlides = [
+    {
+      isMain: true,
+      badgeHTML: badgeEl ? badgeEl.innerHTML : "YOUR TRUSTED TRAVEL DESK",
+      titleHTML: mainTitle.innerHTML,
+      descHTML: descEl ? descEl.innerHTML : "",
+      coupon: "",
+      ctaText: "",
+      ctaLink: "",
+      query: ""
+    },
+    {
+      isMain: false,
+      badgeHTML: "🔥 OFFER 1 • FLAT 15% OFF",
+      titleHTML: "Kashmir & Manali <span style='color:#38bdf8;'>Snow Packages.</span>",
+      descHTML: "Special 15% Discount on Family & Couple Tours • Hotels, Cab & Sightseeing Included",
+      coupon: "SHYAM15",
+      ctaText: "Explore Domestic →",
+      ctaLink: "domestic.html",
+      query: "kashmir gulmarg snow mountains"
+    },
+    {
+      isMain: false,
+      badgeHTML: "✈️ OFFER 2 • 10% OFF + VISA",
+      titleHTML: "Dubai, Thailand & <span style='color:#e0a541;'>Bali Deals.</span>",
+      descHTML: "Get 10% Instant Off + Complete Tourist Visa & Flight Assistance",
+      coupon: "SHYAM10",
+      ctaText: "Explore International →",
+      ctaLink: "international.html",
+      query: "dubai burj khalifa night"
+    },
+    {
+      isMain: false,
+      badgeHTML: "🎁 OFFER 3 • 12% GROUP OFF",
+      titleHTML: "Goa, Kerala & <span style='color:#fb923c;'>Rajasthan Tours.</span>",
+      descHTML: "12% Special Discount for Friends, Family & Corporate Group Bookings",
+      coupon: "GROUP12",
+      ctaText: "View All Offers →",
+      ctaLink: "services.html",
+      query: "goa beach sunset palm trees"
+    }
+  ];
+
+  // 2. हर ऑफर के लिए बैकग्राउंड इमेज लेयर बनाएं (Unsplash API से लोड होगी)
+  const overlayLayers = {};
+  for (let i = 1; i < allSlides.length; i++) {
+    const layer = document.createElement("div");
+    layer.style.cssText =
+      "position:absolute;inset:0;background-size:cover;background-position:center;" +
+      "opacity:0;transition:opacity 0.9s ease;z-index:2;pointer-events:none;";
+    heroBox.insertBefore(layer, heroBox.firstChild);
+    overlayLayers[i] = layer;
+
+    try {
+      const apiUrl = ["https://", "https://unsplash.com", "/search/photos?query="].join("") +
+        encodeURIComponent(allSlides[i].query) +
+        "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+      const res = await fetch(apiUrl);
+      const data = await res.json();
+      if (data.results && data.results[0]) {
+        layer.style.backgroundImage =
+          "linear-gradient(rgba(16,35,63,0.55), rgba(16,35,63,0.75)), url('" + data.results[0].urls.regular + "')";
+      }
+    } catch (e) {}
+  }
+
+  // 3. Coupon Code और Action Button जोड़ें
+  const extrasDiv = document.createElement("div");
+  extrasDiv.id = "heroOfferExtras";
+  extrasDiv.innerHTML =
+    '<div class="hero-coupon-pill" id="heroCouponBtn" title="Click to Copy"></div>' +
+    '<a href="#" class="hero-offer-cta" id="heroCtaBtn"></a>';
+  heroContent.appendChild(extrasDiv);
+
+  // 4. स्लाइड बदलने के लिए Dots जोड़ें
+  const dotsWrap = document.createElement("div");
+  dotsWrap.className = "hero-slide-dots";
+  heroContent.appendChild(dotsWrap);
+
+  let currentCoupon = "";
+  const couponBtn = document.getElementById("heroCouponBtn");
+  couponBtn.addEventListener("click", function () {
+    if (!currentCoupon) return;
+    navigator.clipboard.writeText(currentCoupon);
+    couponBtn.textContent = "✅ COPIED: " + currentCoupon;
+    setTimeout(function () {
+      couponBtn.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
+    }, 2000);
+  });
+
+  let currentIdx = 0;
+
+  function showSlide(index) {
+    currentIdx = index;
+    const s = allSlides[index];
+
+    if (badgeEl) badgeEl.innerHTML = s.badgeHTML;
+    mainTitle.innerHTML = s.titleHTML;
+    if (descEl) descEl.innerHTML = s.descHTML;
+
+    Object.keys(overlayLayers).forEach(function (k) {
+      overlayLayers[k].style.opacity = Number(k) === index ? "1" : "0";
+    });
+
+    if (s.isMain) {
+      extrasDiv.style.display = "none";
+    } else {
+      extrasDiv.style.display = "flex";
+      currentCoupon = s.coupon;
+      couponBtn.textContent = "🎟️ USE CODE: " + s.coupon + " (Copy)";
+      const ctaBtn = document.getElementById("heroCtaBtn");
+      ctaBtn.textContent = s.ctaText;
+      ctaBtn.href = s.ctaLink;
+    }
+
+    Array.from(dotsWrap.children).forEach(function (dot, i) {
+      dot.classList.toggle("active", i === index);
+    });
+  }
+
+  allSlides.forEach(function (_, i) {
+    const dot = document.createElement("button");
+    dot.className = "hero-slide-dot" + (i === 0 ? " active" : "");
+    dot.onclick = function () {
+      showSlide(i);
+    };
+    dotsWrap.appendChild(dot);
+  });
+
+  // हर 4.5 सेकंड में स्लाइड बदलें
+  setInterval(function () {
+    showSlide((currentIdx + 1) % allSlides.length);
+  }, 4500);
+});
+</script>
+
 <script src="spg-auth.js"></script>
 </body>
 </html>
