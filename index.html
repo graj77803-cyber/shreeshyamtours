@@ -1164,18 +1164,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     heroBox.insertBefore(layer, heroBox.firstChild);
     overlayLayers[i] = layer;
 
-    try {
-      const apiUrl = ["https://", "https://unsplash.com", "/search/photos?query="].join("") +
+     try {
+      const apiUrl = "https://unsplash.com" +
         encodeURIComponent(allSlides[i].query) +
         "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
       const res = await fetch(apiUrl);
       const data = await res.json();
       if (data.results && data.results[0]) {
         layer.style.backgroundImage =
-          "linear-gradient(rgba(16,35,63,0.55), rgba(16,35,63,0.75)), url('" + data.results[0].urls.regular + "')";
+          "linear-gradient(rgba(16,35,63,0.52), rgba(16,35,63,0.75)), url('" + data.results[0].urls.regular + "')";
       }
     } catch (e) {}
-  }
+
 
   // 3. Coupon Code और Action Button जोड़ें
   const extrasDiv = document.createElement("div");
