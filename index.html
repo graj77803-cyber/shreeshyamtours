@@ -1127,23 +1127,30 @@ document.addEventListener("DOMContentLoaded", async function () {
     }, 2000);
   });
 
-   // ऑफर्स की बैकग्राउंड फोटो Unsplash API से लोड करें
-  const bgImages = {};
-  for (let i = 1; i < allSlides.length; i++) {
-    const img = document.createElement("img");
-    img.className = "hero-live-bg";
-    heroSection.insertBefore(img, heroSection.firstChild);
-    bgImages[i] = img;
+  // असली Hero Section और उसका मूल बैकग्राउंड सेव करें
+  const realHero = document.querySelector(".hero, section.hero, header + section, .banner") || heroSection;
+  const originalBg = getComputedStyle(realHero).backgroundImage;
+  realHero.style.backgroundSize = "cover";
+  realHero.style.backgroundPosition = "center";
+  realHero.style.transition = "background-image 0.8s ease-in-out";
 
+  const slideBgs = {
+    0: originalBg,
+    1: "linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('https://unsplash.com')",
+    2: "linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('https://unsplash.com')",
+    3: "linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('https://unsplash.com')"
+  };
+
+  // Unsplash API से ताज़ा HD फोटो लाकर अपडेट करें
+  for (let i = 1; i < allSlides.length; i++) {
     try {
-      const domain = "api." + "unsplash.com";
-      const apiUrl = "https://" + domain + "/search/photos?query=" +
+      const apiUrl = ["https://", "https://unsplash.com", "/search/photos?query="].join("") +
         encodeURIComponent(allSlides[i].query) +
         "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
       const res = await fetch(apiUrl);
       const data = await res.json();
       if (data.results && data.results[0]) {
-        img.src = data.results[0].urls.regular;
+        slideBgs[i] = `linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('${data.results[0].urls.regular}')`;
       }
     } catch (e) {}
   }
@@ -1158,10 +1165,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     mainTitle.innerHTML = s.titleHTML;
     if (descEl) descEl.innerHTML = s.descHTML;
 
-    // पहली स्लाइड पर असली पोस्टर फोटो दिखेगी, बाकी पर ऑफर की फोटो
-    Object.keys(bgImages).forEach(k => {
-      bgImages[k].classList.toggle("active", Number(k) === index && bgImages[k].src);
-    });
+    if (slideBgs[index] && slideBgs[index] !== "none") {
+      realHero.style.backgroundImage = slideBgs[index];
+    }
 
     if (s.isMain) {
       extrasDiv.style.display = "none";
