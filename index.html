@@ -918,158 +918,47 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
     }
   }
 </style>
-<style>
-  /* Hero Section और Search Box को परफेक्ट Center व 3D Popup रखने के लिए */
-  .search-wrap {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: -95px auto 45px auto !important;
-    padding: 0 20px !important;
-    left: 0 !important;
-    right: 0 !important;
-    display: flex !important;
-    justify-content: center !important;
-    position: relative !important;
-    z-index: 20 !important;
-    box-sizing: border-box !important;
-  }
-
-  .search {
-    width: 100% !important;
-    max-width: 1080px !important;
-    margin: 0 auto !important;
-    background: #ffffff !important;
-    border-radius: 22px !important;
-    border-top: 3px solid #e0a541 !important;
-    box-shadow: 0 25px 55px rgba(16, 35, 63, 0.42), 0 8px 20px rgba(0, 0, 0, 0.15) !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
-  }
-
-  .search:hover {
-    transform: translateY(-6px) !important;
-  }
-
-  /* मुख्य Hero Section के अंदर Live Background इमेज और Coupon बार का स्टाइल */
-  .hero-live-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 0.9s ease, transform 6s ease;
-    transform: scale(1.05);
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .hero-live-bg.active {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  #heroOfferExtras {
-    margin-top: 16px;
-    display: none;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    position: relative;
-    z-index: 5;
-  }
-
-  .hero-coupon-pill {
-    background: rgba(16, 35, 63, 0.88);
-    border: 1.5px dashed #e0a541;
-    color: #e0a541;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-
-  .hero-coupon-pill:hover {
-    background: #e0a541;
-    color: #10233f;
-  }
-
-  .hero-offer-cta {
-    background: linear-gradient(90deg, #e2672b, #e0a541);
-    color: #fff;
-    padding: 9px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 15px rgba(226, 103, 43, 0.4);
-  }
-
-  .hero-slide-dots {
-    display: flex;
-    gap: 8px;
-    margin-top: 18px;
-    position: relative;
-    z-index: 5;
-  }
-
-  .hero-slide-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.45);
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.3s ease;
-  }
-
-  .hero-slide-dot.active {
-    width: 28px;
-    border-radius: 10px;
-    background: #e0a541;
-  }
-</style>
-
 <script>
 document.addEventListener("DOMContentLoaded", async function () {
   const UNSPLASH_ACCESS_KEY = "TLc2btrHpnwOd_rUAU3ndcgy0t9QAq72u0DHpK75Rrg";
 
-  // "Your Journey Begins With Us." वाले असली Hero section को ढूंढें
-  const mainTitle = Array.from(document.querySelectorAll("h1, h2")).find(el =>
-    el.textContent.toLowerCase().includes("your journey begins with us")
-  );
+  // 1. "Your Journey Begins With Us." वाले असली पोस्टर को ढूंढें
+  const mainTitle = Array.from(document.querySelectorAll("h1, h2")).find(function (el) {
+    return el.textContent.toLowerCase().includes("your journey begins with us");
+  });
   if (!mainTitle) return;
 
   const heroContent = mainTitle.parentElement;
-  const heroSection = heroContent.closest("section, header, div[class*='hero']") || heroContent.parentElement;
-
-  if (getComputedStyle(heroSection).position === "static") {
-    heroSection.style.position = "relative";
+  let heroBox = heroContent;
+  while (heroBox.parentElement && heroBox.parentElement.tagName !== "BODY") {
+    const bg = getComputedStyle(heroBox).backgroundImage;
+    if (bg && bg !== "none" && bg.includes("url")) break;
+    heroBox = heroBox.parentElement;
   }
-  heroSection.style.overflow = "hidden";
+
+  heroBox.style.position = "relative";
+  heroBox.style.overflow = "hidden";
   heroContent.style.position = "relative";
-  heroContent.style.zIndex = "3";
+  heroContent.style.zIndex = "5";
 
-  // असली पहले पोस्टर का टेक्स्ट सेव करें
-  const badgeEl = heroContent.querySelector("span, div[class*='badge'], p:first-child");
-  const descEl = Array.from(heroContent.querySelectorAll("p")).find(p => p !== badgeEl && p.textContent.trim().length > 15);
+  const badgeEl = heroContent.querySelector("span, div, p");
+  const allPs = Array.from(heroContent.querySelectorAll("p"));
+  const descEl = allPs.find(function (p) {
+    return p !== badgeEl && p.textContent.trim().length > 15;
+  });
 
-  const originalSlide = {
-    isMain: true,
-    badgeHTML: badgeEl ? badgeEl.innerHTML : "YOUR TRUSTED TRAVEL DESK",
-    titleHTML: mainTitle.innerHTML,
-    descHTML: descEl ? descEl.innerHTML : "",
-    coupon: "",
-    ctaText: "",
-    ctaLink: "",
-    query: ""
-  };
-
-  // ऑफर्स की स्लाइड्स (पहले पोस्टर के ठीक बाद चलेंगी)
   const allSlides = [
-    originalSlide,
+    {
+      isMain: true,
+      badgeHTML: badgeEl ? badgeEl.innerHTML : "YOUR TRUSTED TRAVEL DESK",
+      titleHTML: mainTitle.innerHTML,
+      descHTML: descEl ? descEl.innerHTML : "",
+      coupon: "",
+      ctaText: "",
+      ctaLink: "",
+      query: "",
+      photoUrl: ""
+    },
     {
       isMain: false,
       badgeHTML: "🔥 OFFER 1 • FLAT 15% OFF",
@@ -1078,7 +967,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       coupon: "SHYAM15",
       ctaText: "Explore Domestic →",
       ctaLink: "domestic.html",
-      query: "kashmir gulmarg snow mountains"
+      query: "kashmir snow mountains",
+      photoUrl: "https://unsplash.com"
     },
     {
       isMain: false,
@@ -1088,7 +978,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       coupon: "SHYAM10",
       ctaText: "Explore International →",
       ctaLink: "international.html",
-      query: "dubai burj khalifa night skyline"
+      query: "dubai burj khalifa night",
+      photoUrl: "https://unsplash.com"
     },
     {
       isMain: false,
@@ -1098,62 +989,60 @@ document.addEventListener("DOMContentLoaded", async function () {
       coupon: "GROUP12",
       ctaText: "View All Offers →",
       ctaLink: "services.html",
-      query: "goa beach sunset palm trees"
+      query: "goa beach sunset palm trees",
+      photoUrl: "https://unsplash.com"
     }
   ];
 
-  // Coupon और CTA बटन के लिए कंटेनर जोड़ें
+  // 2. हर ऑफर के लिए ओवरले इमेज लेयर बनाएं
+  const overlayLayers = {};
+  for (let i = 1; i < allSlides.length; i++) {
+    const layer = document.createElement("div");
+    layer.style.cssText =
+      "position:absolute;inset:0;background-size:cover;background-position:center;" +
+      "opacity:0;transition:opacity 0.9s ease;z-index:2;pointer-events:none;";
+    layer.style.backgroundImage =
+      "linear-gradient(rgba(16,35,63,0.58), rgba(16,35,63,0.75)), url('" + allSlides[i].photoUrl + "')";
+    heroBox.insertBefore(layer, heroBox.firstChild);
+    overlayLayers[i] = layer;
+
+    // Unsplash API से ताज़ा HD फोटो लाकर अपडेट करें
+    try {
+      const apiUrl = "https://unsplash.com" +
+        encodeURIComponent(allSlides[i].query) +
+        "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+      const res = await fetch(apiUrl);
+      const data = await res.json();
+      if (data.results && data.results[0]) {
+        layer.style.backgroundImage =
+          "linear-gradient(rgba(16,35,63,0.58), rgba(16,35,63,0.75)), url('" + data.results[0].urls.regular + "')";
+      }
+    } catch (e) {}
+  }
+
+  // 3. Coupon Code और Action Button जोड़ें
   const extrasDiv = document.createElement("div");
   extrasDiv.id = "heroOfferExtras";
-  extrasDiv.innerHTML = `
-    <div class="hero-coupon-pill" id="heroCouponBtn" title="Click to Copy"></div>
-    <a href="#" class="hero-offer-cta" id="heroCtaBtn"></a>
-  `;
+  extrasDiv.innerHTML =
+    '<div class="hero-coupon-pill" id="heroCouponBtn" title="Click to Copy"></div>' +
+    '<a href="#" class="hero-offer-cta" id="heroCtaBtn"></a>';
   heroContent.appendChild(extrasDiv);
 
-  // स्लाइड बदलने के लिए Dots जोड़ें
+  // 4. स्लाइड बदलने के लिए Dots जोड़ें
   const dotsWrap = document.createElement("div");
   dotsWrap.className = "hero-slide-dots";
   heroContent.appendChild(dotsWrap);
 
   let currentCoupon = "";
   const couponBtn = document.getElementById("heroCouponBtn");
-  couponBtn.addEventListener("click", () => {
+  couponBtn.addEventListener("click", function () {
     if (!currentCoupon) return;
     navigator.clipboard.writeText(currentCoupon);
     couponBtn.textContent = "✅ COPIED: " + currentCoupon;
-    setTimeout(() => {
+    setTimeout(function () {
       couponBtn.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
     }, 2000);
   });
-
-  // असली Hero Section और उसका मूल बैकग्राउंड सेव करें
-  const realHero = document.querySelector(".hero, section.hero, header + section, .banner") || heroSection;
-  const originalBg = getComputedStyle(realHero).backgroundImage;
-  realHero.style.backgroundSize = "cover";
-  realHero.style.backgroundPosition = "center";
-  realHero.style.transition = "background-image 0.8s ease-in-out";
-
-  const slideBgs = {
-    0: originalBg,
-    1: "linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('https://unsplash.com')",
-    2: "linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('https://unsplash.com')",
-    3: "linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('https://unsplash.com')"
-  };
-
-  // Unsplash API से ताज़ा HD फोटो लाकर अपडेट करें
-  for (let i = 1; i < allSlides.length; i++) {
-    try {
-      const apiUrl = ["https://", "https://unsplash.com", "/search/photos?query="].join("") +
-        encodeURIComponent(allSlides[i].query) +
-        "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
-      const res = await fetch(apiUrl);
-      const data = await res.json();
-      if (data.results && data.results[0]) {
-        slideBgs[i] = `linear-gradient(rgba(16,35,63,0.62), rgba(16,35,63,0.75)), url('${data.results[0].urls.regular}')`;
-      }
-    } catch (e) {}
-  }
 
   let currentIdx = 0;
 
@@ -1165,9 +1054,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     mainTitle.innerHTML = s.titleHTML;
     if (descEl) descEl.innerHTML = s.descHTML;
 
-    if (slideBgs[index] && slideBgs[index] !== "none") {
-      realHero.style.backgroundImage = slideBgs[index];
-    }
+    Object.keys(overlayLayers).forEach(function (k) {
+      overlayLayers[k].style.opacity = Number(k) === index ? "1" : "0";
+    });
 
     if (s.isMain) {
       extrasDiv.style.display = "none";
@@ -1180,21 +1069,22 @@ document.addEventListener("DOMContentLoaded", async function () {
       ctaBtn.href = s.ctaLink;
     }
 
-    Array.from(dotsWrap.children).forEach((dot, i) => {
+    Array.from(dotsWrap.children).forEach(function (dot, i) {
       dot.classList.toggle("active", i === index);
     });
   }
 
-  // Dots बनाएं
-  allSlides.forEach((_, i) => {
+  allSlides.forEach(function (_, i) {
     const dot = document.createElement("button");
     dot.className = "hero-slide-dot" + (i === 0 ? " active" : "");
-    dot.onclick = () => showSlide(i);
+    dot.onclick = function () {
+      showSlide(i);
+    };
     dotsWrap.appendChild(dot);
   });
 
   // हर 4.5 सेकंड में स्लाइड बदलें (0 -> 1 -> 2 -> 3 -> वापस 0)
-  setInterval(() => {
+  setInterval(function () {
     showSlide((currentIdx + 1) % allSlides.length);
   }, 4500);
 });
