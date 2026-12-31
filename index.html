@@ -919,7 +919,6 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
   }
 </style>
 <style>
-  /* बाईं तरफ की खाली जगह हटाने और पूरे सेक्शन को फुल-विड्थ सेंटर करने के लिए */
   .spg-live-hero-wrap,
   .search-wrap {
     width: 100% !important;
@@ -937,16 +936,25 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
     box-sizing: border-box !important;
   }
 
-  /* पीछे चलने वाला Live Offers बैनर */
+  /* Live Offers बैनर (Shree Shyam Navy + Gold + Saffron थीम) */
   #customLiveOffersBanner {
     width: 100%;
-    height: 400px;
+    height: 450px;
     position: relative;
     overflow: hidden;
     background: #10233f;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  /* फोटो के ऊपर हल्का ग्रेडिएंट ताकि सफेद और गोल्ड टेक्स्ट साफ दिखे */
+  #customLiveOffersBanner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 35, 63, 0.72) 0%, rgba(16, 35, 63, 0.55) 60%, rgba(16, 35, 63, 0.88) 100%);
+    z-index: 1;
   }
 
   .live-bg-img {
@@ -956,64 +964,102 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 0.9s ease, transform 6s ease;
-    transform: scale(1.05);
+    transition: opacity 1s ease, transform 7s ease;
+    transform: scale(1.06);
+    z-index: 0;
   }
 
   .live-bg-img.active {
-    opacity: 0.55;
+    opacity: 1;
     transform: scale(1);
   }
 
   .live-offer-text {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     text-align: center;
     color: #fff;
-    padding: 20px 20px 100px 20px;
-    max-width: 800px;
+    padding: 15px 20px 125px 20px;
+    max-width: 850px;
   }
 
   .live-offer-badge {
     background: linear-gradient(90deg, #e2672b, #e0a541);
     color: #fff;
-    padding: 6px 16px;
+    padding: 6px 18px;
     border-radius: 50px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: 0.8px;
     display: inline-block;
     margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(226, 103, 43, 0.45);
   }
 
   .live-offer-text h2 {
-    font-size: clamp(22px, 3vw, 34px);
+    font-size: clamp(24px, 3.2vw, 36px);
     margin: 0 0 8px 0;
     font-weight: 800;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
   }
 
   .live-offer-text p {
     font-size: 15px;
-    color: #e2e8f0;
-    margin: 0 0 14px 0;
+    color: #f8fafc;
+    margin: 0 0 16px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Coupon Code + Action Button एक लाइन में */
+  .live-offer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .live-coupon-box {
+    background: rgba(16, 35, 63, 0.85);
+    border: 1.5px dashed #e0a541;
+    color: #e0a541;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+  }
+
+  .live-coupon-box:hover {
+    background: #e0a541;
+    color: #10233f;
   }
 
   .live-offer-btn {
     display: inline-block;
-    background: #e0a541;
-    color: #10233f;
+    background: linear-gradient(90deg, #e2672b, #e0a541);
+    color: #ffffff;
     font-weight: 700;
-    padding: 8px 20px;
+    padding: 9px 22px;
     border-radius: 8px;
     text-decoration: none;
     font-size: 14px;
+    box-shadow: 0 4px 14px rgba(226, 103, 43, 0.4);
+    transition: transform 0.2s ease;
   }
 
-  /* Search Box को बिल्कुल Center और 3D Popup बनाने के लिए */
+  .live-offer-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  /* 3D Search Popup Card */
   .search,
   .spg-popup-search-card {
     width: 92% !important;
     max-width: 1080px !important;
-    margin: -95px auto 45px auto !important;
+    margin: -105px auto 45px auto !important;
     left: auto !important;
     right: auto !important;
     transform: none !important;
@@ -1021,6 +1067,7 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
     z-index: 15 !important;
     background: #ffffff !important;
     border-radius: 22px !important;
+    border-top: 3px solid #e0a541 !important;
     box-shadow: 0 25px 55px rgba(16, 35, 63, 0.42), 0 8px 20px rgba(0, 0, 0, 0.15) !important;
     transition: transform 0.3s ease, box-shadow 0.3s ease !important;
     box-sizing: border-box !important;
@@ -1042,32 +1089,37 @@ document.addEventListener("DOMContentLoaded", async function () {
       badge: "🔥 OFFER 1 • FLAT 15% OFF",
       title: "🏔️ Kashmir & Manali Snow Holiday Packages",
       desc: "Special 15% Discount on Family & Couple Tours • Hotels, Cab & Sightseeing Included",
+      coupon: "SHYAM15",
       ctaText: "Explore Domestic →",
       ctaLink: "domestic.html",
-      query: "kashmir snow mountains landscape"
+      query: "kashmir gulmarg snow mountains",
+      fallbackImg: "https://unsplash.com"
     },
     {
       badge: "✈️ OFFER 2 • 10% OFF + VISA",
       title: "🌍 Dubai, Thailand & Bali International Deals",
       desc: "Get 10% Instant Off + Complete Tourist Visa & Flight Assistance",
+      coupon: "SHYAM10",
       ctaText: "Explore International →",
       ctaLink: "international.html",
-      query: "dubai skyline burj khalifa night"
+      query: "dubai burj khalifa skyline",
+      fallbackImg: "https://unsplash.com"
     },
     {
       badge: "🎁 OFFER 3 • 12% GROUP OFF",
       title: "🏖️ Goa, Kerala & Rajasthan Group Packages",
       desc: "12% Special Discount for Friends, Family & Corporate Group Bookings",
+      coupon: "GROUP12",
       ctaText: "View Offers →",
       ctaLink: "services.html",
-      query: "goa tropical beach palm trees sunset"
+      query: "goa beach sunset palm trees",
+      fallbackImg: "https://unsplash.com"
     }
   ];
 
   const searchWrap = document.querySelector(".search-wrap") || document.querySelector(".search")?.parentElement;
   if (!searchWrap) return;
 
-  // Live Offers बैनर बनाएं और सर्च बॉक्स से ठीक पहले लगाएं
   const banner = document.createElement("div");
   banner.id = "customLiveOffersBanner";
   banner.innerHTML = `
@@ -1075,21 +1127,36 @@ document.addEventListener("DOMContentLoaded", async function () {
       <span class="live-offer-badge" id="loBadge">${liveAds[0].badge}</span>
       <h2 id="loTitle">${liveAds[0].title}</h2>
       <p id="loDesc">${liveAds[0].desc}</p>
-      <a href="${liveAds[0].ctaLink}" class="live-offer-btn" id="loBtn">${liveAds[0].ctaText}</a>
+      <div class="live-offer-actions">
+        <div class="live-coupon-box" id="loCoupon" title="Click to Copy Code">🎟️ USE CODE: ${liveAds[0].coupon} (Copy)</div>
+        <a href="${liveAds[0].ctaLink}" class="live-offer-btn" id="loBtn">${liveAds[0].ctaText}</a>
+      </div>
     </div>
   `;
   searchWrap.parentNode.insertBefore(banner, searchWrap);
 
-  // Unsplash से फोटो लोड करें
+  let currentCoupon = liveAds[0].coupon;
+  const couponEl = document.getElementById("loCoupon");
+  couponEl.addEventListener("click", () => {
+    navigator.clipboard.writeText(currentCoupon);
+    couponEl.textContent = "✅ COPIED: " + currentCoupon;
+    setTimeout(() => {
+      couponEl.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
+    }, 2000);
+  });
+
   const imgEls = [];
   for (let i = 0; i < liveAds.length; i++) {
     const img = document.createElement("img");
     img.className = "live-bg-img" + (i === 0 ? " active" : "");
+    img.src = liveAds[i].fallbackImg; // तुरंत फोटो दिखेगी
     banner.insertBefore(img, banner.firstChild);
     imgEls.push(img);
 
+    // Unsplash API से ताज़ा HD फोटो लोड करें
     try {
-      const res = await fetch(`https://unsplash.com{encodeURIComponent(liveAds[i].query)}&orientation=landscape&per_page=1&client_id=${UNSPLASH_ACCESS_KEY}`);
+      const url = "https://unsplash.com" + encodeURIComponent(liveAds[i].query) + "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+      const res = await fetch(url);
       const data = await res.json();
       if (data.results && data.results[0]) {
         img.src = data.results[0].urls.regular;
@@ -1104,6 +1171,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.getElementById("loBadge").textContent = liveAds[idx].badge;
     document.getElementById("loTitle").textContent = liveAds[idx].title;
     document.getElementById("loDesc").textContent = liveAds[idx].desc;
+    currentCoupon = liveAds[idx].coupon;
+    couponEl.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
     const btn = document.getElementById("loBtn");
     btn.textContent = liveAds[idx].ctaText;
     btn.href = liveAds[idx].ctaLink;
