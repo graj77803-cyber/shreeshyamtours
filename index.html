@@ -968,6 +968,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       ctaText: "Explore Domestic →",
       ctaLink: "domestic.html",
       query: "kashmir snow mountains",
+    // लाइन 971 (Kashmir):
       photoUrl: "https://unsplash.com"
     },
     {
@@ -979,7 +980,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       ctaText: "Explore International →",
       ctaLink: "international.html",
       query: "dubai burj khalifa night",
-      photoUrl: "https://unsplash.com"
+     // लाइन 982 (Dubai):
+     photoUrl: "https://unsplash.com"
     },
     {
       isMain: false,
@@ -990,6 +992,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       ctaText: "View All Offers →",
       ctaLink: "services.html",
       query: "goa beach sunset palm trees",
+     // लाइन 993 (Goa):
       photoUrl: "https://unsplash.com"
     }
   ];
@@ -1008,9 +1011,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     // Unsplash API से ताज़ा HD फोटो लाकर अपडेट करें
     try {
-      const apiUrl = "https://unsplash.com" +
-        encodeURIComponent(allSlides[i].query) +
-        "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+     const apiUrl = "https://unsplash.com" +
+  encodeURIComponent(allSlides[i].query) +
+  "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
       const res = await fetch(apiUrl);
       const data = await res.json();
       if (data.results && data.results[0]) {
