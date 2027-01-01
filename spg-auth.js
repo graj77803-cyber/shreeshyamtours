@@ -434,13 +434,42 @@ window.spgGoProfile = function () {
 window.spgSyncHeader = function () {
     const raw = localStorage.getItem("spgUser");
     const btn = document.getElementById("headerAccountBtn");
-    if (raw && btn) {
-        const user = JSON.parse(raw);
-        btn.innerHTML = "&#128100; " + user.name;
-        btn.onclick = function () {
-            window.location.href = "profile.html";
+    if (!raw || !btn) return;
+    const user = JSON.parse(raw);
+    btn.textContent = "\uD83D\uDC64 " + user.name + " \u25BE";
+
+    let menu = document.getElementById("spgUserMenu");
+    if (!menu) {
+        menu = document.createElement("div");
+        menu.id = "spgUserMenu";
+        menu.style.cssText = "display:none;position:fixed;z-index:100000;min-width:190px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.22);overflow:hidden;font-family:system-ui,sans-serif";
+        const addItem = function (label, color, action) {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.textContent = label;
+            item.style.cssText = "display:block;width:100%;padding:13px 18px;border:0;background:#fff;text-align:left;font-size:14px;font-weight:600;cursor:pointer;color:" + color;
+            item.onclick = action;
+            menu.appendChild(item);
         };
+        addItem("My Profile", "#0f172a", function () { window.location.href = "profile.html"; });
+        addItem("Logout", "#dc2626", function () {
+            localStorage.removeItem("spgUser");
+            localStorage.removeItem("sst_global_user");
+            window.location.reload();
+        });
+        document.body.appendChild(menu);
+        document.addEventListener("click", function () { menu.style.display = "none"; });
+        window.addEventListener("scroll", function () { menu.style.display = "none"; });
     }
+
+    btn.onclick = function (e) {
+        e.stopPropagation();
+        const open = menu.style.display === "block";
+        const r = btn.getBoundingClientRect();
+        menu.style.top = (r.bottom + 8) + "px";
+        menu.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + "px";
+        menu.style.display = open ? "none" : "block";
+    };
 };
 function applySavedTheme() {
   const savedTheme = localStorage.getItem("spg_theme") || "system"; // आपकी key का नाम चेक करें
@@ -459,4 +488,3 @@ function applySavedTheme() {
 // पेज लोड होते ही और सिस्टम थीम बदलने पर तुरंत चलाएँ
 applySavedTheme();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applySavedTheme);
-
