@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", function () {
       askLanguage();
     } else {
       // Yahan apna asli WhatsApp number daalein
-      addMsg("Please send these details to our team on WhatsApp: +91 XXXXXXXXXX", "bot", false);
+      addMsg("Please send these details to our team on WhatsApp: +91 9850158460", "bot", false);
     }
   }
 
