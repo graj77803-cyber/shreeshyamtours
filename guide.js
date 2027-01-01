@@ -108,3 +108,82 @@ document.addEventListener("DOMContentLoaded", function () {
         "🏨 હોટેલ બુકિંગ": "<strong>હોટેલ બુકિંગ</strong> માટે કૃપા કરીને શહેર અને તારીખ જણાવો.",
         "🛂 વિઝા અને પાસપોર્ટ": "અમે <strong>ટુરિસ્ટ વિઝા અને પાસપોર્ટ સહાય</strong> આપીએ છીએ. કયા દેશના વિઝા જોઈએ છે?",
         "🏔️ ડોમેસ્ટિક ટૂર": "<strong>કાશ્મીર, મનાલી, ગોવા, કેરળ અને રાજસ્થાન</strong> પર <strong>15% ડિસ્કાઉન્ટ (કોડ: SHYAM15)</strong> છે. ક્યાં જવું છે?",
+                "🌍 ઇન્ટરનેશનલ ટૂર": "<strong>દુબઈ, થાઈલેન્ડ, બાલી અને સિંગાપોર</strong> પર <strong>10% ડિસ્કાઉન્ટ + વિઝા સહાય (કોડ: SHYAM10)</strong> છે. કયા દેશમાં જવું છે?",
+        "👥 ગ્રુપ ટૂર": "ગ્રુપ બુકિંગ પર <strong>12% ડિસ્કાઉન્ટ (કોડ: GROUP12)</strong> છે. લોકોની સંખ્યા અને સ્થળ જણાવો.",
+        "💬 અન્ય (Other)": "તમારી જરૂરિયાત અહીં લખો."
+      }
+    }
+  };
+
+  function addMsg(content, who, isHtml) {
+    const div = document.createElement("div");
+    div.className = who === "user" ? "spg-msg-user" : "spg-msg-bot";
+    if (isHtml) div.innerHTML = content;
+    else div.textContent = content; // user ka text safe rahe
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function addChips(parent, list, onPick) {
+    const wrap = document.createElement("div");
+    wrap.className = "spg-chip-wrap";
+    list.forEach(function (label) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "spg-chip" + (label.startsWith("💬") ? " other-chip" : "");
+      chip.textContent = label;
+      chip.addEventListener("click", function () { onPick(label); });
+      wrap.appendChild(chip);
+    });
+    parent.appendChild(wrap);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function askLanguage() {
+    step = "LANGUAGE";
+    const m = addMsg("Please choose your language:", "bot", false);
+    addChips(m, Object.keys(langPack), pickLanguage);
+  }
+
+  function pickLanguage(lang) {
+    selectedLang = lang;
+    step = "MENU";
+    addMsg(lang, "user", false);
+    const m = addMsg(langPack[lang].menuIntro, "bot", true);
+    addChips(m, langPack[lang].options, pickTopic);
+  }
+
+  function pickTopic(topic) {
+    const pack = langPack[selectedLang];
+    if (!pack.responses[topic]) return; // purani language ka button
+    activeTopic = topic;
+    step = "DETAILS";
+    addMsg(topic, "user", false);
+    addMsg(topic.startsWith("💬") ? pack.askOtherService : pack.responses[topic], "bot", true);
+  }
+
+  function handleSend() {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    addMsg(text, "user", false);
+    if (step === "INITIAL_ENGLISH" || step === "LANGUAGE") {
+      askLanguage();
+    } else {
+      // Yahan apna asli WhatsApp number daalein
+      addMsg("Please send these details to our team on WhatsApp: +91 XXXXXXXXXX", "bot", false);
+    }
+  }
+
+  aiBtn.addEventListener("click", function () {
+    aiBox.style.display = aiBox.style.display === "flex" ? "none" : "flex";
+  });
+  document.getElementById("spgAiClose").addEventListener("click", function () {
+    aiBox.style.display = "none";
+  });
+  sendBtn.addEventListener("click", handleSend);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") handleSend();
+  });
+});
