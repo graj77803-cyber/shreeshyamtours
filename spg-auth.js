@@ -442,4 +442,21 @@ window.spgSyncHeader = function () {
         };
     }
 };
+function applySavedTheme() {
+  const savedTheme = localStorage.getItem("spg_theme") || "system"; // आपकी key का नाम चेक करें
+  let isDark = false;
+
+  if (savedTheme === "dark") {
+    isDark = true;
+  } else if (savedTheme === "system") {
+    isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  document.documentElement.classList.toggle("dark-theme", isDark);
+  document.body.classList.toggle("dark-theme", isDark);
+}
+
+// पेज लोड होते ही और सिस्टम थीम बदलने पर तुरंत चलाएँ
+applySavedTheme();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applySavedTheme);
 
