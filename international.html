@@ -6,7 +6,6 @@
   <title>SkyPort Global — 50+ International Destinations & Visas</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    <script src="ai-guide.js"></script>
 
     body { background: #ffffff !important; color: #111827 !important; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
     .spg-header { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; position: relative; }
@@ -246,6 +245,7 @@
 
 
   </style>
+<style>#headerAccountBtn{font-size:17px!important;font-weight:700;padding:14px 28px!important;border-radius:50px;background:linear-gradient(135deg,#0b2545,#2563eb)!important;color:#fff;border:2px solid #c8a24a!important;box-shadow:0 6px 16px #0b254533}</style>
 </head>
 <body>
 
@@ -309,97 +309,33 @@
 
     <div class="top-links">
       <a href="index.html">🇮🇳 India Tours</a>
-      <button type="button" class="auth-btn" id="headerAccountBtn" onclick="openSpgGate('Login/Create Account')" style="border:none; cursor:pointer;">👤 Login</button>
+      <button type="button" class="auth-btn" id="headerAccountBtn" style="border:none; cursor:pointer;">👤 Login</button>
 
     </div>
   </header>
 
-  <main class="atlys-grid" id="countriesGrid"></main>
+  <style>
+.xs{position:relative;max-width:1272px;margin:22px auto 0;width:calc(100% - 32px);height:min(440px,70vh);border-radius:22px;overflow:hidden;background:#0b2545;color:#fff}
+.xs-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .8s}
+.xs-txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6%;background:linear-gradient(90deg,rgba(8,25,48,.85),rgba(8,25,48,.1))}
+.xs-txt h2{font:700 clamp(28px,4.5vw,48px)/1.15 Georgia,serif;max-width:620px;margin:14px 0}.xs-txt p{max-width:520px;margin:0 0 20px}
+.xs-code{background:#c8a24a;color:#0b2545;padding:7px 14px;border-radius:30px;font-weight:800}
+.xbtn{background:#0b2545;color:#fff;border:1px solid #c8a24a;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer}
+.xs-dots{position:absolute;bottom:16px;right:22px;display:flex;gap:7px}.xs-dots button{width:10px;height:10px;border-radius:9px;border:0;padding:0;background:#ffffff66;cursor:pointer}.xs-dots .on{width:26px;background:#c8a24a}
+.xtabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 16px 0}.xtabs button{padding:12px 24px;border-radius:30px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer}.xtabs .on{background:#0b2545;color:#fff;border-color:#0b2545}
+.xgrid{max-width:1272px;margin:28px auto 60px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.xcard{border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px #0b254514}.xpic{height:190px;background:#0b2545 center/cover}.xbody{padding:18px}.xbody h3{margin:0 0 6px;color:#0b2545}.xbody p{color:#5d6b7c;margin:0 0 14px;font-size:.9rem;line-height:1.6}
+[hidden]{display:none!important}
+</style>
+<div class="xs"><div class="xs-bg" id="xbg"></div><div class="xs-txt"><span class="xs-code" id="xcode"></span><h2 id="xh"></h2><p id="xp"></p><button class="xbtn" id="xcta" type="button">Enquire now</button></div><div class="xs-dots" id="xdots"></div></div>
+<nav class="xtabs"><button type="button" data-tab="packages">Tour packages</button><button type="button" data-tab="countriesGrid">Visa</button><button type="button" data-tab="passport">Passport</button></nav>
+<section class="atlys-grid" id="packages"></section>
+<section class="xgrid" id="passport" hidden></section>
+<main class="atlys-grid" id="countriesGrid"></main>
 
-  <div class="spg-modal" id="spgModal">
-    <div class="spg-modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <h3 style="margin:0;" id="spgModalHeading">🔐 Login Required to View Info</h3>
-        <span onclick="closeSpgModal()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">✕</span>
-      </div>
-      <p style="font-size:0.84rem; color:#4b5563; margin:0 0 12px;">Selected Destination: <strong id="spgDestLabel"></strong></p>
-
-      <form id="spgStep1" onsubmit="spgVerifyCaptcha(event)">
-        <label style="font-size:0.82rem; font-weight:600;">Full Name *</label>
-        <input type="text" id="spgName" placeholder="Enter your full name" required>
-        <label style="font-size:0.82rem; font-weight:600;">Email ID or Mobile Number *</label>
-        <input type="text" id="spgContact" placeholder="e.g., rahul@gmail.com or 9876543210" required>
-        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:10px;">
-          <div>
-            <label style="font-size:0.82rem; font-weight:600;">City Name *</label>
-            <input type="text" id="spgCity" placeholder="e.g., Jalgaon" required>
-          </div>
-          <div>
-            <label style="font-size:0.82rem; font-weight:600;">Zip / PIN Code *</label>
-            <input type="text" id="spgZip" placeholder="e.g., 425001" maxlength="6" required>
-          </div>
-        </div>
-        <label style="font-size:0.82rem; font-weight:600;">Enter Number Captcha *</label>
-        <div class="cap-row">
-          <div class="cap-code" id="spgCapDisplay">74920</div>
-          <button type="button" onclick="spgGenCap()" style="padding:8px 12px; border-radius:8px; border:1px solid #ccc; cursor:pointer;">↻</button>
-
-                    <input type="text" id="spgCapInput" placeholder="Type numbers" maxlength="5" style="margin:0;" required>
-        </div>
-
-        <p id="spgErr1" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
-        <button type="submit" class="spg-btn">Verify Captcha & Send OTP →</button>
-      </form>
-
-      <form id="spgStep2" onsubmit="spgVerifyOtp(event)" style="display:none;">
-        <div class="otp-box">
-          OTP sent to <strong id="spgShowContact"></strong><br>
-          Your Verification OTP: <strong id="spgDemoOtp"></strong>
-        </div>
-        <label style="font-size:0.82rem; font-weight:600;">Enter 6-Digit OTP *</label>
-        <input type="text" id="spgOtpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
-        <p id="spgErr2" style="color:#dc2626; font-size:0.82rem; display:none; margin:0 0 8px;"></p>
-        <button type="submit" class="spg-btn">Verify OTP & Unlock Details ✓</button>
-      </form>
-
-      <div id="spgStep3" style="display:none;">
-        <div style="border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; margin-bottom:14px; font-size:0.84rem;">
-          <div style="background:#0f172a; color:#fff; padding:10px 14px; font-weight:700;">
-            📩 Account & Inquiry Receipt (SkyPort Global)
-          </div>
-          <div style="padding:12px 14px; background:#f8fafc; line-height:1.65;">
-            <div><strong>Account ID:</strong> <span id="recAccId" style="color:#2563eb; font-weight:700;"></span></div>
-            <div><strong>Full Name:</strong> <span id="recName"></span></div>
-            <div><strong>Email / Mobile:</strong> <span id="recContact"></span></div>
-            <div><strong>City & Zip Code:</strong> <span id="recLocation"></span></div>
-            <div><strong>Destination:</strong> <span id="recDest"></span></div>
-            <div style="margin-top:6px; color:#15803d; font-weight:600;">✔ Verified via OTP • Full Package & Visa Info Unlocked</div>
-          </div>
-        </div>
-        <button type="button" class="spg-btn" onclick="spgGoBooking()">Continue to Complete Booking Details →</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="spg-footer">
+  <footer class="spg-footer">Photos: Unsplash and Wikimedia Commons contributors. 
     © 2026 <strong>SkyPort Global</strong> • 50+ International Destinations & Visas (A Division of Shree Shyam Tours)
   </footer>
-
-  <button type="button" class="ai-btn" onclick="toggleChat(event)" style="background:#0f172a; color:#38bdf8; border:1px solid #2563eb;">✦ Global AI</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head" style="background:#0f172a; color:#fff;">
-      <span>✦ SkyPort Global AI</span>
-      <span onclick="toggleChat(event)" style="cursor:pointer;">X</span>
-    </div>
-    <div class="chat-msgs" id="chatMsgs">
-      <div class="msg-bot">Welcome to SkyPort Global! Click Login to unlock full package & visa details!</div>
-    </div>
-    <div class="chat-input">
-      <input type="text" id="userInp" placeholder="Ask about visas or holidays...">
-      <button type="button" onclick="sendMsg()">Send</button>
-    </div>
-  </div>
-
 
   <script>
   const C50 = [
@@ -537,16 +473,26 @@ async function getIntlPhoto(countryName) {
     }
   })();
 
-  let spgDest = '', spgCap = '', spgOtp = '';
+  function intlUser() {
+    try { return (JSON.parse(localStorage.getItem('spgIntlUsers')) || {})[localStorage.getItem('spgIntlSession')]; } catch (e) { return null; }
+  }
+
+  function openSpgGate(dest) {
+    const u = intlUser();
+    if (!u) { location.href = 'international-account.html?from=international'; return; }
+    const all = JSON.parse(localStorage.getItem('spgIntlUsers'));
+    (all[u.email].enquiries = u.enquiries || []).unshift({ country: dest, date: new Date().toLocaleDateString('en-GB') });
+    localStorage.setItem('spgIntlUsers', JSON.stringify(all));
+    location.href = 'booking.html?' + new URLSearchParams({ service: dest, name: u.name, phone: u.phone, id: u.id });
+  }
 
   window.addEventListener('DOMContentLoaded', function() {
-    if (localStorage.getItem('sst_logged_in') === 'true') {
-      const uName = localStorage.getItem('sst_user_name') || 'Account';
-      document.getElementById('headerAccountBtn').innerText = '👤 ' + uName + ' (Logout)';
-      document.querySelectorAll('.login-lock-pill').forEach(function(el) {
-        el.innerText = 'View →';
-        el.style.background = '#16a34a';
-      });
+    const u = intlUser();
+    const btn = document.getElementById('headerAccountBtn');
+    btn.onclick = function() { location.href = 'international-account.html'; };
+    if (u) {
+      btn.textContent = '👤 ' + u.name;
+      document.querySelectorAll('.login-lock-pill').forEach(function(el) { el.textContent = 'View →'; el.style.background = '#16a34a'; });
     }
     const q = new URLSearchParams(window.location.search).get('search');
     if (q) { document.getElementById('countrySearch').value = q; filterCountries(); }
@@ -556,98 +502,116 @@ async function getIntlPhoto(countryName) {
     const q = document.getElementById('countrySearch').value.trim().toLowerCase();
     const type = document.getElementById('visaTypeFilter').value;
     const doc = document.getElementById('docFilter').value;
-    document.querySelectorAll('#countriesGrid .country-wrap').forEach(function(card) {
+    document.querySelectorAll('.atlys-grid .country-wrap').forEach(function(card) {
       card.style.display = ((!q || card.dataset.name.includes(q)) && (type === 'all' || card.dataset.type === type) && (doc === 'all' || card.dataset.docs.includes(doc))) ? '' : 'none';
     });
   }
 
-  function spgGenCap() {
-    spgCap = Math.floor(10000 + Math.random() * 90000).toString();
-    document.getElementById('spgCapDisplay').innerText = spgCap;
-    document.getElementById('spgCapInput').value = '';
-  }
-
-  function openSpgGate(dest) {
-    spgDest = dest;
-    if (localStorage.getItem('sst_logged_in') === 'true') {
-      if (dest === 'International Holiday / Visa' && confirm('Do you want to logout from your current account?')) {
-        localStorage.removeItem('sst_logged_in');
-        location.reload();
-        return;
-      }
-      spgGoBooking();
-    } else {
-      document.getElementById('spgDestLabel').innerText = dest;
-      document.getElementById('spgModalHeading').innerText = '🔐 Login Required to View Info';
-      document.getElementById('spgStep1').style.display = 'block';
-      document.getElementById('spgStep2').style.display = 'none';
-      document.getElementById('spgStep3').style.display = 'none';
-      document.getElementById('spgErr1').style.display = 'none';
-      spgGenCap();
-      document.getElementById('spgModal').style.display = 'flex';
-    }
-  }
-
-  function closeSpgModal() { document.getElementById('spgModal').style.display = 'none'; }
-
-  function spgVerifyCaptcha(e) {
-    e.preventDefault();
-    if (document.getElementById('spgCapInput').value.trim() !== spgCap) {
-      document.getElementById('spgErr1').innerText = '❌ Incorrect number captcha.';
-      document.getElementById('spgErr1').style.display = 'block';
-      spgGenCap(); return;
-    }
-    document.getElementById('spgErr1').style.display = 'none';
-    spgOtp = Math.floor(100000 + Math.random() * 900000).toString();
-    document.getElementById('spgShowContact').innerText = document.getElementById('spgContact').value.trim();
-    document.getElementById('spgDemoOtp').innerText = spgOtp;
-    document.getElementById('spgModalHeading').innerText = '📲 Verify OTP';
-    document.getElementById('spgStep1').style.display = 'none';
-    document.getElementById('spgStep2').style.display = 'block';
-  }
-
-  function spgVerifyOtp(e) {
-    e.preventDefault();
-    if (document.getElementById('spgOtpInput').value.trim() !== spgOtp) {
-      document.getElementById('spgErr2').innerText = '❌ Invalid OTP. Please check the 6-digit code.';
-      document.getElementById('spgErr2').style.display = 'block'; return;
-    }
-    const name = document.getElementById('spgName').value.trim();
-    const contact = document.getElementById('spgContact').value.trim();
-    const city = document.getElementById('spgCity').value.trim();
-    const zip = document.getElementById('spgZip').value.trim();
-    const accId = 'SPG-' + Math.floor(1000 + Math.random() * 9000);
-
-    localStorage.setItem('sst_logged_in', 'true');
-    localStorage.setItem('sst_user_name', name);
-    localStorage.setItem('sst_user_contact', contact);
-    localStorage.setItem('sst_user_city', city + ' - ' + zip);
-    localStorage.setItem('sst_account_id', accId);
-
-    document.getElementById('recAccId').innerText = accId;
-    document.getElementById('recName').innerText = name;
-    document.getElementById('recContact').innerText = contact;
-    document.getElementById('recLocation').innerText = city + ' (' + zip + ')';
-    document.getElementById('recDest').innerText = spgDest;
-
-    document.getElementById('spgModalHeading').innerText = '✅ Account Verified';
-    document.getElementById('spgStep2').style.display = 'none';
-    document.getElementById('spgStep3').style.display = 'block';
-  }
-
-  function spgGoBooking() {
-    window.location.href = 'booking.html?service=' + encodeURIComponent(spgDest) +
-      '&name=' + encodeURIComponent(localStorage.getItem('sst_user_name') || '') +
-      '&phone=' + encodeURIComponent(localStorage.getItem('sst_user_contact') || '') +
-      '&city=' + encodeURIComponent(localStorage.getItem('sst_user_city') || '') +
-      '&id=' + encodeURIComponent(localStorage.getItem('sst_account_id') || '');
-  }
   function toggleFilterMenu() {
   document.getElementById('filterMenuBox').classList.toggle('open');
   }
     
   </script>
-  <script src="auth-header.js"></script>
+  
    <script src="guide.js"></script>
+<script>
+(function () {
+  const services = ["New passport|Help with the online form, documents and appointment booking.","Passport renewal|For expired or soon to expire passports.","Tatkal passport|Guidance for urgent applications, subject to government eligibility.","Change or correction|Name, address or other detail updates.","Lost or damaged passport|Help with the reissue process and the papers needed."];
+  const slides = [
+    ["SHYAM10","Dubai, Thailand and Bali deals","10% off with tourist visa help.","Dubai"],
+    ["SHYAM10","Singapore and Vietnam holidays","10% off on tour packages with visa help.","Ha Long Bay"],
+    ["GROUP12","Travelling as a group?","12% group discount for family, friends and office tours.","Eiffel Tower"]];
+  const $ = id => document.getElementById(id);
+  const photos = {};
+  function card(title, text, button, enquiry, photo) {
+    const c = document.createElement('article'); c.className = 'xcard';
+    c.innerHTML = (photo ? '<div class="xpic" data-photo="' + photo + '"></div>' : '') + '<div class="xbody"><h3>' + title + '</h3><p>' + text + '</p><button type="button" class="xbtn">' + button + '</button></div>';
+    c.querySelector('button').onclick = () => openSpgGate(enquiry);
+    return c;
+  }
+  const PLACES = "Dubai, Abu Dhabi|Bangkok, Pattaya, Phuket|Hanoi, Ha Long Bay, Da Nang|New York, Washington, Niagara|Sentosa, Marina Bay, Universal Studios|Kuala Lumpur, Genting, Langkawi|Ubud, Kuta, Nusa Penida|Male, water villa, lagoon|Zurich, Lucerne, Interlaken|Paris, Nice|London, Edinburgh|Tokyo, Mount Fuji, Kyoto|Sydney, Melbourne, Gold Coast|Toronto, Niagara, Vancouver|Colombo, Kandy, Bentota|Kathmandu, Pokhara|Thimphu, Paro, Punakha|Port Louis, Ile aux Cerfs|Mahe, Praslin|Istanbul, Cappadocia|Baku, Gabala|Tbilisi, Gudauri|Almaty, Shymbulak|Tashkent, Samarkand|Seoul, Busan, Jeju|Disneyland, Victoria Peak|Manila, Cebu, Boracay|Siem Reap, Phnom Penh|Luang Prabang, Vientiane|Doha, desert safari|Muscat, Nizwa|Manama, Bahrain Fort|Riyadh, AlUla, Jeddah|Cairo, Giza, Nile cruise|Cape Town, Johannesburg|Nairobi, Masai Mara|Serengeti, Zanzibar|Auckland, Rotorua, Queenstown|Rome, Venice, Florence|Berlin, Munich|Barcelona, Madrid|Athens, Santorini|Amsterdam, Keukenhof|Vienna, Salzburg|Moscow, St Petersburg|Petra, Wadi Rum, Dead Sea|Yerevan, Lake Sevan|Nadi, island cruise|Rio de Janeiro, Iguazu|Buenos Aires, Iguazu".split("|");
+  C50.forEach((row, i) => {
+    const c = row.split('|');
+    const d = document.createElement('div');
+    d.className = 'country-wrap';
+    d.dataset.name = c[0].toLowerCase(); d.dataset.type = c[2]; d.dataset.docs = c[4];
+    d.onclick = () => openSpgGate(c[0] + ' tour package');
+    d.innerHTML = '<div class="country-card"><img class="bg-pic" data-pack="' + c[0] + '" alt="' + c[0] + ' tour" loading="lazy">' +
+      '<div class="card-overlay"><img class="flag-circle" src="https://flagcdn.com/w80/' + c[1] + '.png" alt="">' +
+      '<h3 class="country-title">' + c[0] + '</h3><div class="meta-3col"><div><span>TOUR</span><strong>PACKAGE</strong></div>' +
+      '<div><span>DAYS</span><strong>CUSTOM</strong></div><div><span>PRICE</span><strong>On request</strong></div></div>' +
+      '<div class="docs-drawer"><small>Places:</small><div>' + PLACES[i] + '</div></div></div></div>' +
+      '<div class="below-card-info">Highlights<strong>' + PLACES[i] + '</strong></div>';
+    $('packages').appendChild(d);
+  });
+  // Visa card ki photo hi package card par lagti hai (extra API request nahi)
+  function copyPhotos() {
+    document.querySelectorAll('img[data-pack]').forEach(img => {
+      const from = document.querySelector('#countriesGrid img[data-country="' + img.dataset.pack + '"]');
+      if (from && img.getAttribute('src') !== from.getAttribute('src')) img.src = from.getAttribute('src');
+    });
+  }
+  new MutationObserver(copyPhotos).observe($('countriesGrid'), { subtree: true, attributes: true, attributeFilter: ['src'] });
+  copyPhotos();
+  services.forEach(r => { const p = r.split('|'); $('passport').appendChild(card(p[0], p[1], 'Get help', 'Passport: ' + p[0])); });
+
+  let now = 0;
+  function slide(i) {
+    now = i; const s = slides[i];
+    $('xcode').textContent = 'Code ' + s[0]; $('xh').textContent = s[1]; $('xp').textContent = s[2];
+    $('xbg').style.backgroundImage = photos[s[3]] ? 'url("' + photos[s[3]] + '")' : 'none';
+    $('xcta').onclick = () => openSpgGate(s[1]);
+    [...$('xdots').children].forEach((d, n) => d.classList.toggle('on', n === i));
+  }
+  slides.forEach((_, i) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Offer ' + (i + 1)); d.onclick = () => slide(i); $('xdots').appendChild(d); });
+  slide(0); setInterval(() => slide((now + 1) % slides.length), 4500);
+
+  function tab(id) {
+    ['packages', 'countriesGrid', 'passport'].forEach(x => $(x).hidden = x !== id);
+    document.querySelectorAll('.xtabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+  }
+  document.querySelectorAll('.xtabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
+  tab(new URLSearchParams(location.search).get('search') ? 'countriesGrid' : 'packages');
+
+  // Unsplash photos (browser mein save, taaki API limit bache). Na mile to Wikipedia wali rahegi.
+  const queries = { "Dubai": "Dubai skyline Burj Khalifa", "Ha Long Bay": "Ha Long Bay Vietnam", "Eiffel Tower": "Eiffel Tower Paris" };
+  const unsplash = {};
+  function paint() {
+    Object.assign(photos, unsplash);
+    document.querySelectorAll('.xpic').forEach(el => {
+      const n = el.dataset.photo;
+      if (photos[n]) el.style.backgroundImage = 'url("' + photos[n] + '")';
+    });
+    slide(now);
+  }
+  (async function () {
+    for (const name in queries) {
+      let hit = null;
+      try { hit = JSON.parse(localStorage.getItem('spg_un_' + name)); } catch (e) {}
+      if (!hit) {
+        try {
+          const res = await fetch('https://api.unsplash.com/search/photos?per_page=1&orientation=landscape&content_filter=high&query=' + encodeURIComponent(queries[name]), { headers: { Authorization: 'Client-ID ' + UNSPLASH_KEY } });
+          if (!res.ok) { console.warn('Unsplash error', res.status); break; }
+          const r = (await res.json()).results[0];
+          if (!r) continue;
+          hit = { url: r.urls.raw + '&w=1600&q=80&fm=jpg&fit=max', by: r.user.name };
+          try { localStorage.setItem('spg_un_' + name, JSON.stringify(hit)); } catch (e) {}
+        } catch (e) { console.warn('Unsplash photo failed', name, e); continue; }
+      }
+      unsplash[name] = hit.url;
+      document.querySelectorAll('.xpic[data-photo="' + name + '"]').forEach(el => el.title = 'Photo: ' + hit.by + ' / Unsplash');
+      paint();
+    }
+  })();
+
+  const names = ["Dubai", "Ha Long Bay", "Eiffel Tower"];
+  fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1600&pilimit=50&titles=' + encodeURIComponent(names.join('|')))
+    .then(r => r.json()).then(d => {
+      Object.values(d.query.pages).forEach(p => { if (p.thumbnail) photos[p.title] = p.thumbnail.source; });
+      document.querySelectorAll('.xpic').forEach(el => { if (photos[el.dataset.photo]) el.style.backgroundImage = 'url("' + photos[el.dataset.photo] + '")'; });
+      paint();
+    }).catch(e => console.warn('Photos not loaded', e));
+})();
+</script>
 </body>
 </html>
