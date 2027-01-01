@@ -920,32 +920,26 @@ document.querySelector('input[type="date"]').min=new Date().toISOString().split(
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", async function () {
-  const UNSPLASH_ACCESS_KEY = "TLc2btrHpnwOd_rUAU3ndcgy0t9QAq72u0DHpK75Rrg";
-
-  // 1. "Your Journey Begins With Us." वाले असली पोस्टर को ढूंढें
-  const mainTitle = Array.from(document.querySelectorAll("h1, h2")).find(function (el) {
-    return el.textContent.toLowerCase().includes("your journey begins with us");
-  });
-  if (!mainTitle) return;
+  const UNSPLASH_ACCESS_KEY = "TLc2btrHpnw0d_ruAU3ndcgyBt9QAq72u0DHpK75Rrg";
+  const heroSection = document.querySelector(".hero");
+  const mainTitle = Array.from(document.querySelectorAll("h1, h2")).find(el =>
+    el.textContent.toLowerCase().includes("your journey begins with us")
+  );
+  if (!mainTitle || !heroSection) return;
 
   const heroContent = mainTitle.parentElement;
-  let heroBox = heroContent;
-  while (heroBox.parentElement && heroBox.parentElement.tagName !== "BODY") {
-    const bg = getComputedStyle(heroBox).backgroundImage;
-    if (bg && bg !== "none" && bg.includes("url")) break;
-    heroBox = heroBox.parentElement;
-  }
-
-  heroBox.style.position = "relative";
-  heroBox.style.overflow = "hidden";
+  heroSection.style.position = "relative";
+  heroSection.style.transition = "background-image 0.8s ease-in-out";
   heroContent.style.position = "relative";
   heroContent.style.zIndex = "5";
 
   const badgeEl = heroContent.querySelector("span, div, p");
-  const allPs = Array.from(heroContent.querySelectorAll("p"));
-  const descEl = allPs.find(function (p) {
-    return p !== badgeEl && p.textContent.trim().length > 15;
-  });
+  const descEl = Array.from(heroContent.querySelectorAll("p")).find(
+    p => p !== badgeEl && p.textContent.trim().length > 15
+  );
+
+  // पहली डिफ़ॉल्ट कश्मीर फोटो को सेव रखें
+  const defaultBg = getComputedStyle(heroSection).backgroundImage;
 
   const allSlides = [
     {
@@ -957,7 +951,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       ctaText: "",
       ctaLink: "",
       query: "",
-      photoUrl: ""
+      bgUrl: ""
     },
     {
       isMain: false,
@@ -967,9 +961,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       coupon: "SHYAM15",
       ctaText: "Explore Domestic →",
       ctaLink: "domestic.html",
-      query: "kashmir snow mountains",
-    // लाइन 971 (Kashmir):
-      photoUrl: "https://unsplash.com"
+      query: "manali snow mountains",
+      bgUrl: "https://unsplash.com" + "photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2000&q=80"
     },
     {
       isMain: false,
@@ -980,50 +973,36 @@ document.addEventListener("DOMContentLoaded", async function () {
       ctaText: "Explore International →",
       ctaLink: "international.html",
       query: "dubai burj khalifa night",
-     // लाइन 982 (Dubai):
-     photoUrl: "https://unsplash.com"
+      bgUrl: "https://unsplash.com" + "photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80"
     },
     {
       isMain: false,
-      badgeHTML: "🎁 OFFER 3 • 12% GROUP OFF",
+      badgeHTML: "🌴 OFFER 3 • 12% GROUP OFF",
       titleHTML: "Goa, Kerala & <span style='color:#fb923c;'>Rajasthan Tours.</span>",
       descHTML: "12% Special Discount for Friends, Family & Corporate Group Bookings",
       coupon: "GROUP12",
       ctaText: "View All Offers →",
       ctaLink: "services.html",
       query: "goa beach sunset palm trees",
-     // लाइन 993 (Goa):
-      photoUrl: "https://unsplash.com"
+      bgUrl: "https://unsplash.com" + "photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=2000&q=80"
     }
   ];
 
-  // 2. हर ऑफर के लिए ओवरले इमेज लेयर बनाएं
-  const overlayLayers = {};
+  // Unsplash API से ताज़ा फोटो लाने की कोशिश
   for (let i = 1; i < allSlides.length; i++) {
-    const layer = document.createElement("div");
-    layer.style.cssText =
-      "position:absolute;inset:0;background-size:cover;background-position:center;" +
-      "opacity:0;transition:opacity 0.9s ease;z-index:2;pointer-events:none;";
-    layer.style.backgroundImage =
-      "linear-gradient(rgba(16,35,63,0.58), rgba(16,35,63,0.75)), url('" + allSlides[i].photoUrl + "')";
-    heroBox.insertBefore(layer, heroBox.firstChild);
-    overlayLayers[i] = layer;
-
-    // Unsplash API से ताज़ा HD फोटो लाकर अपडेट करें
     try {
-     const apiUrl = "https://unsplash.com" +
-  encodeURIComponent(allSlides[i].query) +
-  "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+      const apiBase = "https://unsplash.com" + "search/photos?query=";
+      const apiUrl = apiBase + encodeURIComponent(allSlides[i].query) +
+                     "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
       const res = await fetch(apiUrl);
       const data = await res.json();
       if (data.results && data.results[0]) {
-        layer.style.backgroundImage =
-          "linear-gradient(rgba(16,35,63,0.58), rgba(16,35,63,0.75)), url('" + data.results[0].urls.regular + "')";
+        allSlides[i].bgUrl = data.results[0].urls.regular;
       }
     } catch (e) {}
   }
 
-  // 3. Coupon Code और Action Button जोड़ें
+  // Coupon और Button जोड़ें
   const extrasDiv = document.createElement("div");
   extrasDiv.id = "heroOfferExtras";
   extrasDiv.innerHTML =
@@ -1031,7 +1010,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     '<a href="#" class="hero-offer-cta" id="heroCtaBtn"></a>';
   heroContent.appendChild(extrasDiv);
 
-  // 4. स्लाइड बदलने के लिए Dots जोड़ें
+  // Dots जोड़ें
   const dotsWrap = document.createElement("div");
   dotsWrap.className = "hero-slide-dots";
   heroContent.appendChild(dotsWrap);
@@ -1042,7 +1021,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!currentCoupon) return;
     navigator.clipboard.writeText(currentCoupon);
     couponBtn.textContent = "✅ COPIED: " + currentCoupon;
-    setTimeout(function () {
+    setTimeout(() => {
       couponBtn.textContent = "🎟️ USE CODE: " + currentCoupon + " (Copy)";
     }, 2000);
   });
@@ -1052,18 +1031,17 @@ document.addEventListener("DOMContentLoaded", async function () {
   function showSlide(index) {
     currentIdx = index;
     const s = allSlides[index];
-
     if (badgeEl) badgeEl.innerHTML = s.badgeHTML;
     mainTitle.innerHTML = s.titleHTML;
     if (descEl) descEl.innerHTML = s.descHTML;
 
-    Object.keys(overlayLayers).forEach(function (k) {
-      overlayLayers[k].style.opacity = Number(k) === index ? "1" : "0";
-    });
-
+    // सीधे .hero का बैकग्राउंड बदलें
     if (s.isMain) {
+      heroSection.style.backgroundImage = defaultBg;
       extrasDiv.style.display = "none";
     } else {
+      heroSection.style.backgroundImage =
+        "linear-gradient(90deg, rgba(4,21,40,.88), rgba(4,21,40,.42)), url('" + s.bgUrl + "')";
       extrasDiv.style.display = "flex";
       currentCoupon = s.coupon;
       couponBtn.textContent = "🎟️ USE CODE: " + s.coupon + " (Copy)";
@@ -1072,22 +1050,19 @@ document.addEventListener("DOMContentLoaded", async function () {
       ctaBtn.href = s.ctaLink;
     }
 
-    Array.from(dotsWrap.children).forEach(function (dot, i) {
+    Array.from(dotsWrap.children).forEach((dot, i) => {
       dot.classList.toggle("active", i === index);
     });
   }
 
-  allSlides.forEach(function (_, i) {
+  allSlides.forEach((_, i) => {
     const dot = document.createElement("button");
     dot.className = "hero-slide-dot" + (i === 0 ? " active" : "");
-    dot.onclick = function () {
-      showSlide(i);
-    };
+    dot.onclick = () => showSlide(i);
     dotsWrap.appendChild(dot);
   });
 
-  // हर 4.5 सेकंड में स्लाइड बदलें (0 -> 1 -> 2 -> 3 -> वापस 0)
-  setInterval(function () {
+  setInterval(() => {
     showSlide((currentIdx + 1) % allSlides.length);
   }, 4500);
 });
