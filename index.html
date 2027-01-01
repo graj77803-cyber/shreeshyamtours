@@ -988,18 +988,27 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   ];
 
+ 
   // Unsplash API से ताज़ा फोटो लाने की कोशिश
   for (let i = 1; i < allSlides.length; i++) {
     try {
-    const apiBase = "https://" + "https://unsplash.com";
+      const apiBase = "https://api.unsplash.com/search/photos?query=";
+
       const apiUrl = apiBase + encodeURIComponent(allSlides[i].query) +
-                     "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+        "&orientation=landscape&per_page=1&client_id=" + UNSPLASH_ACCESS_KEY;
+
       const res = await fetch(apiUrl);
+
+      if (!res.ok) continue;
+
       const data = await res.json();
-      if (data.results && data.results[0]) {
+
+      if (data.results && data.results.length > 0) {
         allSlides[i].bgUrl = data.results[0].urls.regular;
       }
-    } catch (e) {}
+    } catch (e) {
+      console.error("Unsplash image error:", e);
+    }
   }
 
   // Coupon और Button जोड़ें
