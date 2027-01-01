@@ -19,6 +19,27 @@ document.addEventListener("DOMContentLoaded", function () {
     ".spg-ai-input button { background: #1e3a8a; color: #fff; border: none; border-radius: 8px; padding: 0 14px; font-weight: 600; cursor: pointer; }"
   ].join("\n");
   document.head.appendChild(aiStyle);
+    const proStyle = document.createElement("style");
+  proStyle.textContent = `
+    #spgGlobalAiBtn, #spgGlobalAiBox { font-family: "Segoe UI", system-ui, sans-serif !important; }
+    #spgGlobalAiBtn { transition: transform .2s, box-shadow .2s; }
+    #spgGlobalAiBtn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(30,58,138,.5); }
+    #spgGlobalAiBox { border-radius: 20px; animation: spgOpen .25s ease-out; }
+    .spg-ai-head { padding: 18px; border-bottom: 3px solid #d4a72c; }
+    .spg-ai-msgs { height: min(340px, 50vh); scroll-behavior: smooth; }
+    .spg-msg-bot { background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,.06); }
+    .spg-msg-bot, .spg-msg-user { animation: spgOpen .25s ease-out; }
+    .spg-chip { transition: background .2s, color .2s, transform .2s; }
+    .spg-chip:hover { transform: translateY(-2px); }
+    .spg-ai-input input:focus { border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30,58,138,.15); }
+    .spg-typing { display: flex; gap: 4px; align-self: flex-start; flex-shrink: 0; }
+    .spg-typing span { width: 7px; height: 7px; border-radius: 50%; background: #64748b; animation: spgDot 1s infinite; }
+    .spg-typing span:nth-child(2) { animation-delay: .15s; }
+    .spg-typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes spgOpen { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spgDot { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
+  `;
+  document.head.appendChild(proStyle);
 
   const aiBtn = document.createElement("button");
   aiBtn.id = "spgGlobalAiBtn";
@@ -115,12 +136,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   };
 
-  function addMsg(content, who, isHtml) {
+   function addMsg(content, who, isHtml) {
     const div = document.createElement("div");
     div.className = who === "user" ? "spg-msg-user" : "spg-msg-bot";
     if (isHtml) div.innerHTML = content;
-    else div.textContent = content; // user ka text safe rahe
+    else div.textContent = content;
     msgs.appendChild(div);
+
+    if (who !== "user") {
+      const typing = document.createElement("div");
+      typing.className = "spg-msg-bot spg-typing";
+      typing.innerHTML = "<span></span><span></span><span></span>";
+      msgs.insertBefore(typing, div);
+      div.style.display = "none";
+      setTimeout(function () {
+        typing.remove();
+        div.style.display = "";
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 800);
+    }
+
     msgs.scrollTop = msgs.scrollHeight;
     return div;
   }
