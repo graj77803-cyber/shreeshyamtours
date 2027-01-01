@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domestic Tours | Shree Shyam Tours</title><style>
-*{box-sizing:border-box}<script src="ai-guide.js"></script>
+*{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#172437;background:#f7f9fc}a{text-decoration:none;color:inherit}.top{background:#102746;color:white;padding:11px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px}.nav{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #10274612}.logo{font-size:22px;font-weight:900;color:#102746}.logo small{display:block;color:#1476b8;font-size:10px;letter-spacing:2px}.nav a:last-child,.btn{background:#1476b8;color:white;padding:12px 18px;border:0;border-radius:24px;font-weight:bold;cursor:pointer}.hero{padding:85px 6%;color:white;background:linear-gradient(90deg,#081d37dd,#081d3733),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85') center/cover}.hero small{color:#ffd27d;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(36px,5vw,60px);max-width:720px;margin:12px 0}.hero p{max-width:620px;line-height:1.7}.wrap{max-width:1300px;margin:48px auto;padding:0 22px}.head{display:flex;justify-content:space-between;align-items:end;gap:15px}.head h2{font-size:32px;color:#102746;margin:9px 0}.head p{color:#697789}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.filters input,.filters select{padding:12px;border:1px solid #dce4ed;border-radius:10px;background:white;min-width:170px}.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}.side{background:white;border:1px solid #e2e8f0;border-radius:15px;padding:18px;height:max-content}.side label{display:block;margin:13px 0;font-size:14px;color:#48576a}.side input{accent-color:#1476b8}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid #e4eaf1;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #1027460b}.card img{width:100%;height:160px;object-fit:cover}.body{padding:15px}.tag{background:#e8f4fc;color:#1266a1;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:bold}.body h3{color:#102746;font-size:18px;margin:12px 0 7px}.route{color:#697789;font-size:12px;line-height:1.5;min-height:36px}.meta{font-size:12px;color:#526174;margin:12px 0}.foot{border-top:1px solid #edf0f4;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#697789}.foot b{display:block;color:#102746;font-size:16px;margin-top:3px}.foot button{background:white;border:1px solid #1476b8;color:#1476b8;border-radius:20px;padding:9px 12px;font-weight:bold;cursor:pointer}.banner{margin:50px 0;background:#102746;color:white;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:15px}.banner button{background:#f2b544;color:#172437;border:0;padding:13px 18px;border-radius:22px;font-weight:bold;cursor:pointer}footer{background:#0b1b31;color:#d9e2ec;padding:35px 6%;font-size:13px;line-height:1.8}.modal{display:none;position:fixed;inset:0;background:#06172dcc;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.box{background:white;border-radius:16px;padding:24px;max-width:470px;width:100%;position:relative}.box input,.box textarea,.box select{width:100%;padding:12px;border:1px solid #dce4ed;border-radius:9px;margin:6px 0 12px}.box textarea{min-height:70px}.box button.send{width:100%;background:#13834b;color:white;border:0;padding:13px;border-radius:9px;font-weight:bold}.close{position:absolute;right:12px;top:10px;border:0;cursor:pointer}@media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.head{display:block}.banner{display:block}.banner button{margin-top:12px}.hero{padding:65px 22px}}
 </style></head><body>
 <div class="top">✈SkyPort Global<span>WhatsApp: +91 98501 58460</span></div>
@@ -88,9 +88,8 @@ function buildSmartQuery(tour) {
     [/mallikarjuna/, "Mallikarjuna Jyotirlinga Srisailam temple India"]
   ];
 
-  for (const [pattern, query] of rules) {
-    if (pattern.test(text)) return query;
-  }
+for (const [pattern, query] of rules) if (pattern.test(n)) return query;
+for (const [pattern, query] of rules) if (pattern.test(text)) return query;
 
   if (tour.category === "Pilgrimage") return `${tour.name} temple India`;
   if (tour.category === "Beach") return `${tour.name} beach coastline India`;
@@ -111,7 +110,7 @@ async function fetchUnsplashPhoto(query) {
 async function autoLoadTourPhotos() {
   // v2 cache purane generic/wrong photos ko dobara use nahi karega.
   let cache = {};
-  try { cache = JSON.parse(localStorage.getItem("shree_shyam_photos_v2") || "{}"); }
+  try { cache = JSON.parse(localStorage.getItem("shree_shyam_photos_v3") || "{}"); }
   catch (e) { cache = {}; }
 
   // Cache se photos turant dikhayein; baaki photos Unsplash se load honge.
@@ -128,7 +127,7 @@ async function autoLoadTourPhotos() {
       if (photo) {
         tour.photo = photo;
         cache[tour.name] = photo;
-        localStorage.setItem("shree_shyam_photos_v2", JSON.stringify(cache));
+        localStorage.setItem("shree_shyam_photos_v3", JSON.stringify(cache));
         draw();
       }
     } catch (err) {
@@ -139,87 +138,13 @@ async function autoLoadTourPhotos() {
 }
   const $=id=>document.getElementById(id), cats=[...new Set(TOUR_DATA.map(t=>t.category))],regs=[...new Set(TOUR_DATA.map(t=>t.region))];let selected="";
 $("region").innerHTML+=regs.sort().map(x=>`<option>${x}</option>`).join("");$("category").innerHTML+=cats.sort().map(x=>`<option>${x}</option>`).join("");$("checks").innerHTML=cats.map(x=>`<label><input type="checkbox" value="${x}" onchange="draw()"> ${x}</label>`).join("");
-function draw(){let q=$("q").value.toLowerCase(),r=$("region").value,c=$("category").value,d=$("duration").value,checks=[...document.querySelectorAll("#checks input:checked")].map(x=>x.value);let a=TOUR_DATA.filter(t=>(!q||(t.name+" "+t.route+" "+t.region).toLowerCase().includes(q))&&(!r||t.region===r)&&(!c||t.category===c)&&(!checks.length||checks.includes(t.category))&&(!d||(d==="short"&&parseInt(t.duration)<=4)||(d==="mid"&&parseInt(t.duration)>=5&&parseInt(t.duration)<=7)||(d==="long"&&parseInt(t.duration)>=8)));$("count").textContent=a.length+" tour ideas";$("cards").innerHTML=a.length?a.map(t=>`<article class="card"><img loading="lazy" src="${t.photo}" alt="${t.name}"><div class="body"><span class="tag">${t.category}</span><h3>${t.name}</h3><div class="route">📍 ${t.route}</div><div class="meta">🗓 ${t.duration} • Customizable</div><div class="foot"><span>Package price<b>On Request</b></span><button onclick="enquire('${t.name.replace(/'/g,"\\'")}')">Enquire</button></div></div></article>`).join(""):"<p>No matching tours. Clear filters or request a custom trip.</p>"}
-function resetAll(){$("q").value=$("region").value=$("category").value=$("duration").value="";document.querySelectorAll("#checks input").forEach(x=>x.checked=false);draw()}
+<img loading="lazy" src="images/tours/${t.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.jpg" onerror="this.onerror=null;this.src='${t.photo}'" alt="${t.name}">function resetAll(){$("q").value=$("region").value=$("category").value=$("duration").value="";document.querySelectorAll("#checks input").forEach(x=>x.checked=false);draw()}
 function enquire(n){selected=n;$("selected").textContent="Selected: "+n;$("modal").classList.add("show")}function closeModal(){$("modal").classList.remove("show")}
 function send(e){e.preventDefault();let m=`Hello Shree Shyam Tours. Tour: ${selected}\nName: ${$("name").value}\nMobile: ${$("phone").value}\nMonth: ${$("month").value||"Flexible"}\nTravellers: ${$("people").value}\nStarting city / notes: ${$("note").value}`;window.open("https://wa.me/919834008850?text="+encodeURIComponent(m),"_blank","noopener")}draw();
 autoLoadTourPhotos();
 </script>
    <script src="spg-auth.js"></script>
       <!-- DOMESTIC HERO LIVE SLIDER (EXISTING BANNER + 3 OFFERS + GOA + LEH LADAKH) -->
-<style>
-  .spg-dom-hero {
-    position: relative !important;
-    overflow: hidden !important;
-    background-size: cover !important;
-    background-position: center !important;
-  }
-  .spg-dom-bg-layer {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transform: scale(1.05);
-    transition: opacity 1.1s ease-in-out, transform 6s ease-out;
-    z-index: 0;
-  }
-  .spg-dom-bg-layer.active {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .spg-dom-dark-tint {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(16, 35, 63, 0.82) 0%, rgba(16, 35, 63, 0.45) 65%, rgba(16, 35, 63, 0.3) 100%);
-    z-index: 1;
-  }
-  .spg-dom-hero > *:not(.spg-dom-bg-layer):not(.spg-dom-dark-tint):not(.spg-dom-controls) {
-    position: relative;
-    z-index: 2;
-  }
-  .spg-dom-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #e0a541, #e2672b);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.78rem;
-    padding: 5px 13px;
-    border-radius: 50px;
-    margin-bottom: 10px;
-    letter-spacing: 0.6px;
-    box-shadow: 0 4px 12px rgba(226, 103, 43, 0.4);
-  }
-  .spg-dom-controls {
-    position: absolute;
-    bottom: 18px;
-    right: 24px;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(16, 35, 63, 0.75);
-    backdrop-filter: blur(6px);
-    padding: 7px 14px;
-    border-radius: 50px;
-    border: 1px solid rgba(224, 165, 65, 0.45);
-  }
-  .spg-dom-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-  .spg-dom-dot.active {
-    background: #e0a541;
-    width: 24px;
-    border-radius: 10px;
-  }
-</style>
 <!-- LIVE UNSPLASH API SLIDER FOR DOMESTIC.HTML -->
 <style>
   .spg-dom-hero { position: relative !important; overflow: hidden !important; }
@@ -311,10 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // पहली स्लाइड के लिए आपकी मौजूदा बैनर फोटो सुरक्षित रखें
   const computedBg = window.getComputedStyle(heroBox).backgroundImage;
-  const originalBgUrl = (computedBg && computedBg !== "none")
-    ? computedBg.replace(/^url\(["']?/, "").replace(/["']?\)$/, "")
-    : "";
-
+const originalBgUrl = (computedBg.match(/url\(["']?(.*?)["']?\)/) || [])[1] || "";
   const slides = [
     {
       badge: "",
@@ -369,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   async function getUnsplashPhoto(searchQuery) {
     try {
-      const apiUrl = `https://unsplash.com{encodeURIComponent(searchQuery)}&orientation=landscape&per_page=1&client_id=${UNSPLASH_ACCESS_KEY}`;
+      const apiUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(searchQuery)}&orientation=landscape&per_page=1&client_id=${UNSPLASH_ACCESS_KEY}`;
       const res = await fetch(apiUrl);
       const data = await res.json();
       if (data.results && data.results.length > 0) {
@@ -408,8 +330,7 @@ document.addEventListener("DOMContentLoaded", function () {
   slides.forEach(async (s, idx) => {
     if (!s.fixedImg) {
       const photoUrl = await getUnsplashPhoto(s.query);
-      if (photoUrl) bgLayers[idx].src = photoUrl;
-    }
+      bgLayers[idx].src = photoUrl || originalBgUrl; // naya
   });
 
   let current = 0;
